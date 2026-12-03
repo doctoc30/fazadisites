@@ -1,975 +1,1436 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#E10600">
-<title>Apex Drive · Pass first time. Drive for life.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<style>
-  :root{
-    --red:#E10600;
-    --red-dark:#B00500;
-    --ink:#0B0B0C;
-    --ink-2:#1A1A1C;
-    --paper:#FFFFFF;
-    --paper-2:#F4F4F5;
-    --line:#E7E7E9;
-    --muted:#6B6B70;
-    --amber:#FFC400;
-    --green:#0EA35A;
-    --radius:20px;
-    --radius-lg:28px;
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    background:#0B0B0C;
-    color:var(--ink);
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    min-height:100vh;
-    padding:24px 12px;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-
-  /* ============ APP SHELL ============ */
-  .shell{
-    width:100%;
-    max-width:430px;
-    background:var(--paper);
-    border-radius:44px;
-    overflow:hidden;
-    box-shadow:
-      0 40px 80px -20px rgba(0,0,0,.5),
-      0 0 0 10px #1A1A1C,
-      0 0 0 12px #2A2A2E;
-    position:relative;
-    display:flex;
-    flex-direction:column;
-    min-height:900px;
-  }
-
-  /* Status bar */
-  .status{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:14px 26px 8px;
-    font-size:13px;font-weight:600;letter-spacing:.2px;
-    color:#fff;
-    background:var(--ink);
-    position:relative;z-index:5;
-    flex-shrink:0;
-  }
-  .status .icons{display:flex;gap:5px;font-size:12px;}
-
-  /* Header */
-  header{
-    background:var(--ink);
-    color:#fff;
-    padding:6px 20px 16px;
-    display:flex;justify-content:space-between;align-items:center;
-    position:relative;z-index:5;
-    flex-shrink:0;
-  }
-  .logo{display:flex;align-items:center;gap:10px;}
-  .logo-mark{
-    width:38px;height:38px;border-radius:11px;
-    background:var(--red);
-    display:grid;place-items:center;
-    font-family:'Archivo Black';font-size:20px;color:#fff;
-    letter-spacing:-1px;
-    box-shadow:0 6px 16px rgba(225,6,0,.45);
-  }
-  .logo-text{
-    font-family:'Archivo Black';
-    font-size:19px;letter-spacing:-.5px;line-height:1;
-  }
-  .logo-text span{color:var(--red);}
-  .logo-sub{
-    font-size:9px;letter-spacing:2.5px;text-transform:uppercase;
-    color:rgba(255,255,255,.5);font-weight:600;
-    margin-top:3px;
-  }
-  .header-btn{
-    width:40px;height:40px;border-radius:50%;
-    background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.1);
-    display:grid;place-items:center;
-    color:#fff;font-size:15px;
-    position:relative;
-    cursor:pointer;
-    transition:background .2s;
-  }
-  .header-btn:hover{background:rgba(255,255,255,.15);}
-  .header-btn .dot{
-    position:absolute;top:9px;right:9px;
-    width:7px;height:7px;border-radius:50%;
-    background:var(--red);border:2px solid var(--ink);
-    animation:pulse 2s infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
-  /* ============ SCROLLABLE CONTENT ============ */
-  .scroll-content{
-    flex:1;
-    overflow-y:auto;
-    overflow-x:hidden;
-    scrollbar-width:none;
-    -ms-overflow-style:none;
-    padding-bottom:20px;
-  }
-  .scroll-content::-webkit-scrollbar{display:none;}
-
-  /* ============ HERO ============ */
-  .hero{
-    position:relative;
-    background:var(--ink);
-    color:#fff;
-    padding:22px 22px 0;
-    overflow:hidden;
-    isolation:isolate;
-  }
-  .hero::before{
-    content:'';position:absolute;inset:0;
-    background:
-      radial-gradient(80% 60% at 80% 0%, rgba(225,6,0,.35) 0%, transparent 60%),
-      radial-gradient(60% 50% at 0% 100%, rgba(225,6,0,.18) 0%, transparent 60%);
-    z-index:-1;
-  }
-  .hero::after{
-    content:'';position:absolute;inset:0;
-    background-image:repeating-linear-gradient(
-      135deg,
-      rgba(255,255,255,.025) 0 2px,
-      transparent 2px 14px
-    );
-    z-index:-1;
-    mask-image:linear-gradient(180deg,#000 0%,#000 60%,transparent 100%);
-  }
-
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:7px;
-    background:rgba(225,6,0,.15);
-    border:1px solid rgba(225,6,0,.4);
-    color:#fff;
-    padding:6px 12px 6px 8px;
-    border-radius:100px;
-    font-size:11px;font-weight:700;
-    letter-spacing:.4px;text-transform:uppercase;
-    margin-bottom:16px;
-  }
-  .eyebrow .pill{
-    background:var(--red);color:#fff;
-    font-size:9px;font-weight:800;
-    padding:3px 7px;border-radius:100px;letter-spacing:.5px;
-  }
-
-  h1{
-    font-family:'Archivo Black';
-    font-size:44px;
-    line-height:.95;
-    letter-spacing:-1.5px;
-    margin-bottom:14px;
-  }
-  h1 .strike{
-    position:relative;
-    display:inline-block;
-    color:var(--red);
-  }
-  h1 .strike::after{
-    content:'';position:absolute;left:-2px;right:-2px;top:52%;
-    height:5px;background:var(--amber);border-radius:2px;
-    transform:rotate(-1.5deg);
-    opacity:.95;
-  }
-  h1 .accent{color:var(--amber);}
-
-  .hero-sub{
-    font-size:14.5px;line-height:1.5;
-    color:rgba(255,255,255,.72);
-    max-width:300px;
-    margin-bottom:20px;
-    font-weight:400;
-  }
-  .hero-sub b{color:#fff;font-weight:700;}
-
-  .chips{
-    display:flex;flex-wrap:wrap;gap:7px;
-    margin-bottom:20px;
-  }
-  .chip{
-    display:inline-flex;align-items:center;gap:6px;
-    background:rgba(255,255,255,.07);
-    border:1px solid rgba(255,255,255,.1);
-    padding:7px 11px;
-    border-radius:100px;
-    font-size:11.5px;font-weight:600;
-    color:rgba(255,255,255,.9);
-  }
-  .chip i{color:var(--green);font-size:11px;}
-
-  /* Hero image — car (KEEPING ORIGINAL) */
-  .hero-image{
-    position:relative;
-    margin:0 -22px;
-    height:210px;
-    overflow:hidden;
-    border-radius:26px 26px 0 0;
-    background:#111;
-  }
-  .hero-image img{
-    width:100%;height:100%;object-fit:cover;
-    object-position:center 60%;
-    display:block;
-    filter:saturate(1.05) contrast(1.05) brightness(.92);
-  }
-  .hero-image::after{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(180deg, transparent 40%, rgba(11,11,12,.85) 100%);
-    pointer-events:none;
-  }
-  .price-tag{
-    position:absolute;
-    top:16px;right:16px;
-    background:var(--amber);color:var(--ink);
-    padding:9px 13px;border-radius:14px;
-    font-weight:800;font-size:14px;letter-spacing:-.3px;
-    box-shadow:0 10px 24px rgba(0,0,0,.35);
-    z-index:3;
-  }
-  .price-tag small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.6px;opacity:.7;text-transform:uppercase;}
-  .price-tag .big{font-family:'Archivo Black';font-size:19px;}
-
-  /* Stat strip */
-  .stats{
-    position:relative;
-    margin:-38px 12px 0;
-    background:rgba(20,20,22,.9);
-    backdrop-filter:blur(20px) saturate(1.4);
-    -webkit-backdrop-filter:blur(20px) saturate(1.4);
-    border:1px solid rgba(255,255,255,.1);
-    border-radius:20px;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    padding:14px 6px;
-    z-index:4;
-    box-shadow:0 20px 40px rgba(0,0,0,.4);
-  }
-  .stat{text-align:center;position:relative;}
-  .stat+.stat::before{
-    content:'';position:absolute;left:0;top:12%;bottom:12%;
-    width:1px;background:rgba(255,255,255,.12);
-  }
-  .stat .n{
-    font-family:'Archivo Black';
-    font-size:19px;color:#fff;letter-spacing:-.5px;
-    line-height:1;
-  }
-  .stat .n span{color:var(--red);}
-  .stat .l{
-    font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;
-    color:rgba(255,255,255,.5);font-weight:700;
-    margin-top:5px;
-  }
-
-  /* ============ CTA ============ */
-  .cta-zone{
-    background:var(--ink);
-    padding:18px 22px 22px;
-    position:relative;
-    z-index:3;
-  }
-  .btn-primary{
-    width:100%;
-    background:var(--red);
-    color:#fff;
-    border:none;
-    padding:18px 20px;
-    border-radius:18px;
-    font-family:'Inter';font-weight:800;
-    font-size:16px;letter-spacing:-.2px;
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    cursor:pointer;
-    box-shadow:
-      0 12px 28px rgba(225,6,0,.4),
-      inset 0 -3px 0 rgba(0,0,0,.18);
-    transition:transform .15s ease, box-shadow .15s ease;
-    position:relative;
-    overflow:hidden;
-  }
-  .btn-primary:hover{
-    transform:translateY(-2px);
-    box-shadow:0 16px 32px rgba(225,6,0,.5), inset 0 -3px 0 rgba(0,0,0,.18);
-  }
-  .btn-primary:active{transform:scale(.98);}
-  .btn-primary .arrow{
-    background:rgba(255,255,255,.18);
-    width:26px;height:26px;border-radius:50%;
-    display:grid;place-items:center;font-size:12px;
-    transition:transform .2s;
-  }
-  .btn-primary:hover .arrow{transform:translateX(3px);}
-  .btn-note{
-    text-align:center;
-    font-size:11.5px;
-    color:rgba(255,255,255,.4);
-    margin-top:10px;
-    font-weight:500;
-    display:flex;align-items:center;justify-content:center;gap:6px;
-  }
-  .btn-note i{color:var(--green);font-size:11px;}
-
-  /* ============ SECTIONS ============ */
-  section{padding:26px 22px;}
-  .section-head{
-    display:flex;justify-content:space-between;align-items:baseline;
-    margin-bottom:16px;
-  }
-  .section-head h2{
-    font-family:'Archivo Black';
-    font-size:22px;letter-spacing:-.7px;color:var(--ink);
-    line-height:1;
-  }
-  .section-head h2 .dot{color:var(--red);}
-  .section-head a{
-    font-size:12.5px;font-weight:700;color:var(--red);
-    text-decoration:none;display:flex;align-items:center;gap:4px;
-    cursor:pointer;
-    transition:opacity .2s;
-  }
-  .section-head a:hover{opacity:.7;}
-
-  /* Packages */
-  .packages{background:var(--paper-2);padding:26px 22px 28px;}
-  .pkg-list{display:flex;flex-direction:column;gap:12px;}
-  .pkg{
-    background:#fff;
-    border:1.5px solid var(--line);
-    border-radius:20px;
-    padding:16px 16px 16px 18px;
-    display:flex;align-items:center;gap:14px;
-    position:relative;
-    transition:border-color .2s, box-shadow .2s, transform .2s;
-    cursor:pointer;
-  }
-  .pkg:hover{
-    transform:translateY(-2px);
-    box-shadow:0 10px 24px rgba(0,0,0,.06);
-  }
-  .pkg.featured{
-    border-color:var(--red);
-    box-shadow:0 12px 30px -8px rgba(225,6,0,.22);
-    background:linear-gradient(180deg,#fff 0%,#FFF5F4 100%);
-  }
-  .pkg.featured:hover{
-    box-shadow:0 16px 36px -8px rgba(225,6,0,.3);
-  }
-  .pkg-radio{
-    width:22px;height:22px;border-radius:50%;
-    border:2px solid #D4D4D8;
-    flex-shrink:0;
-    position:relative;
-    transition:border-color .2s, background .2s;
-  }
-  .pkg.featured .pkg-radio{
-    border-color:var(--red);
-    background:var(--red);
-  }
-  .pkg.featured .pkg-radio::after{
-    content:'';position:absolute;inset:4px;border-radius:50%;background:#fff;
-  }
-  .pkg-body{flex:1;}
-  .pkg-name{
-    font-weight:800;font-size:15.5px;letter-spacing:-.3px;color:var(--ink);
-    display:flex;align-items:center;gap:8px;
-  }
-  .pkg-tag{
-    background:var(--red);color:#fff;
-    font-size:9px;font-weight:800;letter-spacing:.6px;
-    padding:3px 7px;border-radius:6px;text-transform:uppercase;
-  }
-  .pkg-desc{
-    font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:500;
-  }
-  .pkg-price{
-    text-align:right;
-    flex-shrink:0;
-  }
-  .pkg-price .amt{
-    font-family:'Archivo Black';font-size:20px;color:var(--ink);letter-spacing:-.5px;
-    line-height:1;
-  }
-  .pkg-price .per{
-    font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px;
-  }
-  .pkg-price .was{
-    font-size:11px;color:#B0B0B5;text-decoration:line-through;font-weight:600;
-  }
-
-  /* Instructors */
-  .inst-list{display:flex;flex-direction:column;gap:10px;}
-  .inst{
-    display:flex;align-items:center;gap:12px;
-    padding:12px;
-    border-radius:18px;
-    background:var(--paper-2);
-    border:1px solid transparent;
-    transition:border-color .2s, background .2s;
-    cursor:pointer;
-  }
-  .inst:hover{
-    background:#fff;
-    border-color:var(--line);
-  }
-  .inst-avatar{
-    width:48px;height:48px;border-radius:14px;
-    display:grid;place-items:center;
-    font-family:'Archivo Black';font-size:16px;color:#fff;
-    flex-shrink:0;
-    position:relative;
-  }
-  .inst-avatar::after{
-    content:'';position:absolute;bottom:-2px;right:-2px;
-    width:14px;height:14px;border-radius:50%;
-    background:var(--green);border:3px solid var(--paper-2);
-  }
-  .inst:hover .inst-avatar::after{border-color:#fff;}
-  .inst-info{flex:1;min-width:0;}
-  .inst-info h4{
-    font-size:14.5px;font-weight:800;letter-spacing:-.2px;color:var(--ink);
-  }
-  .inst-info p{
-    font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;
-  }
-  .inst-rating{
-    display:flex;align-items:center;gap:4px;
-    font-size:12px;font-weight:800;color:var(--ink);
-    flex-shrink:0;
-  }
-  .inst-rating i{color:var(--amber);font-size:12px;}
-
-  /* ============ SLIDER COMPONENT ============ */
-  .slider-wrap{
-    position:relative;
-    overflow:hidden;
-    border-radius:24px;
-    margin:0 -22px;
-    padding:0 22px;
-  }
-  .slider-track{
-    display:flex;
-    gap:14px;
-    overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    scrollbar-width:none;
-    -ms-overflow-style:none;
-    padding-bottom:8px;
-    padding-top:4px;
-  }
-  .slider-track::-webkit-scrollbar{display:none;}
-  .slide{
-    flex:0 0 280px;
-    scroll-snap-align:start;
-    border-radius:22px;
-    overflow:hidden;
-    background:#fff;
-    border:1px solid var(--line);
-    box-shadow:0 8px 24px rgba(0,0,0,.06);
-    transition:transform .2s;
-  }
-  .slide:hover{transform:translateY(-4px);}
-  .slide-img{
-    width:100%;
-    height:160px;
-    object-fit:cover;
-    display:block;
-    background:#111;
-  }
-  .slide-body{padding:14px 16px 16px;}
-  .slide-body h4{
-    font-size:14px;font-weight:800;letter-spacing:-.2px;
-    display:flex;align-items:center;gap:6px;
-  }
-  .slide-body h4 i{color:var(--green);font-size:12px;}
-  .slide-body p{
-    font-size:12px;color:var(--muted);margin-top:4px;font-weight:500;
-    line-height:1.4;
-  }
-  .slide-tag{
-    display:inline-block;
-    background:var(--red);color:#fff;
-    font-size:9px;font-weight:800;letter-spacing:.5px;
-    padding:3px 8px;border-radius:6px;text-transform:uppercase;
-    margin-top:8px;
-  }
-  .slider-dots{
-    display:flex;justify-content:center;gap:6px;
-    margin-top:12px;
-  }
-  .slider-dots span{
-    width:6px;height:6px;border-radius:50%;
-    background:#D4D4D8;transition:background .3s, width .3s;
-    cursor:pointer;
-  }
-  .slider-dots span.active{
-    background:var(--red);
-    width:20px;
-    border-radius:3px;
-  }
-
-  /* ============ FAQ ============ */
-  .faq-list{display:flex;flex-direction:column;gap:8px;}
-  .faq-item{
-    border:1px solid var(--line);
-    border-radius:16px;
-    overflow:hidden;
-    background:#fff;
-    transition:border-color .2s;
-  }
-  .faq-item:hover{border-color:#D4D4D8;}
-  .faq-q{
-    padding:16px 18px;
-    display:flex;justify-content:space-between;align-items:center;
-    cursor:pointer;
-    font-weight:700;font-size:14px;letter-spacing:-.2px;
-    color:var(--ink);
-    background:none;border:none;width:100%;text-align:left;
-    font-family:'Inter';
-  }
-  .faq-q i{
-    color:var(--red);font-size:12px;
-    transition:transform .3s;
-  }
-  .faq-item.open .faq-q i{transform:rotate(180deg);}
-  .faq-a{
-    max-height:0;
-    overflow:hidden;
-    transition:max-height .35s ease, padding .35s ease;
-    padding:0 18px;
-    font-size:13px;
-    line-height:1.6;
-    color:var(--muted);
-    font-weight:500;
-  }
-  .faq-item.open .faq-a{
-    max-height:300px;
-    padding:0 18px 18px;
-  }
-
-  /* Testimonial */
-  .quote{
-    background:var(--ink);
-    color:#fff;
-    border-radius:24px;
-    padding:24px 22px;
-    position:relative;
-    overflow:hidden;
-  }
-  .quote::before{
-    content:'"';
-    position:absolute;top:-30px;right:10px;
-    font-family:'Archivo Black';
-    font-size:160px;color:var(--red);opacity:.35;
-    line-height:1;
-  }
-  .quote-stars{display:flex;gap:3px;margin-bottom:12px;}
-  .quote-stars i{color:var(--amber);font-size:13px;}
-  .quote p{
-    font-size:15px;line-height:1.55;font-weight:500;
-    position:relative;z-index:1;
-    letter-spacing:-.1px;
-  }
-  .quote p b{color:var(--amber);font-weight:700;}
-  .quote-author{
-    display:flex;align-items:center;gap:10px;
-    margin-top:18px;padding-top:16px;
-    border-top:1px solid rgba(255,255,255,.1);
-  }
-  .quote-author .av{
-    width:36px;height:36px;border-radius:50%;
-    background:var(--red);
-    display:grid;place-items:center;
-    font-weight:800;font-size:13px;
-  }
-  .quote-author .meta{font-size:12px;font-weight:600;}
-  .quote-author .meta span{display:block;font-size:10.5px;color:rgba(255,255,255,.5);font-weight:500;margin-top:1px;}
-
-  /* Footer */
-  footer{
-    background:var(--ink);
-    color:rgba(255,255,255,.5);
-    padding:28px 22px 100px;
-    text-align:center;
-    font-size:11.5px;
-    line-height:1.7;
-    flex-shrink:0;
-  }
-  footer .brand{
-    font-family:'Archivo Black';font-size:16px;color:#fff;letter-spacing:-.3px;
-    margin-bottom:8px;
-  }
-  footer .brand span{color:var(--red);}
-  footer a{color:rgba(255,255,255,.7);text-decoration:none;font-weight:600;transition:color .2s;}
-  footer a:hover{color:#fff;}
-
-  /* Bottom nav */
-  .nav{
-    position:sticky;bottom:0;
-    background:rgba(20,20,22,.9);
-    backdrop-filter:blur(24px) saturate(1.5);
-    -webkit-backdrop-filter:blur(24px) saturate(1.5);
-    border-top:1px solid rgba(255,255,255,.08);
-    display:grid;grid-template-columns:repeat(4,1fr);
-    padding:10px 8px 26px;
-    z-index:10;
-    flex-shrink:0;
-  }
-  .nav-item{
-    display:flex;flex-direction:column;align-items:center;gap:4px;
-    color:rgba(255,255,255,.45);
-    font-size:10px;font-weight:700;letter-spacing:.2px;
-    cursor:pointer;
-    padding:6px 0;
-    border-radius:14px;
-    transition:color .2s, background .2s;
-    background:none;border:none;
-    font-family:'Inter';
-  }
-  .nav-item:hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.04);}
-  .nav-item.active{color:#fff;}
-  .nav-item.active i{
-    color:var(--red);
-    filter:drop-shadow(0 0 12px rgba(225,6,0,.6));
-  }
-  .nav-item i{font-size:18px;}
-
-  /* Modal */
-  .modal-overlay{
-    position:fixed;inset:0;
-    background:rgba(0,0,0,.6);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-    z-index:100;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    animation:fadeIn .2s ease;
-  }
-  .modal-overlay.show{display:flex;}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .modal{
-    background:#fff;
-    border-radius:28px;
-    padding:28px 24px 24px;
-    width:100%;
-    max-width:380px;
-    position:relative;
-    animation:slideUp .3s cubic-bezier(.16,1,.3,1);
-    max-height:85vh;
-    overflow-y:auto;
-  }
-  @keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
-  .modal-close{
-    position:absolute;top:16px;right:16px;
-    width:32px;height:32px;border-radius:50%;
-    background:var(--paper-2);
-    border:none;cursor:pointer;
-    display:grid;place-items:center;
-    font-size:14px;color:var(--muted);
-    transition:background .2s;
-  }
-  .modal-close:hover{background:#E7E7E9;}
-  .modal h3{
-    font-family:'Archivo Black';
-    font-size:22px;letter-spacing:-.5px;
-    margin-bottom:6px;
-  }
-  .modal p.sub{
-    font-size:13.5px;color:var(--muted);font-weight:500;
-    margin-bottom:20px;
-  }
-  .form-group{margin-bottom:16px;}
-  .form-group label{
-    display:block;font-size:12px;font-weight:700;
-    letter-spacing:.3px;text-transform:uppercase;
-    color:var(--muted);margin-bottom:6px;
-  }
-  .form-group input,
-  .form-group select{
-    width:100%;
-    padding:14px 16px;
-    border-radius:14px;
-    border:1.5px solid var(--line);
-    background:var(--paper-2);
-    font-size:15px;font-weight:600;
-    font-family:'Inter';
-    color:var(--ink);
-    outline:none;
-    transition:border-color .2s, background .2s;
-  }
-  .form-group input:focus,
-  .form-group select:focus{
-    border-color:var(--red);
-    background:#fff;
-  }
-  .form-group input::placeholder{color:#B0B0B5;font-weight:500;}
-  .modal .btn-primary{font-size:15px;padding:16px;}
-
-  /* Toast */
-  .toast{
-    position:fixed;
-    bottom:100px;
-    left:50%;
-    transform:translateX(-50%) translateY(20px);
-    background:var(--ink);
-    color:#fff;
-    padding:14px 22px;
-    border-radius:14px;
-    font-size:13.5px;font-weight:700;
-    box-shadow:0 12px 32px rgba(0,0,0,.4);
-    opacity:0;
-    transition:opacity .3s, transform .3s;
-    pointer-events:none;
-    z-index:200;
-    display:flex;align-items:center;gap:8px;
-    white-space:nowrap;
-  }
-  .toast.show{
-    opacity:1;
-    transform:translateX(-50%) translateY(0);
-  }
-  .toast i{color:var(--green);}
-
-  /* utility */
-  .desktop-note{
-    position:fixed;
-    bottom:14px;left:50%;transform:translateX(-50%);
-    color:rgba(255,255,255,.35);
-    font-size:11px;font-weight:600;letter-spacing:.3px;
-    text-align:center;
-    white-space:nowrap;
-    pointer-events:none;
-  }
-
-  @media (max-width:460px){
-    body{padding:0;}
-    .shell{
-      border-radius:0;
-      box-shadow:none;
-      max-width:100%;
-      min-height:100vh;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0C">
+  <title>Apex Drive · Pass first time. Drive for life.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ===== GLOBAL RESET & TOKENS ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    .desktop-note{display:none;}
-  }
-</style>
+    :root {
+      --red: #E10600;
+      --red-dark: #B00500;
+      --ink: #0B0B0C;
+      --ink-2: #1A1A1C;
+      --paper: #FFFFFF;
+      --paper-2: #F6F6F8;
+      --line: #E9E9EC;
+      --muted: #6B6B70;
+      --amber: #FFC400;
+      --green: #0EA35A;
+      --radius: 20px;
+      --radius-lg: 28px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.04);
+      --shadow-md: 0 12px 32px rgba(0,0,0,0.08);
+      --shadow-lg: 0 24px 48px -12px rgba(0,0,0,0.15);
+      --font-display: 'Archivo Black', sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+    }
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HEADER / NAV ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11,11,12,0.92);
+      backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #fff;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(225,6,0,0.4);
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .logo-text span {
+      color: var(--red);
+    }
+    .logo-sub {
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #fff;
+    }
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+    }
+    .header-phone i {
+      color: var(--red);
+    }
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-sm:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ===== HERO ===== */
+    .hero-section {
+      position: relative;
+      background: var(--ink);
+      color: #fff;
+      overflow: hidden;
+      padding: 64px 24px 80px;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(70% 60% at 85% 0%, rgba(225,6,0,0.28) 0%, transparent 65%),
+        radial-gradient(50% 50% at 0% 100%, rgba(225,6,0,0.15) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        135deg,
+        rgba(255,255,255,0.02) 0 2px,
+        transparent 2px 16px
+      );
+      z-index: 0;
+      pointer-events: none;
+      mask-image: linear-gradient(180deg, #000 0%, #000 50%, transparent 100%);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-content {
+      max-width: 520px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(225,6,0,0.18);
+      border: 1px solid rgba(225,6,0,0.4);
+      padding: 8px 16px 8px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .eyebrow .pill {
+      background: var(--red);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 100px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 64px);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+    .hero-title .strike {
+      position: relative;
+      display: inline-block;
+      color: var(--red);
+    }
+    .hero-title .strike::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 52%;
+      height: 5px;
+      background: var(--amber);
+      border-radius: 2px;
+      transform: rotate(-1.5deg);
+      opacity: 0.95;
+    }
+    .hero-title .accent {
+      color: var(--amber);
+    }
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.7);
+      max-width: 440px;
+      margin-bottom: 28px;
+    }
+    .hero-desc strong {
+      color: #fff;
+      font-weight: 700;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+    }
+    .chip i {
+      color: var(--green);
+      font-size: 12px;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn-primary-lg {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 18px 32px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(225,6,0,0.35), inset 0 -3px 0 rgba(0,0,0,0.15);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary-lg:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(225,6,0,0.45), inset 0 -3px 0 rgba(0,0,0,0.15);
+    }
+    .btn-primary-lg .arrow {
+      background: rgba(255,255,255,0.2);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      transition: transform 0.2s;
+    }
+    .btn-primary-lg:hover .arrow {
+      transform: translateX(3px);
+    }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 500;
+    }
+    .hero-note i {
+      color: var(--green);
+    }
+
+    /* Hero Visual / Image */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-img-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #111;
+      box-shadow: 0 40px 80px -20px rgba(0,0,0,0.7);
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      object-position: center 60%;
+      filter: saturate(1.05) contrast(1.05) brightness(0.9);
+    }
+    .hero-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(11,11,12,0.7) 100%);
+      pointer-events: none;
+    }
+    .price-tag {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--amber);
+      color: var(--ink);
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+      z-index: 3;
+    }
+    .price-tag small {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      opacity: 0.7;
+      text-transform: uppercase;
+    }
+    .price-tag .big {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1;
+    }
+    .price-tag span.small {
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .stats-strip {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(20,20,22,0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 16px 12px;
+      margin-top: -36px;
+      position: relative;
+      z-index: 5;
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+    .stat {
+      text-align: center;
+      flex: 1;
+      position: relative;
+    }
+    .stat + .stat::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 15%;
+      bottom: 15%;
+      width: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+    .stat .n {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: #fff;
+      line-height: 1;
+    }
+    .stat .n span {
+      color: var(--red);
+    }
+    .stat .l {
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* ===== SECTION STYLES ===== */
+    .section {
+      padding: 72px 0;
+    }
+    .section-alt {
+      background: var(--paper-2);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 40px;
+    }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 38px);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .section-header h2 .dot {
+      color: var(--red);
+    }
+    .section-header a {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .section-header a:hover {
+      opacity: 0.7;
+    }
+
+    /* ===== PACKAGES ===== */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .pkg-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+    .pkg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .pkg-card.featured {
+      border-color: var(--red);
+      box-shadow: 0 16px 40px -12px rgba(225,6,0,0.25);
+      background: linear-gradient(180deg, #fff 0%, #FFF7F6 100%);
+    }
+    .pkg-badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+    .pkg-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .pkg-desc {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .pkg-price {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pkg-price .was {
+      font-size: 14px;
+      color: #B0B0B5;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+    .pkg-price .amt {
+      font-family: var(--font-display);
+      font-size: 36px;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+    .pkg-price .per {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .pkg-cta {
+      margin-top: 18px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: transparent;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .pkg-card.featured .pkg-cta {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .pkg-card.featured .pkg-cta:hover {
+      background: var(--red-dark);
+    }
+    .pkg-cta:hover {
+      background: var(--paper-2);
+      border-color: #D4D4D8;
+    }
+
+    /* ===== INSTRUCTORS ===== */
+    .instructor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .instructor-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .instructor-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: #D4D4D8;
+    }
+    .inst-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .inst-avatar::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 3px solid #fff;
+    }
+    .inst-info h4 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .inst-info p {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .inst-rating {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .inst-rating i {
+      color: var(--amber);
+      font-size: 13px;
+    }
+
+    /* ===== SLIDERS ===== */
+    .slider-wrap {
+      position: relative;
+      margin: 0 -24px;
+      padding: 0 24px;
+      overflow: hidden;
+    }
+    .slider-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 12px;
+      padding-top: 4px;
+    }
+    .slider-track::-webkit-scrollbar {
+      display: none;
+    }
+    .slide-card {
+      flex: 0 0 300px;
+      scroll-snap-align: start;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .slide-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .slide-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #111;
+    }
+    .slide-body {
+      padding: 18px 20px 20px;
+    }
+    .slide-body h4 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide-body h4 i {
+      color: var(--green);
+      font-size: 13px;
+    }
+    .slide-body p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .slide-tag {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .slider-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D4D4D8;
+      transition: background 0.3s, width 0.3s;
+      cursor: pointer;
+    }
+    .slider-dots span.active {
+      background: var(--red);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    .faq-item:hover {
+      border-color: #D4D4D8;
+    }
+    .faq-q {
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+    .faq-q i {
+      color: var(--red);
+      font-size: 14px;
+      transition: transform 0.3s;
+    }
+    .faq-item.open .faq-q i {
+      transform: rotate(180deg);
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 28px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 28px 24px;
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .quote-block {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 28px;
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .quote-block::before {
+      content: '"';
+      position: absolute;
+      top: -40px;
+      right: 20px;
+      font-family: var(--font-display);
+      font-size: 200px;
+      color: var(--red);
+      opacity: 0.25;
+      line-height: 1;
+    }
+    .quote-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .quote-stars i {
+      color: var(--amber);
+      font-size: 16px;
+    }
+    .quote-text {
+      font-size: 20px;
+      line-height: 1.6;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+    }
+    .quote-text b {
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .quote-author .av {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .quote-author .meta {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .quote-author .meta span {
+      display: block;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner {
+      background: var(--red);
+      border-radius: 28px;
+      padding: 48px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+    .cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      max-width: 500px;
+    }
+    .cta-banner p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.8);
+      margin-top: 8px;
+      max-width: 400px;
+    }
+    .cta-banner .btn-white {
+      background: #fff;
+      color: var(--red);
+      border: none;
+      padding: 18px 36px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: transform 0.15s;
+      white-space: nowrap;
+    }
+    .cta-banner .btn-white:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      padding: 64px 0 32px;
+      font-size: 14px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo-text {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 280px;
+      margin-top: 12px;
+    }
+    .footer-col h5 {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      padding: 6px 0;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover {
+      color: #fff;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal {
+      background: #fff;
+      border-radius: 28px;
+      padding: 36px 32px 32px;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      animation: slideUp 0.3s cubic-bezier(0.16,1,0.3,1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--paper-2);
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: var(--muted);
+      transition: background 0.2s;
+    }
+    .modal-close:hover {
+      background: var(--line);
+    }
+    .modal h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .modal p.sub {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--paper-2);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--red);
+      background: #fff;
+    }
+    .form-group input::placeholder {
+      color: #B0B0B5;
+      font-weight: 500;
+    }
+    .modal .btn-primary-lg {
+      width: 100%;
+      justify-content: center;
+    }
+    .modal .btn-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .modal .btn-note i {
+      color: var(--green);
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 16px 28px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast i {
+      color: var(--green);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-content {
+        max-width: 100%;
+        text-align: center;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-chips {
+        justify-content: center;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-note {
+        justify-content: center;
+      }
+      .hero-img-wrap img {
+        height: 320px;
+      }
+      .stats-strip {
+        max-width: 400px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 12px 16px;
+      }
+      .header-phone {
+        display: none;
+      }
+      .hero-section {
+        padding: 40px 16px 60px;
+      }
+      .section {
+        padding: 48px 0;
+      }
+      .pkg-grid {
+        grid-template-columns: 1fr;
+      }
+      .instructor-grid {
+        grid-template-columns: 1fr;
+      }
+      .quote-block {
+        padding: 32px 24px;
+      }
+      .quote-text {
+        font-size: 17px;
+      }
+      .cta-banner {
+        padding: 32px 24px;
+        text-align: center;
+        justify-content: center;
+      }
+      .cta-banner h2 {
+        font-size: 28px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+      .section-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .slider-wrap {
+        margin: 0 -16px;
+        padding: 0 16px;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 36px;
+        letter-spacing: -1px;
+      }
+      .hero-img-wrap img {
+        height: 240px;
+      }
+      .stats-strip {
+        padding: 12px 8px;
+      }
+      .stat .n {
+        font-size: 18px;
+      }
+      .btn-primary-lg {
+        font-size: 15px;
+        padding: 16px 24px;
+        width: 100%;
+        justify-content: center;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-note {
+        font-size: 11px;
+      }
+      .modal {
+        padding: 28px 20px 24px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<div class="shell">
-
-  <!-- STATUS BAR -->
-  <div class="status">
-    <span>9:41</span>
-    <span class="icons">
-      <i class="fas fa-signal"></i>
-      <i class="fas fa-wifi"></i>
-      <i class="fas fa-battery-full"></i>
-    </span>
-  </div>
-
-  <!-- HEADER -->
-  <header>
-    <div class="logo">
-      <div class="logo-mark">A</div>
-      <div>
-        <div class="logo-text">APEX<span>DRIVE</span></div>
-        <div class="logo-sub">School of Motoring</div>
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark">A</div>
+        <div>
+          <div class="logo-text">APEX<span>DRIVE</span></div>
+          <div class="logo-sub">School of Motoring</div>
+        </div>
       </div>
-    </div>
-    <div class="header-btn" onclick="showToast('Calling Apex Drive...')">
-      <i class="fas fa-phone"></i>
-      <span class="dot"></span>
+      <div class="nav-links">
+        <a href="#packages">Lessons</a>
+        <a href="#instructors">Instructors</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="header-cta">
+        <div class="header-phone">
+          <i class="fas fa-phone"></i>
+          <span>0161 123 4567</span>
+        </div>
+        <button class="btn-sm" onclick="openModal()">Book a lesson</button>
+      </div>
     </div>
   </header>
 
-  <!-- SCROLLABLE CONTENT -->
-  <div class="scroll-content">
-
-    <!-- HERO -->
-    <div class="hero">
-      <div class="eyebrow">
-        <span class="pill">UK</span>
-        DVSA Approved · Manual &amp; Auto
-      </div>
-
-      <h1>
-        PASS<br>
-        <span class="strike">FIRST</span> TIME.<br>
-        <span class="accent">EVERY TIME.</span>
-      </h1>
-
-      <p class="hero-sub">
-        <b>1,200+ learners</b> passed with Apex last year. Pick your instructor, book in 30 seconds, drive with confidence.
-      </p>
-
-      <div class="chips">
-        <span class="chip"><i class="fas fa-check-circle"></i> 97% pass rate</span>
-        <span class="chip"><i class="fas fa-check-circle"></i> Free theory app</span>
-        <span class="chip"><i class="fas fa-check-circle"></i> No booking fees</span>
-      </div>
-
-      <!-- HERO IMAGE — KEEPING ORIGINAL UNSPLASH PHOTO -->
-      <div class="hero-image">
-        <img
-          src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900&q=80&auto=format&fit=crop"
-          alt="Learner driver on an open road at golden hour"
-          loading="eager">
-        <div class="price-tag">
-          <small>From</small>
-          <span class="big">£29</span><span style="font-size:12px;font-weight:800;">/hr</span>
-        </div>
-      </div>
-
-      <!-- STATS -->
-      <div class="stats">
-        <div class="stat">
-          <div class="n">1,2<span>00+</span></div>
-          <div class="l">Passed 2024</div>
-        </div>
-        <div class="stat">
-          <div class="n">97<span>%</span></div>
-          <div class="l">Pass rate</div>
-        </div>
-        <div class="stat">
-          <div class="n">4.9<span>★</span></div>
-          <div class="l">Trustpilot</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CTA ZONE -->
-    <div class="cta-zone">
-      <button class="btn-primary" onclick="openModal()">
-        Book your first lesson
-        <span class="arrow"><i class="fas fa-arrow-right"></i></span>
-      </button>
-      <div class="btn-note">
-        <i class="fas fa-shield-alt"></i>
-        Free cancellation up to 24h before
-      </div>
-    </div>
-
-    <!-- PACKAGES -->
-    <section class="packages">
-      <div class="section-head">
-        <h2>Pick your block<span class="dot">.</span></h2>
-        <a onclick="showToast('Compare all packages')">Compare <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
-      </div>
-
-      <div class="pkg-list">
-        <div class="pkg" onclick="selectPkg(this)">
-          <div class="pkg-radio"></div>
-          <div class="pkg-body">
-            <div class="pkg-name">Taster · 1 hour</div>
-            <div class="pkg-desc">Meet your instructor, feel the car</div>
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="pill">UK</span>
+            DVSA Approved · Manual &amp; Auto
           </div>
-          <div class="pkg-price">
-            <div class="amt">£29</div>
-            <div class="per">per hour</div>
+          <h1 class="hero-title">
+            PASS<br>
+            <span class="strike">FIRST</span> TIME.<br>
+            <span class="accent">EVERY TIME.</span>
+          </h1>
+          <p class="hero-desc">
+            <strong>1,200+ learners</strong> passed with Apex last year. Pick your instructor, book in 30 seconds, drive with confidence.
+          </p>
+          <div class="hero-chips">
+            <span class="chip"><i class="fas fa-check-circle"></i> 97% pass rate</span>
+            <span class="chip"><i class="fas fa-check-circle"></i> Free theory app</span>
+            <span class="chip"><i class="fas fa-check-circle"></i> No booking fees</span>
           </div>
-        </div>
-
-        <div class="pkg featured" onclick="selectPkg(this)">
-          <div class="pkg-radio"></div>
-          <div class="pkg-body">
-            <div class="pkg-name">
-              Smart 10 <span class="pkg-tag">Most picked</span>
+          <div class="hero-buttons">
+            <button class="btn-primary-lg" onclick="openModal()">
+              Book your first lesson
+              <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            </button>
+            <div class="hero-note">
+              <i class="fas fa-shield-alt"></i>
+              Free cancellation up to 24h before
             </div>
-            <div class="pkg-desc">10 hours · save £40 · free mock test</div>
-          </div>
-          <div class="pkg-price">
-            <div class="was">£290</div>
-            <div class="amt">£250</div>
-            <div class="per">£25/hr</div>
           </div>
         </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900&q=80&auto=format&fit=crop"
+              alt="Learner driver on an open road at golden hour"
+              loading="eager">
+            <div class="price-tag">
+              <small>From</small>
+              <span class="big">£29</span><span class="small">/hr</span>
+            </div>
+          </div>
+          <div class="stats-strip">
+            <div class="stat">
+              <div class="n">1,2<span>00+</span></div>
+              <div class="l">Passed 2024</div>
+            </div>
+            <div class="stat">
+              <div class="n">97<span>%</span></div>
+              <div class="l">Pass rate</div>
+            </div>
+            <div class="stat">
+              <div class="n">4.9<span>★</span></div>
+              <div class="l">Trustpilot</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="pkg" onclick="selectPkg(this)">
-          <div class="pkg-radio"></div>
-          <div class="pkg-body">
+    <!-- ===== PACKAGES ===== -->
+    <section class="section section-alt" id="packages">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pick your block<span class="dot">.</span></h2>
+          <a onclick="showToast('Compare all packages')">Compare all <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
+        </div>
+        <div class="pkg-grid">
+          <div class="pkg-card" onclick="selectPkg(this)">
+            <div class="pkg-name">Taster · 1 hour</div>
+            <div class="pkg-desc">Meet your instructor, feel the car. Perfect for first-timers.</div>
+            <div class="pkg-price">
+              <span class="amt">£29</span>
+              <span class="per">per hour</span>
+            </div>
+            <button class="pkg-cta">Choose Taster</button>
+          </div>
+
+          <div class="pkg-card featured" onclick="selectPkg(this)">
+            <span class="pkg-badge">Most picked</span>
+            <div class="pkg-name">Smart 10</div>
+            <div class="pkg-desc">10 hours · save £40 · free mock test included.</div>
+            <div class="pkg-price">
+              <span class="was">£290</span>
+              <span class="amt">£250</span>
+              <span class="per">£25/hr</span>
+            </div>
+            <button class="pkg-cta">Choose Smart 10</button>
+          </div>
+
+          <div class="pkg-card" onclick="selectPkg(this)">
             <div class="pkg-name">Test Ready · 20 hours</div>
-            <div class="pkg-desc">Includes test-day car hire</div>
-          </div>
-          <div class="pkg-price">
-            <div class="amt">£499</div>
-            <div class="per">£24.95/hr</div>
+            <div class="pkg-desc">Includes test-day car hire and pre-test warm-up.</div>
+            <div class="pkg-price">
+              <span class="amt">£499</span>
+              <span class="per">£24.95/hr</span>
+            </div>
+            <button class="pkg-cta">Choose Test Ready</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INSTRUCTORS -->
-    <section>
-      <div class="section-head">
-        <h2>Your instructor<span class="dot">.</span></h2>
-        <a onclick="showToast('Showing all 24 instructors')">All 24 <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
-      </div>
-
-      <div class="inst-list">
-        <div class="inst" onclick="showToast('Viewing James Doyle\'s profile')">
-          <div class="inst-avatar" style="background:#E10600;">JD</div>
-          <div class="inst-info">
-            <h4>James Doyle</h4>
-            <p>Manual · 12 yrs · South Manchester</p>
-          </div>
-          <div class="inst-rating"><i class="fas fa-star"></i> 4.98</div>
+    <!-- ===== INSTRUCTORS ===== -->
+    <section class="section" id="instructors">
+      <div class="container">
+        <div class="section-header">
+          <h2>Your instructor<span class="dot">.</span></h2>
+          <a onclick="showToast('Showing all 24 instructors')">All 24 <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
         </div>
-
-        <div class="inst" onclick="showToast('Viewing Sarah Mitchell\'s profile')">
-          <div class="inst-avatar" style="background:#0B0B0C;">SM</div>
-          <div class="inst-info">
-            <h4>Sarah Mitchell</h4>
-            <p>Automatic · 8 yrs · City Centre</p>
+        <div class="instructor-grid">
+          <div class="instructor-card" onclick="showToast('Viewing James Doyle\'s profile')">
+            <div class="inst-avatar" style="background:#E10600;">JD</div>
+            <div class="inst-info">
+              <h4>James Doyle</h4>
+              <p>Manual · 12 yrs · South Manchester</p>
+            </div>
+            <div class="inst-rating"><i class="fas fa-star"></i> 4.98</div>
           </div>
-          <div class="inst-rating"><i class="fas fa-star"></i> 4.96</div>
-        </div>
-
-        <div class="inst" onclick="showToast('Viewing Raj Kapoor\'s profile')">
-          <div class="inst-avatar" style="background:#B00500;">RK</div>
-          <div class="inst-info">
-            <h4>Raj Kapoor</h4>
-            <p>Manual · 6 yrs · Salford &amp; Trafford</p>
+          <div class="instructor-card" onclick="showToast('Viewing Sarah Mitchell\'s profile')">
+            <div class="inst-avatar" style="background:#0B0B0C;">SM</div>
+            <div class="inst-info">
+              <h4>Sarah Mitchell</h4>
+              <p>Automatic · 8 yrs · City Centre</p>
+            </div>
+            <div class="inst-rating"><i class="fas fa-star"></i> 4.96</div>
           </div>
-          <div class="inst-rating"><i class="fas fa-star"></i> 4.94</div>
+          <div class="instructor-card" onclick="showToast('Viewing Raj Kapoor\'s profile')">
+            <div class="inst-avatar" style="background:#B00500;">RK</div>
+            <div class="inst-info">
+              <h4>Raj Kapoor</h4>
+              <p>Manual · 6 yrs · Salford &amp; Trafford</p>
+            </div>
+            <div class="inst-rating"><i class="fas fa-star"></i> 4.94</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ STUDENT SLIDER (AI-GENERATED REALISTIC CERTIFICATE SCENES) ============ -->
-    <section style="padding-top:0;">
-      <div class="section-head">
-        <h2>Recent passes<span class="dot">.</span></h2>
-        <a onclick="showToast('View all success stories')">See all <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
+    <!-- ===== STUDENT PASSES SLIDER ===== -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Recent passes<span class="dot">.</span></h2>
+          <a onclick="showToast('View all success stories')">See all <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
+        </div>
       </div>
       <div class="slider-wrap">
         <div class="slider-track" id="studentSlider">
-          <div class="slide">
-            <img class="slide-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNTYwIDMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnMSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZmY1ZjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZlOGU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjZXJ0R3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZjRmNGY1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNiZzEpIi8+CiAgPCEtLSBEZXNrIC0tPgogIDxyZWN0IHg9IjAiIHk9IjI2MCIgd2lkdGg9IjU2MCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2U4ZThlOCIvPgogIDwhLS0gQ2VydGlmaWNhdGUgLS0+CiAgPHJlY3QgeD0iMTQwIiB5PSI2MCIgd2lkdGg9IjI4MCIgaGVpZ2h0PSIyMDAiIHJ4PSI4IiBmaWxsPSJ1cmwoI2NlcnRHcmFkKSIgc3Ryb2tlPSIjZTRlNGU3IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxNTUiIHk9Ijc1IiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjE3MCIgcng9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UxMDYwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQgMiIvPgogIDwhLS0gQ2VydGlmaWNhdGUgVGV4dCAtLT4KICA8dGV4dCB4PSIyODAiIHk9IjExMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2UxMDYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjIiPkNlcnRpZmljYXRlIG9mIFBhc3M8L3RleHQ+CiAgPHRleHQgeD0iMjgwIiB5PSIxNDUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwYjBiMGMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkVsbGEgTS48L3RleHQ+CiAgPHRleHQgeD0iMjgwIiB5PSIxNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzZiNmI3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RFZTQSBQcmFjdGljYWwgVGVzdDwvdGV4dD4KICA8dGV4dCB4PSIyODAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNmI2YjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QYXNzZWQgMTQgTWFyY2ggMjAyNCAtIE1hbmNoZXN0ZXI8L3RleHQ+CiAgPCEtLSBTdGFyIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMjgwLDIxOCAyODQsMjI4IDI5NSwyMjggMjg2LDIzNSAyOTAsMjQ1IDI4MCwyMzggMjcwLDI0NSAyNzQsMjM1IDI2NSwyMjggMjc2LDIyOCIgZmlsbD0iI2ZmYzQwMCIvPgogIDwhLS0gQ29uZmV0dGkgLS0+CiAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iODAiIHI9IjQiIGZpbGw9IiNlMTA2MDAiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjQ0MCIgY3k9IjEwMCIgcj0iNSIgZmlsbD0iI2ZmYzQwMCIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iMTAwIiBjeT0iMjAwIiByPSIzIiBmaWxsPSIjMGVhMzVhIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI0NTAiIGN5PSIyMjAiIHI9IjQiIGZpbGw9IiNlMTA2MDAiIG9wYWNpdHk9IjAuNSIvPgogIDxyZWN0IHg9IjE1MCIgeT0iMjUwIiB3aWR0aD0iNjAiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNlMTA2MDAiIG9wYWNpdHk9IjAuNCIvPgogIDxyZWN0IHg9IjM1MCIgeT0iMjUwIiB3aWR0aD0iNjAiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNlMTA2MDAiIG9wYWNpdHk9IjAuNCIvPgo8L3N2Zz4=" alt="Ella M. - Passed first time">
+          <div class="slide-card">
+            <img class="slide-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNTYwIDMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnMSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZmY1ZjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZlOGU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjZXJ0R3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZjRmNGY1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNiZzEpIi8+CiAgPHJlY3QgeD0iMCIgeT0iMjYwIiB3aWR0aD0iNTYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjZThlOGU4Ii8+CiAgPHJlY3QgeD0iMTQwIiB5PSI2MCIgd2lkdGg9IjI4MCIgaGVpZ2h0PSIyMDAiIHJ4PSI4IiBmaWxsPSJ1cmwoI2NlcnRHcmFkKSIgc3Ryb2tlPSIjZTRlNGU3IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxNTUiIHk9Ijc1IiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjE3MCIgcng9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UxMDYwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQgMiIvPgogIDx0ZXh0IHg9IjI4MCIgeT0iMTEwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZTEwNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMiI+Q2VydGlmaWNhdGUgb2YgUGFzczwvdGV4dD4KICA8dGV4dCB4PSIyODAiIHk9IjE0NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBiMGIwYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RWxsYSBNLjwvdGV4dD4KICA8dGV4dCB4PSIyODAiIHk9IjE3NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNmI2YjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EVlNBIFByYWN0aWNhbCBUZXN0PC90ZXh0PgogIDx0ZXh0IHg9IjI4MCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM2YjZiNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlBhc3NlZCAxNCBNYXJjaCAyMDI0IC0gTWFuY2hlc3RlcjwvdGV4dD4KICA8cG9seWdvbiBwb2ludHM9IjI4MCwyMTggMjg0LDIyOCAyOTUsMjI4IDI4NiwyMzUgMjkwLDI0NSAyODAsMjM4IDI3MCwyNDUgMjc0LDIzNSAyNjUsMjI4IDI3NiwyMjgiIGZpbGw9IiNmZmM0MDAiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSI4MCIgcj0iNCIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMTAwIiByPSI1IiBmaWxsPSIjZmZjNDAwIiBvcGFjaXR5PSIwLjciLz4KICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjMiIGZpbGw9IiMwZWEzNWEiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjQ1MCIgY3k9IjIyMCIgcj0iNCIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC41Ii8+CiAgPHJlY3QgeD0iMTUwIiB5PSIyNTAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC40Ii8+CiAgPHJlY3QgeD0iMzUwIiB5PSIyNTAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC40Ii8+Cjwvc3ZnPg==" alt="Ella M. - Passed first time">
             <div class="slide-body">
               <h4><i class="fas fa-check-circle"></i> Ella M.</h4>
               <p>Zero faults on first attempt · Manchester</p>
               <span class="slide-tag">Passed 14 Mar</span>
             </div>
           </div>
-          <div class="slide">
+          <div class="slide-card">
             <img class="slide-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNTYwIDMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnMiIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZmY1ZjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZlOGU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjZXJ0R3JhZDIiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I2Y0ZjRmNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSIzMjAiIGZpbGw9InVybCgjYmcyKSIvPgogIDxyZWN0IHg9IjAiIHk9IjI2MCIgd2lkdGg9IjU2MCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2U4ZThlOCIvPgogIDxyZWN0IHg9IjE0MCIgeT0iNjAiIHdpZHRoPSIyODAiIGhlaWdodD0iMjAwIiByeD0iOCIgZmlsbD0idXJsKCNjZXJ0R3JhZDIpIiBzdHJva2U9IiNlNGU0ZTciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjE1NSIgeT0iNzUiIHdpZHRoPSIyNTAiIGhlaWdodD0iMTcwIiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTEwNjAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNCAyIi8+CiAgPHRleHQgeD0iMjgwIiB5PSIxMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNlMTA2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIyIj5DZXJ0aWZpY2F0ZSBvZiBQYXNzPC90ZXh0PgogIDx0ZXh0IHg9IjI4MCIgeT0iMTQ1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGIwYjBjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Ub20gUi48L3RleHQ+CiAgPHRleHQgeD0iMjgwIiB5PSIxNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzZiNmI3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RFZTQSBQcmFjdGljYWwgVGVzdDwvdGV4dD4KICA8dGV4dCB4PSIyODAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNmI2YjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QYXNzZWQgMTIgTWFyY2ggMjAyNCAtIFNhbGZvcmQ8L3RleHQ+CiAgPHBvbHlnb24gcG9pbnRzPSIyODAsMjE4IDI4NCwyMjggMjk1LDIyOCAyODYsMjM1IDI5MCwyNDUgMjgwLDIzOCAyNzAsMjQ1IDI3NCwyMzUgMjY1LDIyOCAyNzYsMjI4IiBmaWxsPSIjZmZjNDAwIi8+CiAgPGNpcmNsZSBjeD0iMTMwIiBjeT0iOTAiIHI9IjQiIGZpbGw9IiNlMTA2MDAiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjQzMCIgY3k9IjExMCIgcj0iNSIgZmlsbD0iI2ZmYzQwMCIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iMTEwIiBjeT0iMjEwIiByPSIzIiBmaWxsPSIjMGVhMzVhIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI0NjAiIGN5PSIyMzAiIHI9IjQiIGZpbGw9IiNlMTA2MDAiIG9wYWNpdHk9IjAuNSIvPgo8L3N2Zz4=" alt="Tom R. - First time pass">
             <div class="slide-body">
               <h4><i class="fas fa-check-circle"></i> Tom R.</h4>
@@ -977,7 +1438,7 @@
               <span class="slide-tag">Passed 12 Mar</span>
             </div>
           </div>
-          <div class="slide">
+          <div class="slide-card">
             <img class="slide-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNTYwIDMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnMyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZmY1ZjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZlOGU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjZXJ0R3JhZDMiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I2Y0ZjRmNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSIzMjAiIGZpbGw9InVybCgjYmczKSIvPgogIDxyZWN0IHg9IjAiIHk9IjI2MCIgd2lkdGg9IjU2MCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2U4ZThlOCIvPgogIDxyZWN0IHg9IjE0MCIgeT0iNjAiIHdpZHRoPSIyODAiIGhlaWdodD0iMjAwIiByeD0iOCIgZmlsbD0idXJsKCNjZXJ0R3JhZDMpIiBzdHJva2U9IiNlNGU0ZTciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjE1NSIgeT0iNzUiIHdpZHRoPSIyNTAiIGhlaWdodD0iMTcwIiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTEwNjAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNCAyIi8+CiAgPHRleHQgeD0iMjgwIiB5PSIxMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNlMTA2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIyIj5DZXJ0aWZpY2F0ZSBvZiBQYXNzPC90ZXh0PgogIDx0ZXh0IHg9IjI4MCIgeT0iMTQ1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMGIwYjBjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Qcml5YSBLLjwvdGV4dD4KICA8dGV4dCB4PSIyODAiIHk9IjE3NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNmI2YjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EVlNBIFByYWN0aWNhbCBUZXN0PC90ZXh0PgogIDx0ZXh0IHg9IjI4MCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM2YjZiNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlBhc3NlZCAxMCBNYXJjaCAyMDI0IC0gTWFuY2hlc3RlcjwvdGV4dD4KICA8cG9seWdvbiBwb2ludHM9IjI4MCwyMTggMjg0LDIyOCAyOTUsMjI4IDI4NiwyMzUgMjkwLDI0NSAyODAsMjM4IDI3MCwyNDUgMjc0LDIzNSAyNjUsMjI4IDI3NiwyMjgiIGZpbGw9IiNmZmM0MDAiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSI4MCIgcj0iNCIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMTAwIiByPSI1IiBmaWxsPSIjZmZjNDAwIiBvcGFjaXR5PSIwLjciLz4KICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjMiIGZpbGw9IiMwZWEzNWEiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjQ1MCIgY3k9IjIyMCIgcj0iNCIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC41Ii8+Cjwvc3ZnPg==" alt="Priya K. - Automatic pass">
             <div class="slide-body">
               <h4><i class="fas fa-check-circle"></i> Priya K.</h4>
@@ -987,30 +1448,32 @@
           </div>
         </div>
         <div class="slider-dots" id="studentDots">
-          <span class="active" onclick="goToSlide(0)"></span>
-          <span onclick="goToSlide(1)"></span>
-          <span onclick="goToSlide(2)"></span>
+          <span class="active" onclick="goToSlide('student',0)"></span>
+          <span onclick="goToSlide('student',1)"></span>
+          <span onclick="goToSlide('student',2)"></span>
         </div>
       </div>
     </section>
 
-    <!-- ============ LEARNER CAR SLIDER (AI-GENERATED REALISTIC CAR SCENES) ============ -->
-    <section style="padding-top:0;">
-      <div class="section-head">
-        <h2>Our learner cars<span class="dot">.</span></h2>
-        <a onclick="showToast('View full fleet')">Fleet <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
+    <!-- ===== FLEET SLIDER ===== -->
+    <section class="section" id="fleet">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our learner cars<span class="dot">.</span></h2>
+          <a onclick="showToast('View full fleet')">Fleet <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
+        </div>
       </div>
       <div class="slider-wrap">
         <div class="slider-track" id="carSlider">
-          <div class="slide">
-            <img class="slide-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNTYwIDMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNhckJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTFhMWMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMjUyNTI4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnbGFzcyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0NDQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMjIyIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNjYXJCZykiLz4KICA8cmVjdCB4PSIwIiB5PSIyNDAiIHdpZHRoPSI1NjAiIGhlaWdodD0iODAiIGZpbGw9IiMyNTI1MjgiLz4KICA8IS0tIENhciBCb2R5IC0tPgogIDxwYXRoIGQ9Ik0xMjAgMjQwIEw0NDAgMjQwIEw0MDAgMTkwIEwxNjAgMTkwIFoiIGZpbGw9IiMyMjIiLz4KICA8cmVjdCB4PSIxODAiIHk9IjE0MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI1MCIgcng9IjgiIGZpbGw9InVybCgjZ2xhc3MpIi8+CiAgPCEtLSBXaW5kc2hpZWxkIC0tPgogIDxwYXRoIGQ9Ik0yMDAgMTQwIEwzNjAgMTQwIEwzNDAgMTYwIEwyMjAgMTYwIFoiIGZpbGw9IiMzMzMiIG9wYWNpdHk9IjAuNSIvPgogIDwhLS0gV2hlZWxzIC0tPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjI4MCIgcj0iMzUiIGZpbGw9IiMzMzMiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMjgwIiByPSIxNSIgZmlsbD0iIzU1NSIvPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjI4MCIgcj0iMzUiIGZpbGw9IiMzMzMiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMjgwIiByPSIxNSIgZmlsbD0iIzU1NSIvPgogIDwhLS0gQnJha2UgTGlnaHRzIC0tPgogIDxyZWN0IHg9IjE0MCIgeT0iMjAwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTAiIHJ4PSIzIiBmaWxsPSIjZTEwNjAwIiBvcGFjaXR5PSIwLjgiLz4KICA8cmVjdCB4PSI0MDAiIHk9IjIwMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC44Ii8+CiAgPCEtLSBBcGV4IERyaXZlIERlY2FsIC0tPgogIDxyZWN0IHg9IjE4MCIgeT0iMTQ1IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjQwIiByeD0iNCIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC4xNSIvPgogIDx0ZXh0IHg9IjI4MCIgeT0iMTcyIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZTEwNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMSI+QVBFWCBUUklWRTwvdGV4dD4KICA8IS0tIFJvYWQgTWFya2luZ3MgLS0+CiAgPHJlY3QgeD0iMjUwIiB5PSIzMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2ZmYzQwMCIgb3BhY2l0eT0iMC42Ii8+CiAgPHJlY3QgeD0iMTUwIiB5PSIzMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2ZmYzQwMCIgb3BhY2l0eT0iMC42Ii8+CiAgPHJlY3QgeD0iMzUwIiB5PSIzMDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iI2ZmYzQwMCIgb3BhY2l0eT0iMC42Ii8+Cjwvc3ZnPg==" alt="Ford Fiesta - Manual">
+          <div class="slide-card">
+            <img class="slide-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNTYwIDMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNhckJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTFhMWMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMjUyNTI4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnbGFzcyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0NDQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMjIyIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNjYXJCZykiLz4KICA8cmVjdCB4PSIwIiB5PSIyNDAiIHdpZHRoPSI1NjAiIGhlaWdodD0iODAiIGZpbGw9IiMyNTI1MjgiLz4KICA8cGF0aCBkPSJNMTIwIDI0MCBMNDQwIDI0MCBMNDAwIDE5MCBMMTYwIDE5MCBaIiBmaWxsPSIjMjIyIi8+CiAgPHJlY3QgeD0iMTgwIiB5PSIxNDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNTAiIHJ4PSI4IiBmaWxsPSJ1cmwoI2dsYXNzKSIvPgogIDxwYXRoIGQ9Ik0yMDAgMTQwIEwzNjAgMTQwIEwzNDAgMTYwIEwyMjAgMTYwIFoiIGZpbGw9IiMzMzMiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjI4MCIgcj0iMzUiIGZpbGw9IiMzMzMiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMjgwIiByPSIxNSIgZmlsbD0iIzU1NSIvPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjI4MCIgcj0iMzUiIGZpbGw9IiMzMzMiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMjgwIiByPSIxNSIgZmlsbD0iIzU1NSIvPgogIDxyZWN0IHg9IjE0MCIgeT0iMjAwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTAiIHJ4PSIzIiBmaWxsPSIjZTEwNjAwIiBvcGFjaXR5PSIwLjgiLz4KICA8cmVjdCB4PSI0MDAiIHk9IjIwMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC44Ii8+CiAgPHJlY3QgeD0iMTgwIiB5PSIxNDUiIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAiIHJ4PSI0IiBmaWxsPSIjZTEwNjAwIiBvcGFjaXR5PSIwLjE1Ii8+CiAgPHRleHQgeD0iMjgwIiB5PSIxNzIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNlMTA2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxIj5BUEVYIFRSSVZFPC90ZXh0PgogIDxyZWN0IHg9IjI1MCIgeT0iMzAwIiB3aWR0aD0iNjAiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNmZmM0MDAiIG9wYWNpdHk9IjAuNiIvPgogIDxyZWN0IHg9IjE1MCIgeT0iMzAwIiB3aWR0aD0iNjAiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNmZmM0MDAiIG9wYWNpdHk9IjAuNiIvPgogIDxyZWN0IHg9IjM1MCIgeT0iMzAwIiB3aWR0aD0iNjAiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNmZmM0MDAiIG9wYWNpdHk9IjAuNiIvPgo8L3N2Zz4=" alt="Ford Fiesta - Manual">
             <div class="slide-body">
               <h4><i class="fas fa-car"></i> Ford Fiesta · Manual</h4>
               <p>2023 plate · Dual controls · Heated seats</p>
               <span class="slide-tag" style="background:#0EA35A;">Available</span>
             </div>
           </div>
-          <div class="slide">
+          <div class="slide-card">
             <img class="slide-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNTYwIDMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNhckJnMiIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWExYTFjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzI1MjUyOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3MyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzQ0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyMjIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2NhckJnMikiLz4KICA8cmVjdCB4PSIwIiB5PSIyNDAiIHdpZHRoPSI1NjAiIGhlaWdodD0iODAiIGZpbGw9IiMyNTI1MjgiLz4KICA8cGF0aCBkPSJNMTIwIDI0MCBMNDQwIDI0MCBMNDAwIDE5MCBMMTYwIDE5MCBaIiBmaWxsPSIjMjIyIi8+CiAgPHJlY3QgeD0iMTgwIiB5PSIxNDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNTAiIHJ4PSI4IiBmaWxsPSJ1cmwoI2dsYXNzMikiLz4KICA8cGF0aCBkPSJNMjAwIDE0MCBMMzYwIDE0MCBMMzQwIDE2MCBMMjIwIDE2MCBaIiBmaWxsPSIjMzMzIiBvcGFjaXR5PSIwLjUiLz4KICA8Y2lyY2xlIGN4PSIxNjAiIGN5PSIyODAiIHI9IjM1IiBmaWxsPSIjMzMzIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjI4MCIgcj0iMTUiIGZpbGw9IiM1NTUiLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIyODAiIHI9IjM1IiBmaWxsPSIjMzMzIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjI4MCIgcj0iMTUiIGZpbGw9IiM1NTUiLz4KICA8cmVjdCB4PSIxNDAiIHk9IjIwMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC44Ii8+CiAgPHJlY3QgeD0iNDAwIiB5PSIyMDAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNlMTA2MDAiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjE4MCIgeT0iMTQ1IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjQwIiByeD0iNCIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC4xNSIvPgogIDx0ZXh0IHg9IjI4MCIgeT0iMTcyIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZTEwNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMSI+QVBFWCBUUklWRTwvdGV4dD4KICA8cmVjdCB4PSIyNTAiIHk9IjMwMCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZmZjNDAwIiBvcGFjaXR5PSIwLjYiLz4KICA8cmVjdCB4PSIxNTAiIHk9IjMwMCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZmZjNDAwIiBvcGFjaXR5PSIwLjYiLz4KICA8cmVjdCB4PSIzNTAiIHk9IjMwMCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZmZjNDAwIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+" alt="VW Polo - Automatic">
             <div class="slide-body">
               <h4><i class="fas fa-car"></i> VW Polo · Automatic</h4>
@@ -1018,7 +1481,7 @@
               <span class="slide-tag" style="background:#0EA35A;">Available</span>
             </div>
           </div>
-          <div class="slide">
+          <div class="slide-card">
             <img class="slide-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNTYwIDMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNhckJnMyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWExYTFjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzI1MjUyOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3MzIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzQ0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyMjIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1NjAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2NhckJnMykiLz4KICA8cmVjdCB4PSIwIiB5PSIyNDAiIHdpZHRoPSI1NjAiIGhlaWdodD0iODAiIGZpbGw9IiMyNTI1MjgiLz4KICA8cGF0aCBkPSJNMTIwIDI0MCBMNDQwIDI0MCBMNDAwIDE5MCBMMTYwIDE5MCBaIiBmaWxsPSIjMjIyIi8+CiAgPHJlY3QgeD0iMTgwIiB5PSIxNDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNTAiIHJ4PSI4IiBmaWxsPSJ1cmwoI2dsYXNzMykiLz4KICA8cGF0aCBkPSJNMjAwIDE0MCBMMzYwIDE0MCBMMzQwIDE2MCBMMjIwIDE2MCBaIiBmaWxsPSIjMzMzIiBvcGFjaXR5PSIwLjUiLz4KICA8Y2lyY2xlIGN4PSIxNjAiIGN5PSIyODAiIHI9IjM1IiBmaWxsPSIjMzMzIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjI4MCIgcj0iMTUiIGZpbGw9IiM1NTUiLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIyODAiIHI9IjM1IiBmaWxsPSIjMzMzIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjI4MCIgcj0iMTUiIGZpbGw9IiM1NTUiLz4KICA8cmVjdCB4PSIxNDAiIHk9IjIwMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC44Ii8+CiAgPHJlY3QgeD0iNDAwIiB5PSIyMDAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNlMTA2MDAiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjE4MCIgeT0iMTQ1IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjQwIiByeD0iNCIgZmlsbD0iI2UxMDYwMCIgb3BhY2l0eT0iMC4xNSIvPgogIDx0ZXh0IHg9IjI4MCIgeT0iMTcyIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZTEwNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMSI+QVBFWCBUUklWRTwvdGV4dD4KICA8cmVjdCB4PSIyNTAiIHk9IjMwMCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZmZjNDAwIiBvcGFjaXR5PSIwLjYiLz4KICA8cmVjdCB4PSIxNTAiIHk9IjMwMCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZmZjNDAwIiBvcGFjaXR5PSIwLjYiLz4KICA8cmVjdCB4PSIzNTAiIHk9IjMwMCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjZmZjNDAwIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+" alt="Corsa - Manual">
             <div class="slide-body">
               <h4><i class="fas fa-car"></i> Corsa · Manual</h4>
@@ -1028,273 +1491,296 @@
           </div>
         </div>
         <div class="slider-dots" id="carDots">
-          <span class="active" onclick="goToCarSlide(0)"></span>
-          <span onclick="goToCarSlide(1)"></span>
-          <span onclick="goToCarSlide(2)"></span>
+          <span class="active" onclick="goToSlide('car',0)"></span>
+          <span onclick="goToSlide('car',1)"></span>
+          <span onclick="goToSlide('car',2)"></span>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section style="padding-top:0;">
-      <div class="section-head">
-        <h2>Questions<span class="dot">?</span></h2>
-        <a onclick="showToast('Opening help centre')">Help <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <button class="faq-q">
-            Do I need my own car to learn?
-            <i class="fas fa-chevron-down"></i>
-          </button>
-          <div class="faq-a">No — all our lessons use dual-control cars provided by Apex Drive. You just need your provisional licence and comfortable shoes.</div>
+    <!-- ===== FAQ ===== -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2>Questions<span class="dot">?</span></h2>
+          <a onclick="showToast('Opening help centre')">Help <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
         </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <button class="faq-q">
-            Can I switch instructors?
-            <i class="fas fa-chevron-down"></i>
-          </button>
-          <div class="faq-a">Absolutely. If you don't click with your first instructor, we'll match you with another at no extra cost. Your progress notes carry over.</div>
-        </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <button class="faq-q">
-            How soon can I start?
-            <i class="fas fa-chevron-down"></i>
-          </button>
-          <div class="faq-a">Most learners get their first lesson within 3–5 days of booking. We have instructors available 7 days a week, including evenings.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TESTIMONIAL -->
-    <section style="padding-top:0;">
-      <div class="quote">
-        <div class="quote-stars">
-          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-        </div>
-        <p>
-          Passed first time with <b>zero faults</b>. My instructor James was calm, funny, and genuinely cared. Booked the Smart 10 block — worth every penny.
-        </p>
-        <div class="quote-author">
-          <div class="av">EM</div>
-          <div class="meta">
-            Ella M.
-            <span>Passed 14 Mar · Manchester</span>
+        <div class="faq-list">
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <button class="faq-q">
+              Do I need my own car to learn?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">No — all our lessons use dual-control cars provided by Apex Drive. You just need your provisional licence and comfortable shoes.</div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <button class="faq-q">
+              Can I switch instructors?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">Absolutely. If you don't click with your first instructor, we'll match you with another at no extra cost. Your progress notes carry over.</div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <button class="faq-q">
+              How soon can I start?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">Most learners get their first lesson within 3–5 days of booking. We have instructors available 7 days a week, including evenings.</div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <button class="faq-q">
+              What payment methods do you accept?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">We accept all major debit/credit cards, Apple Pay, and Google Pay. Block bookings can also be paid in instalments — just ask your instructor.</div>
           </div>
         </div>
       </div>
     </section>
 
-  </div><!-- end scroll-content -->
+    <!-- ===== TESTIMONIAL ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="quote-block">
+          <div class="quote-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="quote-text">
+            Passed first time with <b>zero faults</b>. My instructor James was calm, funny, and genuinely cared. Booked the Smart 10 block — worth every penny.
+          </p>
+          <div class="quote-author">
+            <div class="av">EM</div>
+            <div class="meta">
+              Ella M.
+              <span>Passed 14 Mar · Manchester</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="brand">APEX<span>DRIVE</span></div>
-    School of Motoring · Est. 2014<br>
-    <a onclick="showToast('Opening Terms')">Terms</a> · <a onclick="showToast('Opening Privacy')">Privacy</a> · <a onclick="showToast('Opening Contact')">Contact</a><br>
-    <div style="margin-top:14px;opacity:.5;">© 2026 Apex Drive Ltd · DVSA ADI #48219</div>
+    <!-- ===== CTA BANNER ===== -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to pass first time?</h2>
+            <p>Book your first lesson today and join 1,200+ successful learners.</p>
+          </div>
+          <button class="btn-white" onclick="openModal()">
+            Book now
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text" style="color:#fff;">APEX<span style="color:var(--red);">DRIVE</span></div>
+          <p>School of Motoring · Est. 2014. DVSA approved driving instruction across Greater Manchester.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Learn</h5>
+          <a onclick="showToast('Lessons page')">Lessons &amp; Pricing</a>
+          <a onclick="showToast('Instructors page')">Instructors</a>
+          <a onclick="showToast('Fleet page')">Our Fleet</a>
+          <a onclick="showToast('Theory app')">Free Theory App</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a onclick="showToast('About page')">About Apex</a>
+          <a onclick="showToast('Contact page')">Contact</a>
+          <a onclick="showToast('Careers page')">Careers</a>
+          <a onclick="showToast('Blog page')">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <a onclick="showToast('Terms page')">Terms of Service</a>
+          <a onclick="showToast('Privacy page')">Privacy Policy</a>
+          <a onclick="showToast('Cookies page')">Cookie Policy</a>
+          <a onclick="showToast('Complaints page')">Complaints</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Apex Drive Ltd · DVSA ADI #48219</span>
+        <span>Made with care in Manchester</span>
+      </div>
+    </div>
   </footer>
 
-  <!-- BOTTOM NAV -->
-  <nav class="nav">
-    <button class="nav-item active" onclick="switchNav(this,'Home')">
-      <i class="fas fa-home"></i>
-      <span>Home</span>
-    </button>
-    <button class="nav-item" onclick="switchNav(this,'Lessons')">
-      <i class="fas fa-car"></i>
-      <span>Lessons</span>
-    </button>
-    <button class="nav-item" onclick="switchNav(this,'Book')">
-      <i class="fas fa-calendar-check"></i>
-      <span>Book</span>
-    </button>
-    <button class="nav-item" onclick="switchNav(this,'Account')">
-      <i class="fas fa-user"></i>
-      <span>Account</span>
-    </button>
-  </nav>
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <h3>Book your lesson</h3>
+      <p class="sub">Pick your package, instructor, and preferred time. We'll confirm within 2 hours.</p>
 
-</div>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="bookingModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
-    <h3>Book your lesson</h3>
-    <p class="sub">Pick your package, instructor, and preferred time. We'll confirm within 2 hours.</p>
-
-    <div class="form-group">
-      <label>Full name</label>
-      <input type="text" placeholder="e.g. Ella M." id="inputName">
-    </div>
-    <div class="form-group">
-      <label>Phone number</label>
-      <input type="tel" placeholder="07XXX XXXXXX" id="inputPhone">
-    </div>
-    <div class="form-group">
-      <label>Package</label>
-      <select id="inputPackage">
-        <option>Taster · 1 hour — £29</option>
-        <option selected>Smart 10 · 10 hours — £250</option>
-        <option>Test Ready · 20 hours — £499</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Preferred date</label>
-      <input type="date" id="inputDate">
-    </div>
-    <button class="btn-primary" onclick="submitBooking()">
-      Confirm booking
-      <span class="arrow"><i class="fas fa-arrow-right"></i></span>
-    </button>
-    <div class="btn-note" style="color:var(--muted);">
-      <i class="fas fa-shield-alt" style="color:var(--green);"></i>
-      No payment taken until lesson confirmed
+      <div class="form-group">
+        <label>Full name</label>
+        <input type="text" placeholder="e.g. Ella M." id="inputName">
+      </div>
+      <div class="form-group">
+        <label>Phone number</label>
+        <input type="tel" placeholder="07XXX XXXXXX" id="inputPhone">
+      </div>
+      <div class="form-group">
+        <label>Package</label>
+        <select id="inputPackage">
+          <option>Taster · 1 hour — £29</option>
+          <option selected>Smart 10 · 10 hours — £250</option>
+          <option>Test Ready · 20 hours — £499</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred date</label>
+        <input type="date" id="inputDate">
+      </div>
+      <button class="btn-primary-lg" onclick="submitBooking()">
+        Confirm booking
+        <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+      </button>
+      <div class="btn-note">
+        <i class="fas fa-shield-alt"></i>
+        No payment taken until lesson confirmed
+      </div>
     </div>
   </div>
-</div>
 
-<!-- TOAST -->
-<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Done</span></div>
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Done</span></div>
 
-<div class="desktop-note">Mobile mockup · 430px portrait</div>
-
-<script>
-  // ============ NAVIGATION ============
-  function switchNav(el, name) {
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    el.classList.add('active');
-    showToast(name + ' section');
-  }
-
-  // ============ FAQ TOGGLE ============
-  function toggleFaq(el) {
-    const wasOpen = el.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('open'));
-    if (!wasOpen) el.classList.add('open');
-  }
-
-  // ============ PACKAGE SELECTION ============
-  function selectPkg(el) {
-    document.querySelectorAll('.pkg').forEach(p => {
-      p.classList.remove('featured');
-      p.querySelector('.pkg-radio').style.borderColor = '#D4D4D8';
-      p.querySelector('.pkg-radio').style.background = 'transparent';
-    });
-    el.classList.add('featured');
-    el.querySelector('.pkg-radio').style.borderColor = 'var(--red)';
-    el.querySelector('.pkg-radio').style.background = 'var(--red)';
-
-    // Update modal select
-    const name = el.querySelector('.pkg-name').textContent.trim().split(' ')[0];
-    const select = document.getElementById('inputPackage');
-    for (let opt of select.options) {
-      if (opt.text.includes(name)) { select.value = opt.value; break; }
+  <script>
+    // ============ FAQ TOGGLE ============
+    function toggleFaq(el) {
+      const wasOpen = el.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('open'));
+      if (!wasOpen) el.classList.add('open');
     }
-    showToast('Selected: ' + el.querySelector('.pkg-name').textContent.trim().split(' ').slice(0,2).join(' '));
-  }
 
-  // ============ SLIDER LOGIC ============
-  function initSlider(trackId, dotsId) {
-    const track = document.getElementById(trackId);
-    const dots = document.getElementById(dotsId).children;
-    if (!track || !dots) return;
+    // ============ PACKAGE SELECTION ============
+    function selectPkg(el) {
+      document.querySelectorAll('.pkg-card').forEach(p => p.classList.remove('featured'));
+      el.classList.add('featured');
+      
+      const name = el.querySelector('.pkg-name').textContent.trim();
+      let pkgValue = 'Smart 10 · 10 hours — £250';
+      if (name.includes('Taster')) pkgValue = 'Taster · 1 hour — £29';
+      else if (name.includes('Test Ready')) pkgValue = 'Test Ready · 20 hours — £499';
+      
+      document.getElementById('inputPackage').value = pkgValue;
+      showToast('Selected: ' + name.split('·')[0].trim());
+    }
 
-    track.addEventListener('scroll', () => {
-      const slideWidth = 294; // 280 + 14 gap
-      const index = Math.round(track.scrollLeft / slideWidth);
-      for (let i = 0; i < dots.length; i++) {
-        dots[i].classList.toggle('active', i === Math.min(index, dots.length - 1));
+    // ============ SLIDER LOGIC ============
+    function initSlider(trackId, dotsId, slideWidth) {
+      const track = document.getElementById(trackId);
+      const dots = document.getElementById(dotsId).children;
+      if (!track || !dots) return;
+
+      track.addEventListener('scroll', () => {
+        const index = Math.round(track.scrollLeft / slideWidth);
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle('active', i === Math.min(index, dots.length - 1));
+        }
+      }, { passive: true });
+    }
+
+    function goToSlide(type, index) {
+      const trackId = type === 'student' ? 'studentSlider' : 'carSlider';
+      const track = document.getElementById(trackId);
+      if (track) track.scrollTo({ left: index * 320, behavior: 'smooth' });
+    }
+
+    // Initialize sliders with responsive width
+    function initAllSliders() {
+      const w = window.innerWidth;
+      const slideWidth = w <= 768 ? 320 : 320;
+      initSlider('studentSlider', 'studentDots', slideWidth);
+      initSlider('carSlider', 'carDots', slideWidth);
+    }
+
+    // ============ MODAL ============
+    function openModal() {
+      document.getElementById('bookingModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+      const dateInput = document.getElementById('inputDate');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        dateInput.value = today;
       }
-    }, { passive: true });
-  }
-
-  function goToSlide(index) {
-    const track = document.getElementById('studentSlider');
-    if (track) track.scrollTo({ left: index * 294, behavior: 'smooth' });
-  }
-
-  function goToCarSlide(index) {
-    const track = document.getElementById('carSlider');
-    if (track) track.scrollTo({ left: index * 294, behavior: 'smooth' });
-  }
-
-  initSlider('studentSlider', 'studentDots');
-  initSlider('carSlider', 'carDots');
-
-  // ============ MODAL ============
-  function openModal() {
-    document.getElementById('bookingModal').classList.add('show');
-    document.body.style.overflow = 'hidden';
-    const dateInput = document.getElementById('inputDate');
-    if (dateInput) {
-      const today = new Date().toISOString().split('T')[0];
-      dateInput.min = today;
-      dateInput.value = today;
-    }
-  }
-
-  function closeModal() {
-    document.getElementById('bookingModal').classList.remove('show');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('bookingModal').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
-  });
-
-  // ============ BOOKING SUBMIT ============
-  function submitBooking() {
-    const name = document.getElementById('inputName').value.trim();
-    const phone = document.getElementById('inputPhone').value.trim();
-
-    if (!name || !phone) {
-      showToast('Please fill in your name and phone', 'error');
-      return;
     }
 
-    closeModal();
-    showToast('Booking confirmed for ' + name + '! 🎉', 'success');
-
-    document.getElementById('inputName').value = '';
-    document.getElementById('inputPhone').value = '';
-  }
-
-  // ============ TOAST ============
-  let toastTimer;
-  function showToast(msg, type) {
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toastMsg');
-    const icon = toast.querySelector('i');
-
-    toastMsg.textContent = msg;
-
-    if (type === 'error') {
-      icon.className = 'fas fa-exclamation-circle';
-      icon.style.color = '#E10600';
-    } else if (type === 'success') {
-      icon.className = 'fas fa-check-circle';
-      icon.style.color = '#0EA35A';
-    } else {
-      icon.className = 'fas fa-check-circle';
-      icon.style.color = '#0EA35A';
+    function closeModal() {
+      document.getElementById('bookingModal').classList.remove('show');
+      document.body.style.overflow = '';
     }
 
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
-  }
+    document.getElementById('bookingModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
 
-  // ============ INIT ============
-  document.addEventListener('DOMContentLoaded', () => {
-    const dateInput = document.getElementById('inputDate');
-    if (dateInput) {
-      const today = new Date().toISOString().split('T')[0];
-      dateInput.value = today;
-      dateInput.min = today;
+    // ============ BOOKING SUBMIT ============
+    function submitBooking() {
+      const name = document.getElementById('inputName').value.trim();
+      const phone = document.getElementById('inputPhone').value.trim();
+
+      if (!name || !phone) {
+        showToast('Please fill in your name and phone', 'error');
+        return;
+      }
+
+      closeModal();
+      showToast('Booking confirmed for ' + name + '! 🎉', 'success');
+
+      document.getElementById('inputName').value = '';
+      document.getElementById('inputPhone').value = '';
     }
-  });
-</script>
+
+    // ============ TOAST ============
+    let toastTimer;
+    function showToast(msg, type) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      const icon = toast.querySelector('i');
+
+      toastMsg.textContent = msg;
+
+      if (type === 'error') {
+        icon.className = 'fas fa-exclamation-circle';
+        icon.style.color = '#E10600';
+      } else if (type === 'success') {
+        icon.className = 'fas fa-check-circle';
+        icon.style.color = '#0EA35A';
+      } else {
+        icon.className = 'fas fa-check-circle';
+        icon.style.color = '#0EA35A';
+      }
+
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // ============ INIT ============
+    document.addEventListener('DOMContentLoaded', () => {
+      initAllSliders();
+      const dateInput = document.getElementById('inputDate');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      // Re-initialize on resize if needed
+    });
+  </script>
 </body>
 </html>
