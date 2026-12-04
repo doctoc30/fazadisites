@@ -1,1 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>PIVOT — Driving Lessons in Leeds with Jonah Ellis</title>
+<meta name="description" content="PIVOT Drive. One instructor, Jonah Ellis. Manual & automatic lessons across Leeds. First lesson £30." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#F5F0E6; --paper2:#EFE7D7; --card:#FFFDF7;
+  --ink:#122420; --ink2:#3E554E;
+  --teal:#0C3B3A; --teal2:#0A2E2D;
+  --coral:#FF4B26; --coral-d:#D93A1B;
+  --butter:#FFC53D; --sky:#7FC6BC;
+  --line:rgba(18,36,32,.16);
+  --shadow:0 24px 50px -22px rgba(12,40,36,.45);
+  --rad:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0B1D1B; --paper2:#0E2623; --card:#122B28;
+    --ink:#F2ECDC; --ink2:#A9BDB4;
+    --teal:#0C3B3A; --teal2:#071615;
+    --line:rgba(242,236,220,.16);
+    --shadow:0 24px 50px -22px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+.disp{font-family:"Bricolage Grotesque","Archivo",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:1024px){ .wrap{padding:0 40px 0 116px} }
 
+/* ---------- side rail (desktop) ---------- */
+.rail{display:none}
+@media(min-width:1024px){
+  .rail{display:flex;position:fixed;inset:0 auto 0 0;width:76px;z-index:60;background:var(--teal2);color:#F5F0E6;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
+  .rail .rbrand{writing-mode:vertical-rl;font-family:"Bricolage Grotesque";font-weight:800;letter-spacing:.34em;font-size:15px}
+  .rail .rdot{width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 5px rgba(255,75,38,.22);animation:pulse 2.4s infinite}
+  .rail .rmono{writing-mode:vertical-rl;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.22em;opacity:.75}
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+
+/* ---------- top strip + header ---------- */
+.strip{background:var(--teal);color:#EDE6D2;font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.14em}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:9px;padding-bottom:9px}
+.strip a{color:var(--butter);text-decoration:none;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font-family:"Bricolage Grotesque";font-weight:800;font-size:30px;letter-spacing:.02em;line-height:1}
+.logo b i{font-style:normal;color:var(--coral)}
+.logo span{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.14em;color:var(--ink2);display:none}
+@media(min-width:640px){.logo span{display:block}}
+.hbtns{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:2px solid var(--ink);transition:transform .18s ease,background .18s ease,color .18s ease;white-space:nowrap}
+@media(max-width:480px){.btn{padding:0 15px;font-size:14.5px}.logo b{font-size:25px}.indexbtn{padding:0 13px;font-size:14px;min-height:46px}}
+.btn:active{transform:scale(.97)}
+.btn-coral{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn-coral:hover{background:var(--coral-d)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-teal{background:var(--teal);border-color:var(--teal);color:#F5F0E6}
+.indexbtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);font-weight:700;font-size:15px}
+.indexbtn .bars{display:grid;gap:4px}
+.indexbtn .bars i{display:block;width:20px;height:2.5px;background:currentColor;border-radius:2px}
+.indexbtn .bars i:nth-child(2){width:14px}
+.hcall{display:none}
+@media(min-width:760px){.hcall{display:inline-flex}}
+
+/* ---------- index drawer ---------- */
+.drawer{position:fixed;inset:0;z-index:90;pointer-events:none}
+.drawer .scrim{position:absolute;inset:0;background:rgba(6,20,18,.55);opacity:0;transition:opacity .35s}
+.drawer .panel{position:absolute;top:0;right:0;height:100dvh;width:min(430px,92vw);background:var(--teal2);color:#F5F0E6;transform:translateX(105%);transition:transform .45s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;overflow-y:auto}
+.drawer.open{pointer-events:auto}
+.drawer.open .scrim{opacity:1}
+.drawer.open .panel{transform:none}
+.panel .phead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid rgba(245,240,230,.15)}
+.panel .phead span{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.2em;opacity:.7}
+.xbtn{width:46px;height:46px;border-radius:50%;border:2px solid rgba(245,240,230,.4);display:grid;place-items:center;font-size:20px;color:#F5F0E6}
+.pnav{padding:10px 22px}
+.pnav a{display:flex;align-items:baseline;gap:16px;text-decoration:none;padding:15px 2px;border-bottom:1px solid rgba(245,240,230,.12);font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(26px,6vw,32px);line-height:1.05}
+.drawer.open .pnav a{animation:slidein .5s both}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.drawer.open .pnav a:nth-child(2){animation-delay:.05s}.drawer.open .pnav a:nth-child(3){animation-delay:.1s}.drawer.open .pnav a:nth-child(4){animation-delay:.15s}.drawer.open .pnav a:nth-child(5){animation-delay:.2s}.drawer.open .pnav a:nth-child(6){animation-delay:.25s}.drawer.open .pnav a:nth-child(7){animation-delay:.3s}
+.pnav a small{font-family:"IBM Plex Mono";font-size:12px;color:var(--butter);font-weight:500}
+.pnav a:hover{color:var(--butter)}
+.panel .pfoot{margin-top:auto;padding:18px 22px 26px}
+.panel .pfoot img{border-radius:12px;height:130px;width:100%;object-fit:cover;margin-bottom:14px}
+.panel .pfoot p{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.1em;opacity:.75;margin:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:34px 0 0;overflow:hidden}
+.hero .kick{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.18em;color:var(--ink2);text-transform:uppercase}
+.hero .kick .pill{border:1.5px solid var(--ink);border-radius:999px;padding:6px 13px;color:var(--ink);display:inline-flex;align-items:center;min-height:32px}
+.hero .kick .pill b{color:var(--coral)}
+.hero h1{font-family:"Bricolage Grotesque";font-weight:800;line-height:.92;letter-spacing:-.01em;font-size:clamp(58px,12.5vw,148px);margin:18px 0 6px;text-transform:uppercase}
+.hero h1 .row{display:block;overflow:hidden}
+.hero h1 .row span{display:inline-block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .row:nth-child(2) span{animation-delay:.12s}
+.hero h1 .row:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero .sub{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin:14px 0 26px}
+.hero .sub p{margin:0;font-size:18.5px;font-weight:600;max-width:420px}
+.hero .sub p b{color:var(--coral-d)}
+.heroimg{position:relative}
+.heroimg .frame{border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.heroimg img.main{width:100%;height:clamp(300px,52vw,560px);object-fit:cover;object-position:center 62%;transform:scale(1.06);transition:transform 1.4s ease}
+.heroimg.in img.main{transform:scale(1)}
+.roadline{position:absolute;left:0;right:0;bottom:16%;height:26px;pointer-events:none}
+.roadline path{stroke:var(--butter);stroke-width:5;stroke-dasharray:26 20;fill:none;animation:dash 1.6s linear infinite;opacity:.95}
+@keyframes dash{to{stroke-dashoffset:-46}}
+.ticket{position:relative;margin:-58px 14px 0 auto;width:min(400px,92%);background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:20px 22px 16px;transform:rotate(-2.4deg);z-index:3;border:1px solid var(--line)}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}
+.ticket:before{left:-12px}.ticket:after{right:-12px}
+.ticket .trow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ticket .tlab{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.18em;color:var(--ink2)}
+.ticket .tprice{font-family:"Bricolage Grotesque";font-weight:800;font-size:44px;line-height:1;color:var(--teal)}
+@media (prefers-color-scheme: dark){.ticket .tprice{color:var(--butter)}}
+.ticket .tbig{font-family:"Bricolage Grotesque";font-weight:700;font-size:19px;margin:6px 0 2px}
+.ticket .tsmall{font-size:14px;color:var(--ink2);margin:0 0 12px}
+.ticket .perf{border-top:2px dashed var(--line);margin:4px -22px 12px;padding:12px 22px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.barcode{height:34px;flex:1;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 8px,transparent 8px 11px,var(--ink) 11px 12px,transparent 12px 16px);opacity:.85;border-radius:2px}
+.ticket .btn{min-height:46px;padding:0 18px;font-size:14.5px;white-space:nowrap}
+
+/* ---------- stats strip ---------- */
+.stats{margin:56px 0 0;background:var(--teal);color:#F5F0E6;border-radius:var(--rad);padding:26px 8px 20px;position:relative;overflow:hidden}
+.stats:before{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:radial-gradient(circle at 8px -3px,transparent 7px,var(--teal) 7.5px);background-size:22px 10px;opacity:.35}
+.stats .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 12px;text-align:center}
+@media(min-width:820px){.stats .grid{grid-template-columns:repeat(4,1fr)}}
+.stat b{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(38px,5.4vw,54px);line-height:1;display:block;color:var(--butter)}
+.stat span{font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+
+/* ---------- sections ---------- */
+section.blk{padding:78px 0 0}
+.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.shead .no{font-family:"IBM Plex Mono";font-size:13px;color:var(--coral);font-weight:600;letter-spacing:.1em}
+.shead h2{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(38px,6.4vw,64px);line-height:.98;margin:0;text-transform:uppercase}
+.shead h2 em{font-style:normal;color:var(--coral)}
+.slead{color:var(--ink2);font-size:18px;max-width:560px;margin:8px 0 30px}
+
+/* method rows */
+.mrow{border-top:2px solid var(--ink);padding:22px 4px;display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left}
+.mrow:last-of-type{border-bottom:2px solid var(--ink)}
+.mrow .n{font-family:"IBM Plex Mono";font-size:14px;color:var(--coral);font-weight:600}
+.mrow h3{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(24px,4.4vw,36px);margin:0;line-height:1.05;text-transform:uppercase}
+.mrow p{grid-column:2/3;margin:2px 0 0;color:var(--ink2);font-size:16px;max-width:520px}
+.mrow .arr{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:19px;transition:.25s;flex:none}
+.mrow:hover .arr{background:var(--coral);border-color:var(--coral);color:#fff;transform:rotate(-38deg)}
+
+/* cars spec sheet */
+.cars{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.cartabs{display:flex;gap:0;border-bottom:1.5px solid var(--line)}
+.cartabs button{flex:1;min-height:56px;font-family:"IBM Plex Mono";font-size:13px;letter-spacing:.1em;font-weight:600;padding:10px;background:var(--paper2);color:var(--ink2);border-right:1.5px solid var(--line)}
+.cartabs button:last-child{border-right:0}
+.cartabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:inset 0 -4px 0 var(--coral)}
+.carbody{display:grid}
+@media(min-width:860px){.carbody{grid-template-columns:1.25fr 1fr}}
+.carbody .cimg{position:relative;min-height:260px}
+.carbody .cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.carbody .cimg img.on{opacity:1}
+.carbody .ctag{position:absolute;left:14px;bottom:14px;z-index:2;background:var(--butter);color:#122420;font-family:"IBM Plex Mono";font-size:12px;font-weight:600;letter-spacing:.08em;padding:8px 13px;border-radius:999px}
+.spec{padding:8px 22px 20px}
+.spec .srow{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1.5px dashed var(--line);font-size:16px}
+.spec .srow span:first-child{font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase;padding-top:3px}
+.spec .srow b{font-weight:700;text-align:right}
+.spec .srow .price{font-family:"Bricolage Grotesque";font-size:24px;color:var(--coral-d)}
+@media (prefers-color-scheme: dark){.spec .srow .price{color:var(--coral)}}
+
+/* film break */
+.film{margin-top:78px;position:relative;border-radius:22px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.film img.bg{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;top:-10%}
+.film:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,22,21,.78))}
+.film .fin{position:relative;z-index:2;padding:26px;color:#F5F0E6;width:100%;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.film h3{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(30px,5.4vw,50px);line-height:1;margin:0 0 6px;text-transform:uppercase}
+.film p{margin:0;opacity:.85;font-size:16px}
+.playbtn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 24px 0 10px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;font-size:16px}
+.playbtn .tri{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--coral);display:grid;place-items:center;font-size:15px;padding-left:3px}
+
+/* receipt pricing */
+.receiptwrap{display:grid;gap:26px}
+@media(min-width:900px){.receiptwrap{grid-template-columns:1fr 400px;align-items:start}}
+.plans{display:grid;gap:16px}
+@media(min-width:640px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{border:2px solid var(--ink);border-radius:var(--rad);padding:22px 20px;background:var(--card);position:relative}
+.plan.hot{background:var(--teal);color:#F5F0E6;border-color:var(--teal)}
+.plan .pl{font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.plan h3{font-family:"Bricolage Grotesque";font-weight:800;font-size:26px;margin:8px 0 4px;line-height:1.05}
+.plan p{margin:0 0 14px;font-size:15px;color:var(--ink2)}
+.plan.hot p{color:#C9D8D2}
+.plan .pp{font-family:"Bricolage Grotesque";font-weight:800;font-size:38px;line-height:1}
+.plan .pp small{font-size:14px;font-family:"IBM Plex Mono";font-weight:500;opacity:.7}
+.plan .btn{margin-top:16px;width:100%}
+.plan.hot .btn{background:var(--butter);border-color:var(--butter);color:#122420}
+.receipt{background:#FFFDF7;color:#122420;border-radius:6px 6px 0 0;padding:26px 24px 30px;font-family:"IBM Plex Mono";position:relative;box-shadow:var(--shadow)}
+.receipt:after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:linear-gradient(-45deg,transparent 8px,#FFFDF7 0) 0 0/16px 16px repeat-x,linear-gradient(45deg,transparent 8px,#FFFDF7 0) 8px 0/16px 16px repeat-x}
+@media (prefers-color-scheme: dark){.receipt{background:#F7F2E4}.receipt:after{background:linear-gradient(-45deg,transparent 8px,#F7F2E4 0) 0 0/16px 16px repeat-x,linear-gradient(45deg,transparent 8px,#F7F2E4 0) 8px 0/16px 16px repeat-x}}
+.receipt h3{text-align:center;font-size:15px;letter-spacing:.24em;margin:0 0 4px}
+.receipt .rsub{text-align:center;font-size:12px;opacity:.65;margin:0 0 16px}
+.gtoggle{display:flex;border:2px solid #122420;border-radius:999px;overflow:hidden;margin:0 auto 16px;max-width:280px}
+.gtoggle button{flex:1;min-height:44px;font-family:"IBM Plex Mono";font-size:13px;font-weight:600;letter-spacing:.06em}
+.gtoggle button[aria-pressed="true"]{background:#0C3B3A;color:#FFC53D}
+.rrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1.5px dashed rgba(18,36,32,.25);font-size:14.5px}
+.rrow b{font-weight:600;white-space:nowrap}
+.rrow .flip{display:inline-block}
+.rrow .flip.anim{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotateX(80deg);opacity:0}100%{transform:none;opacity:1}}
+.rtotal{display:flex;justify-content:space-between;padding:14px 0 4px;font-size:17px;font-weight:600}
+.receipt .rnote{font-size:12px;opacity:.65;text-align:center;margin:12px 0 0;line-height:1.6}
+.receipt .btn{width:100%;margin-top:14px;background:#FF4B26;border-color:#FF4B26;color:#fff;font-family:"Archivo"}
+
+/* aerial break */
+.aerial{margin-top:84px;border-radius:22px;overflow:hidden;position:relative;min-height:340px;display:flex;align-items:center;box-shadow:var(--shadow)}
+.aerial img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aerial:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,22,21,.82) 0%,rgba(7,22,21,.35) 60%,transparent)}
+.aerial .ain{position:relative;z-index:2;padding:30px;color:#F5F0E6;max-width:560px}
+.aerial h3{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(30px,5.6vw,52px);line-height:1;margin:0 0 10px;text-transform:uppercase}
+.aerial p{margin:0;opacity:.88}
+.areachips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.areachips button{min-height:44px;padding:0 17px;border-radius:999px;border:2px solid rgba(245,240,230,.65);color:#F5F0E6;font-weight:600;font-size:14.5px;font-family:"IBM Plex Mono";transition:.2s}
+.areachips button:hover,.areachips button.sel{background:var(--butter);border-color:var(--butter);color:#122420}
+
+/* reviews postcards */
+.posts{display:grid;gap:20px}
+@media(min-width:860px){.posts{grid-template-columns:repeat(3,1fr)}}
+.post{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:24px 22px 20px;position:relative;box-shadow:0 14px 30px -18px rgba(12,40,36,.35)}
+.post:nth-child(1){transform:rotate(-1.4deg)}
+.post:nth-child(2){transform:rotate(1deg)}
+.post:nth-child(3){transform:rotate(-.7deg)}
+.post .stamp{position:absolute;top:14px;right:14px;width:54px;height:54px;border:2px dashed var(--coral);border-radius:4px;display:grid;place-items:center;color:var(--coral);font-family:"Bricolage Grotesque";font-weight:800;font-size:16.5px;transform:rotate(6deg)}
+.post .stars{color:var(--coral);letter-spacing:3px;font-size:15px}
+.post blockquote{margin:12px 0 16px;font-family:"Bricolage Grotesque";font-weight:600;font-size:21.5px;line-height:1.3}
+.post figcaption{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase}
+
+/* faq */
+.faq{border-top:2px solid var(--ink)}
+.faq details{border-bottom:2px solid var(--ink)}
+.faq summary{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(19px,3.4vw,24px);cursor:pointer;list-style:none;padding:8px 2px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .fx{font-size:26px;color:var(--coral);transition:transform .3s;flex:none}
+.faq details[open ] summary .fx{transform:rotate(45deg)}
+.faq .fa{padding:0 2px 20px;color:var(--ink2);max-width:640px;margin:0}
+
+/* booking */
+.book{display:grid;gap:0;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1.5px solid var(--line)}
+@media(min-width:900px){.book{grid-template-columns:1fr 1.1fr}}
+.book .bleft{background:var(--teal);color:#F5F0E6;padding:30px 26px}
+.book .bleft h3{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(30px,4.6vw,44px);line-height:1;margin:0 0 10px;text-transform:uppercase}
+.book .bleft p{margin:0 0 22px;opacity:.85}
+.crow{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid rgba(245,240,230,.18);text-decoration:none;min-height:56px}
+.crow .ci{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(245,240,230,.12);display:grid;place-items:center}
+.crow .ci svg{width:21px;height:21px;fill:#FFC53D}
+.crow b{display:block;font-size:17px}
+.crow span{font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.12em;opacity:.7;text-transform:uppercase}
+.book form{background:var(--card);padding:30px 26px}
+.frow{margin-bottom:16px}
+label.flab{display:block;font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:12px 14px;font:inherit;font-size:16.5px}
+textarea{min-height:86px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--sky);border-color:var(--teal)}
+.pills{display:flex;gap:10px}
+.pills label{flex:1}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills .pl2{display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer;font-size:15.5px}
+.pills input:checked + .pl2{background:var(--teal);color:#F5F0E6;border-color:var(--teal)}
+.pills input:focus-visible + .pl2{outline:3px solid var(--sky)}
+.ferr{display:none;color:var(--coral-d);font-size:14px;font-weight:600;margin-top:6px}
+@media (prefers-color-scheme: dark){.ferr{color:#FF8A70}}
+form.bad .ferr{display:block}
+.fok{display:none;text-align:center;padding:26px 6px}
+.fok .tick{width:70px;height:70px;margin:0 auto 16px;border-radius:50%;background:var(--teal);color:var(--butter);display:grid;place-items:center;font-size:32px}
+.fok h4{font-family:"Bricolage Grotesque";font-size:27px;margin:0 0 8px}
+.fok p{color:var(--ink2);margin:0}
+form.sent .fgrid{display:none}
+form.sent .fok{display:block}
+
+/* footer colophon */
+footer{margin-top:84px;background:var(--teal2);color:#EDE6D2}
+footer .cols{display:grid;gap:30px;padding:44px 0 8px}
+@media(min-width:860px){footer .cols{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+footer h4{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--butter);margin:0 0 14px}
+footer .fbrand{font-family:"Bricolage Grotesque";font-weight:800;font-size:34px;line-height:1}
+footer .fbrand i{font-style:normal;color:var(--coral)}
+footer p{opacity:.75;font-size:15px;margin:10px 0 0;max-width:300px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer ul a{text-decoration:none;opacity:.85;display:inline-flex;align-items:center;min-height:36px;font-size:15.5px}
+footer ul a:hover{opacity:1;color:var(--butter)}
+.socials{display:flex;gap:10px;margin-top:6px}
+.socials a{width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(237,230,210,.35);display:grid;place-items:center;transition:.2s}
+.socials a:hover{background:var(--coral);border-color:var(--coral)}
+.socials svg{width:20px;height:20px;fill:#EDE6D2}
+footer .base{border-top:1px solid rgba(237,230,210,.15);margin-top:28px;padding:18px 0 96px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.1em;opacity:.75}
+@media(min-width:900px){footer .base{padding-bottom:20px}}
+
+/* sticky mobile bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+@media(min-width:900px){.mbar{display:none}}
+.mbar a{min-height:54px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 14px 28px -10px rgba(7,22,21,.5)}
+.mbar .mc{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.mbar .mb{background:var(--coral);color:#fff}
+
+/* modal player */
+.modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(6,20,18,.82);padding:18px}
+.modal.open{display:grid}
+.modal .mbox{width:min(860px,100%);background:#071615;border-radius:18px;overflow:hidden;color:#F5F0E6}
+.modal .mstage{position:relative;aspect-ratio:16/9;overflow:hidden}
+.modal .mstage img{width:100%;height:100%;object-fit:cover}
+.modal.open .mstage img{animation:kenburns 9s ease forwards}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.14) translateX(-1.5%)}}
+.modal .mbar2{height:6px;background:rgba(245,240,230,.2)}
+.modal .mbar2 i{display:block;height:100%;width:0;background:var(--coral)}
+.modal.open .mbar2 i{animation:prog 9s linear forwards}
+@keyframes prog{to{width:100%}}
+.modal .mfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px}
+.modal .mfoot b{font-family:"Bricolage Grotesque";font-size:18px}
+.modal .mfoot span{font-family:"IBM Plex Mono";font-size:11.5px;opacity:.7;letter-spacing:.1em}
+
+/* reveal — content is visible by default; .in plays the entrance once */
+.rv.in{animation:fadeUp .7s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<aside class="rail" aria-hidden="true">
+  <div class="rbrand">PIVOT&nbsp;DRIVE</div>
+  <div class="rdot"></div>
+  <div class="rmono">LEEDS · EST. 2015</div>
+</aside>
+
+<div class="strip">
+  <div class="wrap">
+    <span>LEEDS · LS1 – LS29 · DOOR-TO-DOOR PICKUP</span>
+    <a href="tel:+447700900461">07700 900461</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Pivot Drive home"><b>PIVOT<i>.</i></b><span>JONAH ELLIS · DRIVING INSTRUCTOR</span></a>
+    <div class="hbtns">
+      <a class="btn btn-ghost hcall" href="tel:+447700900461">Call Jonah</a>
+      <a class="btn btn-coral" href="#book">Book £30</a>
+      <button class="indexbtn" id="openDrawer" aria-haspopup="dialog" aria-controls="drawer"><span class="bars"><i></i><i></i><i></i></span>Index</button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site index">
+  <div class="scrim" id="scrim"></div>
+  <div class="panel" id="drawerPanel" inert>
+    <div class="phead"><span>PIVOT · INDEX</span><button class="xbtn" id="closeDrawer" aria-label="Close menu">✕</button></div>
+    <nav class="pnav">
+      <a href="#method"><small>01</small>The Method</a>
+      <a href="#cars"><small>02</small>The Cars</a>
+      <a href="#prices"><small>03</small>Prices</a>
+      <a href="#areas"><small>04</small>Areas</a>
+      <a href="#reviews"><small>05</small>Pass Notes</a>
+      <a href="#faq"><small>06</small>Questions</a>
+      <a href="#book"><small>07</small>Book a Lesson</a>
+    </nav>
+    <div class="pfoot">
+      <img src="l-plate-test-centre.webp" alt="Learner car with an L plate beside a Driving Test Centre sign" />
+      <p>FIRST LESSON £30 · 90 MINUTES<br/>MANUAL &amp; AUTOMATIC · LEEDS</p>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="kick">
+        <span class="pill">One instructor. <b>&nbsp;No handovers.</b></span>
+        <span>Jonah Ellis · ADI · Leeds</span>
+      </div>
+      <h1 aria-label="Turn the key. Own the road.">
+        <span class="row"><span>Turn the</span></span>
+        <span class="row"><span><em>key.</em> Own</span></span>
+        <span class="row"><span class="out">the road.</span></span>
+      </h1>
+      <div class="sub">
+        <p>Lessons with one instructor from first turn to test day. <b>First lesson £30.</b></p>
+        <a class="btn btn-teal" href="#book">Start with £30 →</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="heroimg" id="heroImg">
+        <div class="frame"><img class="main" src="red-toyota-yaris.jpg" alt="Red Toyota Yaris learner car in side profile on a Leeds street" /></div>
+        <svg class="roadline" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0,13 C300,2 500,24 800,10 C950,4 1080,16 1200,10"/></svg>
+      </div>
+      <div class="ticket rv">
+        <div class="trow"><span class="tlab">ADMIT ONE · FIRST LESSON</span><span class="tprice">£30</span></div>
+        <p class="tbig">90 minutes, door to door.</p>
+        <p class="tsmall">Manual or automatic · Pickup from home, work or campus</p>
+        <div class="perf"><div class="barcode" aria-hidden="true"></div><a class="btn btn-coral" href="#book">Claim seat</a></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stats rv">
+        <div class="grid">
+          <div class="stat"><b><span class="count" data-to="94">0</span>%</b><span>First-time pass rate</span></div>
+          <div class="stat"><b><span class="count" data-to="540">0</span>+</b><span>Leeds passes</span></div>
+          <div class="stat"><b><span class="count" data-to="11">0</span> yrs</b><span>Teaching in Leeds</span></div>
+          <div class="stat"><b>4.9<span style="color:var(--coral)">★</span></b><span>From 310 reviews</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- METHOD -->
+  <section class="blk" id="method">
+    <div class="wrap">
+      <div class="shead rv"><span class="no">01</span><h2>The <em>Method</em></h2></div>
+      <p class="slead rv">Four stages. Same instructor, same car, every single lesson.</p>
+      <div class="rv">
+        <a class="mrow" href="#book" style="text-decoration:none">
+          <span class="n">/01</span><h3>Settle in</h3><span class="arr">→</span>
+          <p>Controls, cockpit drill and quiet streets until pulling away feels boring.</p>
+        </a>
+        <a class="mrow" href="#book" style="text-decoration:none">
+          <span class="n">/02</span><h3>Own the streets</h3><span class="arr">→</span>
+          <p>Junctions, roundabouts and Leeds traffic — built up one skill at a time.</p>
+        </a>
+        <a class="mrow" href="#book" style="text-decoration:none">
+          <span class="n">/03</span><h3>Manoeuvres, nailed</h3><span class="arr">→</span>
+          <p>Bay parking, parallel parking and pull-ups — practised until they're automatic.</p>
+        </a>
+        <a class="mrow" href="#book" style="text-decoration:none">
+          <span class="n">/04</span><h3>Test-day ready</h3><span class="arr">→</span>
+          <p>Full mock tests on real Horsforth &amp; Harehills test routes, marked like the real thing.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARS -->
+  <section class="blk" id="cars">
+    <div class="wrap">
+      <div class="shead rv"><span class="no">02</span><h2>Pick your <em>car</em></h2></div>
+      <p class="slead rv">Two cars, both dual-controlled, both kept spotless. Learn in the one you'll be tested in.</p>
+      <div class="cars rv">
+        <div class="cartabs" role="tablist" aria-label="Choose a car">
+          <button role="tab" aria-selected="true" id="tabM" data-car="m">MANUAL — TOYOTA YARIS</button>
+          <button role="tab" aria-selected="false" id="tabA" data-car="a">AUTOMATIC — SEAT MII</button>
+        </div>
+        <div class="carbody">
+          <div class="cimg">
+            <img id="imgM" class="on" src="red-toyota-yaris.jpg" alt="Red Toyota Yaris manual learner car, side profile" />
+            <img id="imgA" src="blue-seat-mii.jpg" alt="Blue SEAT Mii automatic learner car driving through a city" />
+            <span class="ctag" id="carTag">DUAL CONTROLS · PETROL</span>
+          </div>
+          <div class="spec" id="specBox">
+            <div class="srow"><span>Gearbox</span><b id="spGear">5-speed manual</b></div>
+            <div class="srow"><span>Best for</span><b id="spBest">Full licence, any car after</b></div>
+            <div class="srow"><span>Controls</span><b>Dual pedals + extra mirrors</b></div>
+            <div class="srow"><span>Pickup</span><b>Home, work or campus</b></div>
+            <div class="srow"><span>Per hour</span><b class="price" id="spPrice">£36</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM -->
+  <div class="wrap">
+    <div class="film rv" id="filmPanel">
+      <img class="bg" id="filmBg" src="hands-on-wheel.jpg" alt="Hands on the steering wheel from the driver's seat during a lesson" />
+      <div class="fin">
+        <div>
+          <h3>From the driver's seat</h3>
+          <p>A 60-second look at lesson one — controls, first pull-away, first junction.</p>
+        </div>
+        <button class="playbtn" id="openFilm"><span class="tri">▶</span>Watch the preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICES -->
+  <section class="blk" id="prices">
+    <div class="wrap">
+      <div class="shead rv"><span class="no">03</span><h2>Honest <em>prices</em></h2></div>
+      <p class="slead rv">No contracts. No lesson bundles you don't need. Pay as you go, or save with a block.</p>
+      <div class="receiptwrap">
+        <div class="plans rv">
+          <div class="plan">
+            <span class="pl">Start here</span>
+            <h3>First Lesson</h3>
+            <p>90 minutes. See if you click with Jonah and the car.</p>
+            <div class="pp">£30</div>
+            <a class="btn btn-ghost" href="#book">Book first lesson</a>
+          </div>
+          <div class="plan hot">
+            <span class="pl">Most booked</span>
+            <h3>Block of 10</h3>
+            <p>Ten hours banked. Priority slots, same car every time.</p>
+            <div class="pp"><span class="blkprice" data-m="£340" data-a="£370">£340</span> <small>/ 10 hrs</small></div>
+            <a class="btn" href="#book">Book the block</a>
+          </div>
+          <div class="plan">
+            <span class="pl">Test booked?</span>
+            <h3>Fast Pass</h3>
+            <p>Intensive week + test-day car hire and warm-up hour.</p>
+            <div class="pp">£495</div>
+            <a class="btn btn-ghost" href="#book">Book fast pass</a>
+          </div>
+        </div>
+        <div class="receipt rv" aria-label="Price list">
+          <h3>*** PIVOT DRIVE ***</h3>
+          <p class="rsub">LEEDS · TEL 07700 900461<br/>PRICE LIST — NO HIDDEN EXTRAS</p>
+          <div class="gtoggle" role="group" aria-label="Gearbox">
+            <button id="gM" aria-pressed="true">MANUAL</button>
+            <button id="gA" aria-pressed="false">AUTOMATIC</button>
+          </div>
+          <div class="rrow"><span>First lesson (90 min)</span><b>£30.00</b></div>
+          <div class="rrow"><span>Single hour</span><b>£<span class="flip rprice" data-m="36" data-a="39">36</span>.00</b></div>
+          <div class="rrow"><span>Block of 10 hours</span><b>£<span class="flip rprice" data-m="340" data-a="370">340</span>.00</b></div>
+          <div class="rrow"><span>Test day (car + warm-up)</span><b>£95.00</b></div>
+          <div class="rrow"><span>Evening / weekend</span><b>SAME PRICE</b></div>
+          <div class="rtotal"><span>FIRST LESSON</span><span>£30.00</span></div>
+          <p class="rnote">FREE pickup &amp; drop-off across Leeds<br/>Card, cash or bank transfer</p>
+          <a class="btn" href="#book">Book a lesson →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <div class="wrap" id="areas">
+    <div class="aerial rv">
+      <img src="aerial-road.webp" alt="Aerial view of a winding road through green forest" />
+      <div class="ain">
+        <h3>Your street is<br/>on the route.</h3>
+        <p>Tap your area — it fills in the booking form for you.</p>
+        <div class="areachips" id="areaChips">
+          <button data-area="Headingley LS6">Headingley · LS6</button>
+          <button data-area="Chapel Allerton LS7">Chapel Allerton · LS7</button>
+          <button data-area="Roundhay LS8">Roundhay · LS8</button>
+          <button data-area="Kirkstall LS5">Kirkstall · LS5</button>
+          <button data-area="Horsforth LS18">Horsforth · LS18</button>
+          <button data-area="City Centre LS1">City Centre · LS1</button>
+          <button data-area="Morley LS27">Morley · LS27</button>
+          <button data-area="Pudsey LS28">Pudsey · LS28</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <section class="blk" id="reviews">
+    <div class="wrap">
+      <div class="shead rv"><span class="no">05</span><h2>Pass <em>notes</em></h2></div>
+      <p class="slead rv">Postcards from the passenger seat, after the examiner said yes.</p>
+      <div class="posts rv">
+        <figure class="post">
+          <span class="stamp">PASS</span>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>“Failed twice before Jonah. Passed first time with him — two minors.”</blockquote>
+          <figcaption>Amara · Headingley · Passed Mar 2026</figcaption>
+        </figure>
+        <figure class="post">
+          <span class="stamp">PASS</span>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>“So calm. Mock tests felt harder than the real one. That's the point.”</blockquote>
+          <figcaption>Callum · Roundhay · Passed Feb 2026</figcaption>
+        </figure>
+        <figure class="post">
+          <span class="stamp">PASS</span>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>“Automatic lessons fitted around my shifts. Booked Monday, driving by Friday.”</blockquote>
+          <figcaption>Priya · Morley · Passed Jan 2026</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="blk" id="faq">
+    <div class="wrap">
+      <div class="shead rv"><span class="no">06</span><h2>Quick <em>answers</em></h2></div>
+      <div class="faq rv" style="margin-top:26px">
+        <details><summary>Do I need my theory test first?<span class="fx">+</span></summary><p class="fa">No. You only need a provisional licence to start lessons — most learners pass theory while they're learning.</p></details>
+        <details><summary>Manual or automatic?<span class="fx">+</span></summary><p class="fa">Manual gives you a full licence for any car. Automatic is simpler and quicker to learn — the choice is yours, and you can try both.</p></details>
+        <details><summary>Where do you pick up?<span class="fx">+</span></summary><p class="fa">Home, work, college or Leeds city centre — anywhere across LS1 to LS29, included in the price.</p></details>
+        <details><summary>How do I pay?<span class="fx">+</span></summary><p class="fa">Card, cash or bank transfer, per lesson or per block. No contract, cancel up to 24 hours before for free.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="blk" id="book" style="padding-bottom:10px">
+    <div class="wrap">
+      <div class="shead rv"><span class="no">07</span><h2>Book a <em>lesson</em></h2></div>
+      <div class="book rv" style="margin-top:26px">
+        <div class="bleft">
+          <h3>Talk to Jonah directly</h3>
+          <p>No call centre, no booking system maze. One instructor — the person who answers is the person who teaches you.</p>
+          <a class="crow" href="tel:+447700900461">
+            <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+            <span><span>Call or text</span><b>07700 900461</b></span>
+          </a>
+          <a class="crow" href="https://wa.me/447700900461" target="_blank" rel="noopener">
+            <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.7 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></span>
+            <span><span>WhatsApp</span><b>Message Jonah</b></span>
+          </a>
+          <a class="crow" href="mailto:hello@pivotdrive.example">
+            <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2 .3V19h16V5.3l-8 5.7-8-5.7z"/></svg></span>
+            <span><span>Email</span><b>hello@pivotdrive.example</b></span>
+          </a>
+          <div class="crow" style="cursor:default">
+            <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l5.2 3.1 1-1.7-4.2-2.5V7z"/></svg></span>
+            <span><span>Lesson hours</span><b>Mon–Fri 7am–8pm · Sat 8am–6pm</b></span>
+          </div>
+        </div>
+        <form id="bookForm" novalidate>
+          <div class="fgrid">
+            <div class="frow">
+              <label class="flab" for="fName">Your name</label>
+              <input type="text" id="fName" name="name" autocomplete="name" placeholder="e.g. Sam Taylor" />
+            </div>
+            <div class="frow">
+              <label class="flab" for="fPhone">Mobile number</label>
+              <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="07..." />
+              <p class="ferr" id="errLine">Add your name and a valid mobile number so Jonah can reply.</p>
+            </div>
+            <div class="frow">
+              <label class="flab" for="fArea">Pickup area</label>
+              <select id="fArea" name="area">
+                <option value="">Choose your area…</option>
+                <option>Headingley LS6</option><option>Chapel Allerton LS7</option>
+                <option>Roundhay LS8</option><option>Kirkstall LS5</option>
+                <option>Horsforth LS18</option><option>City Centre LS1</option>
+                <option>Morley LS27</option><option>Pudsey LS28</option>
+                <option>Elsewhere in Leeds</option>
+              </select>
+            </div>
+            <div class="frow">
+              <span class="flab" id="gearLab">Gearbox</span>
+              <div class="pills" role="radiogroup" aria-labelledby="gearLab">
+                <label><input type="radio" name="gear" value="Manual" checked /><span class="pl2">Manual</span></label>
+                <label><input type="radio" name="gear" value="Automatic" /><span class="pl2">Automatic</span></label>
+              </div>
+            </div>
+            <div class="frow">
+              <label class="flab" for="fMsg">Anything Jonah should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+              <textarea id="fMsg" name="msg" placeholder="Test date, nerves, previous lessons…"></textarea>
+            </div>
+            <button class="btn btn-coral" type="submit" style="width:100%;min-height:56px;font-size:17px">Request my £30 first lesson</button>
+          </div>
+          <div class="fok" role="status">
+            <div class="tick">✓</div>
+            <h4 id="okTitle">Request sent.</h4>
+            <p id="okText">Jonah replies in person — usually within the hour, 7am–8pm.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="fbrand">PIVOT<i>.</i></div>
+        <p>One instructor. One car you'll know by heart. Lessons across Leeds with Jonah Ellis, ADI.</p>
+        <div class="socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Pivot Drive on Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Pivot Drive on Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z"/></svg></a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="Pivot Drive on TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.6 0-3-.5-3.9-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.9V3h3.1z"/></svg></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="Pivot Drive on YouTube"><svg viewBox="0 0 24 24"><path d="M22 8.2a2.8 2.8 0 0 0-2-2C18.3 5.8 12 5.8 12 5.8s-6.3 0-8 .4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1.6 12 29 29 0 0 0 2 15.8a2.8 2.8 0 0 0 2 2c1.7.4 8 .4 8 .4s6.3 0 8-.4a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .4-3.8 29 29 0 0 0-.4-3.8zM9.8 15.1V8.9l5.9 3.1-5.9 3.1z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Index</h4>
+        <ul>
+          <li><a href="#method">The Method</a></li>
+          <li><a href="#cars">The Cars</a></li>
+          <li><a href="#prices">Prices</a></li>
+          <li><a href="#reviews">Pass Notes</a></li>
+          <li><a href="#book">Book a Lesson</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+447700900461">07700 900461</a></li>
+          <li><a href="https://wa.me/447700900461" target="_blank" rel="noopener">WhatsApp Jonah</a></li>
+          <li><a href="mailto:hello@pivotdrive.example">hello@pivotdrive.example</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li><a href="#book">Mon–Fri · 7am–8pm</a></li>
+          <li><a href="#book">Saturday · 8am–6pm</a></li>
+          <li><a href="#book">Sunday · Test days only</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 PIVOT DRIVE · LEEDS</span>
+      <span>JONAH ELLIS · APPROVED DRIVING INSTRUCTOR</span>
+      <span>MANUAL &amp; AUTOMATIC · LS1–LS29</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="mc" href="tel:+447700900461">Call Jonah</a>
+  <a class="mb" href="#book">Book £30 lesson</a>
+</div>
+
+<!-- film modal -->
+<div class="modal" id="filmModal" role="dialog" aria-modal="true" aria-label="Lesson preview">
+  <div class="mbox">
+    <div class="mstage"><img src="hands-on-wheel.jpg" alt="Driver's seat view during a lesson preview" /></div>
+    <div class="mbar2"><i></i></div>
+    <div class="mfoot">
+      <div><b>Lesson One — Preview</b><br/><span>PIVOT DRIVE · LEEDS</span></div>
+      <button class="xbtn" id="closeFilm" aria-label="Close preview">✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* drawer */
+  var drawer=document.getElementById('drawer'), openB=document.getElementById('openDrawer'), closeB=document.getElementById('closeDrawer'), scrim=document.getElementById('scrim');
+  var panel=document.getElementById('drawerPanel');
+  function setDrawer(o){ drawer.classList.toggle('open',o); panel.inert=!o; document.body.style.overflow=o?'hidden':''; if(o){closeB.focus();} else {openB.focus();} }
+  openB.addEventListener('click',function(){setDrawer(true);});
+  closeB.addEventListener('click',function(){setDrawer(false);});
+  scrim.addEventListener('click',function(){setDrawer(false);});
+  drawer.querySelectorAll('.pnav a').forEach(function(a){ a.addEventListener('click',function(){setDrawer(false);}); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ setDrawer(false); closeFilm(); } });
+
+  /* reveal + counters + hero */
+  var counted=false;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        if(en.target.classList.contains('stats') && !counted){ counted=true; runCounts(); }
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.05,rootMargin:'500px 0px 500px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  /* safety sweep: nothing stays hidden if the observer is missed */
+  setTimeout(function(){ document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); }); if(!counted){counted=true;runCounts();} },1600);
+  var heroImg=document.getElementById('heroImg');
+  new IntersectionObserver(function(es){ if(es[0].isIntersecting){heroImg.classList.add('in');} },{threshold:.2}).observe(heroImg);
+  function runCounts(){
+    document.querySelectorAll('.count').forEach(function(el){
+      var to=+el.getAttribute('data-to'), t0=null;
+      function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1300,1); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* parallax film bg */
+  var filmBg=document.getElementById('filmBg'), filmPanel=document.getElementById('filmPanel'), ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      var r=filmPanel.getBoundingClientRect();
+      if(r.top<window.innerHeight && r.bottom>0){ filmBg.style.transform='translateY('+((r.top-window.innerHeight/2)*-0.06)+'px)'; }
+      ticking=false;
+    });
+  },{passive:true});
+
+  /* cars tabs */
+  var carData={
+    m:{gear:'5-speed manual',best:'Full licence, any car after',price:'£36',tag:'DUAL CONTROLS · PETROL'},
+    a:{gear:'Automatic (electric)',best:'Faster to learn, zero gears',price:'£39',tag:'DUAL CONTROLS · ELECTRIC'}
+  };
+  var tabs={m:document.getElementById('tabM'),a:document.getElementById('tabA')};
+  function setCar(k){
+    tabs.m.setAttribute('aria-selected',k==='m'); tabs.a.setAttribute('aria-selected',k==='a');
+    document.getElementById('imgM').classList.toggle('on',k==='m');
+    document.getElementById('imgA').classList.toggle('on',k==='a');
+    var d=carData[k];
+    document.getElementById('spGear').textContent=d.gear;
+    document.getElementById('spBest').textContent=d.best;
+    document.getElementById('spPrice').textContent=d.price;
+    document.getElementById('carTag').textContent=d.tag;
+  }
+  tabs.m.addEventListener('click',function(){setCar('m');});
+  tabs.a.addEventListener('click',function(){setCar('a');});
+
+  /* receipt gearbox toggle */
+  var gM=document.getElementById('gM'), gA=document.getElementById('gA');
+  function setGear(g){
+    gM.setAttribute('aria-pressed',g==='m'); gA.setAttribute('aria-pressed',g==='a');
+    document.querySelectorAll('.rprice').forEach(function(el){
+      el.textContent=el.getAttribute('data-'+g);
+      el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim');
+    });
+    document.querySelectorAll('.blkprice').forEach(function(el){ el.textContent=el.getAttribute('data-'+g); });
+  }
+  gM.addEventListener('click',function(){setGear('m');});
+  gA.addEventListener('click',function(){setGear('a');});
+
+  /* area chips -> form */
+  var areaSel=document.getElementById('fArea');
+  document.querySelectorAll('#areaChips button').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      document.querySelectorAll('#areaChips button').forEach(function(c){c.classList.remove('sel');});
+      ch.classList.add('sel');
+      var v=ch.getAttribute('data-area'), found=false;
+      for(var i=0;i<areaSel.options.length;i++){ if(areaSel.options[i].text===v){ areaSel.selectedIndex=i; found=true; break; } }
+      if(!found) areaSel.selectedIndex=areaSel.options.length-1;
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  /* film modal */
+  var modal=document.getElementById('filmModal');
+  function closeFilm(){ modal.classList.remove('open'); document.body.style.overflow=''; }
+  document.getElementById('openFilm').addEventListener('click',function(){ modal.classList.add('open'); document.body.style.overflow='hidden'; document.getElementById('closeFilm').focus(); });
+  document.getElementById('closeFilm').addEventListener('click',closeFilm);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeFilm(); });
+
+  /* booking form */
+  var form=document.getElementById('bookForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('fName').value.trim();
+    var phone=document.getElementById('fPhone').value.replace(/[\s()-]/g,'');
+    var okName=name.length>=2, okPhone=/^(\+44|0)7\d{9}$/.test(phone);
+    if(!okName||!okPhone){ form.classList.add('bad'); document.getElementById(okName?'fPhone':'fName').focus(); return; }
+    form.classList.remove('bad');
+    document.getElementById('okTitle').textContent='Request sent, '+name.split(' ')[0]+'.';
+    var gear=form.querySelector('input[name="gear"]:checked').value;
+    var area=areaSel.value||'Leeds';
+    document.getElementById('okText').textContent=gear+' first lesson · '+area+'. Jonah replies in person — usually within the hour, 7am–8pm.';
+    form.classList.add('sent');
+    form.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
