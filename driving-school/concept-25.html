@@ -1,1 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ellery Drive — Driving Lessons in Bristol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f6f6f4; --card:#ffffff; --ink:#131417; --muted:#5c6068;
+  --line:#e8e8e4; --orange:#ff5a1f; --orange-d:#e8480f; --orange-soft:#fff1ea;
+  --dark:#131417; --radius:18px; --shadow:0 24px 50px rgba(19,20,23,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121316; --bg2:#17181c; --card:#1b1c21; --ink:#f4f4f1; --muted:#a7abb4; --line:#2a2b31; --orange-soft:#2b1c14; --shadow:0 24px 50px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.disp{font-family:"Archivo",sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+button,[role="button"],select,summary,input,textarea{ min-height:44px }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:15px;padding:14px 26px;border-radius:10px;border:2px solid transparent;cursor:pointer;transition:.22s;min-height:52px}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 12px 26px rgba(255,90,31,.35)}
+.btn-o:hover{background:var(--orange-d);transform:translateY(-2px)}
+.btn-g{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-g:hover{border-color:var(--ink)}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--orange);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--orange)}
+.sec{padding:84px 0}
+.sec-head{max-width:640px;margin-bottom:42px}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;line-height:1.08;margin:14px 0 10px}
+.sec-head p{color:var(--muted);font-size:16.5px;line-height:1.6;margin:0}
+/* ---------- Header (like reference: logo / nav / icons / orange CTA) ---------- */
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:26px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo";font-weight:900;font-size:23px}
+.logo .mark{width:40px;height:40px;border-radius:11px;background:var(--orange);display:grid;place-items:center;flex:none}
+.logo em{font-style:normal;color:var(--orange)}
+nav.main{display:flex;gap:30px;margin-left:auto}
+nav.main a{font-weight:700;font-size:15px;padding:10px 2px;position:relative}
+nav.main a::after{content:"";position:absolute;left:0;bottom:4px;width:0;height:2px;background:var(--orange);transition:.25s}
+nav.main a:hover::after{width:100%}
+.hicons{display:flex;align-items:center;gap:10px;margin-left:6px}
+.hicon{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;background:var(--card)}
+.hicon:hover{border-color:var(--orange);color:var(--orange)}
+.hcta{padding:12px 22px;min-height:48px}
+.burger{display:none;width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;place-items:center;margin-left:auto}
+.mmenu{display:none;border-top:1px solid var(--line);background:var(--bg);padding:10px 22px 20px}
+.mmenu.open{display:block;animation:drop .3s ease}
+.mmenu a{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;font-family:"Archivo";font-weight:700;font-size:19px;border-bottom:1px solid var(--line)}
+.mmenu a span{color:var(--orange);font-size:13px}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* ---------- Hero — minimal full-screen portrait slider, one CTA ---------- */
+.hero{position:relative;overflow:hidden;background:#0e0f11}
+.hslider{position:relative;height:calc(100dvh - 76px);min-height:560px;max-height:940px;overflow:hidden}
+.hslide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.hslide.on{opacity:1;pointer-events:auto}
+.hslide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.hslide.on img{animation:hzoom 7s ease-out forwards}
+@keyframes hzoom{from{transform:scale(1.1)}to{transform:scale(1.02)}}
+.hslide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.28) 0%,rgba(10,10,12,0) 34%,rgba(10,10,12,.06) 58%,rgba(10,10,12,.78) 100%)}
+.hcap{position:absolute;left:0;right:0;bottom:0;z-index:3;color:#fff;padding:0 22px calc(30px + env(safe-area-inset-bottom));max-width:1200px;margin:0 auto;width:100%}
+.hcap .kicker{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#ffb59d}
+.hcap .kicker::before{content:"";width:34px;height:2px;background:var(--orange)}
+.hcap h1{font-size:clamp(40px,9.5vw,72px);font-weight:900;line-height:1.02;margin:14px 0 22px;max-width:640px}
+.hcap h1 .o{color:var(--orange)}
+.hcap .btn{min-width:230px}
+.hmeta{position:absolute;top:18px;right:22px;z-index:4;display:flex;align-items:center;gap:12px;color:#fff}
+.hcount{font-family:"Archivo";font-weight:800;font-size:13px;letter-spacing:.14em;background:rgba(10,10,12,.42);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;backdrop-filter:blur(6px)}
+.hcount b{color:var(--orange)}
+.hnav{position:absolute;right:22px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.hdots{display:flex;gap:8px}
+.hdot{width:34px;height:5px;border-radius:99px;border:none;padding:0;min-height:0;background:rgba(255,255,255,.35);cursor:pointer;transition:.3s}
+.hdot.on{background:var(--orange);width:52px}
+.harrows{display:flex;gap:9px}
+.harrow{width:48px;height:48px;min-height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(10,10,12,.35);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.harrow:hover{background:var(--orange);border-color:var(--orange)}
+.hslide-name{position:absolute;top:18px;left:22px;z-index:4;color:#fff;font-family:"Archivo";font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:rgba(10,10,12,.42);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;backdrop-filter:blur(6px)}
+.hslide-name b{color:var(--orange)}
+.stars{color:var(--orange);letter-spacing:2px;font-size:14px}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+/* ---------- Trust strip (reference logo row, made meaningful) ---------- */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.trust-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 26px;padding:24px 0}
+.trust-row span{font-family:"Archivo";font-weight:800;font-size:16px;color:var(--muted);opacity:.75;white-space:nowrap}
+.trust-row span b{color:var(--orange)}
+/* ---------- Services ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:.25s;position:relative;overflow:hidden}
+.svc::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--orange);transition:.3s}
+.svc:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.svc:hover::after{width:100%}
+.svc .ic{width:54px;height:54px;border-radius:14px;background:var(--orange-soft);color:var(--orange);display:grid;place-items:center;margin-bottom:18px}
+.svc h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 16px}
+.svc .from{font-weight:800;font-size:14px}
+.svc .from b{color:var(--orange);font-family:"Archivo";font-size:18px}
+/* ---------- About / instructor (no person photo — car interior instead) ---------- */
+.about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:52px;align-items:center}
+.about-img{position:relative}
+.about-img img{border-radius:22px;height:440px;width:100%;object-fit:cover}
+.about-img::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);border:3px solid var(--orange);border-radius:22px;z-index:-1}
+.stat-chip{position:absolute;right:16px;bottom:16px;background:var(--dark);color:#fff;border-radius:14px;padding:14px 18px}
+.stat-chip b{font-family:"Archivo";font-size:22px;color:var(--orange);display:block}
+.stat-chip small{opacity:.75;font-weight:700;font-size:12px}
+.checks{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:13px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15.5px}
+.checks .tick{width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;flex:none;margin-top:1px}
+.sig{border-left:3px solid var(--orange);padding-left:16px;color:var(--muted);font-size:15px;line-height:1.6}
+.sig b{color:var(--ink);font-family:"Archivo"}
+/* stats band */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}
+.stat{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 10px}
+.stat b{font-family:"Archivo";font-size:clamp(30px,3.6vw,42px);font-weight:900;color:var(--orange);display:block}
+.stat span{color:var(--muted);font-weight:700;font-size:13.5px}
+/* ---------- Cars ---------- */
+.car-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.car-card{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);transition:.25s}
+.car-card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.car-card img{height:280px;width:100%;object-fit:cover}
+.car-body{padding:24px}
+.car-body h3{font-size:21px;font-weight:800}
+.car-tags{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 16px}
+.tag{font-size:12.5px;font-weight:800;background:var(--bg2);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.car-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.car-foot b{font-family:"Archivo";font-size:20px;color:var(--orange)}
+.car-foot a{font-weight:800;font-size:14.5px;color:var(--orange)}
+/* ---------- Film panel ---------- */
+.film{position:relative;border-radius:24px;overflow:hidden}
+.film img{height:420px;width:100%;object-fit:cover;filter:brightness(.72)}
+.film-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px}
+.film-c h3{font-size:clamp(26px,3.6vw,40px);font-weight:800;max-width:520px}
+.playbtn{width:78px;height:78px;border-radius:50%;background:var(--orange);border:none;color:#fff;display:grid;place-items:center;cursor:pointer;margin-bottom:20px;box-shadow:0 16px 36px rgba(255,90,31,.5);transition:.2s}
+.playbtn:hover{transform:scale(1.08)}
+.film.playing img{animation:slowzoom 10s ease-in-out infinite alternate}
+.film small{opacity:.85;font-weight:700;margin-top:10px}
+/* ---------- Packages ---------- */
+.pkgs{background:var(--bg2)}
+.toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;margin-bottom:34px}
+.toggle button{border:none;background:transparent;font:inherit;font-weight:800;font-size:14.5px;padding:10px 22px;border-radius:999px;cursor:pointer;color:var(--muted);min-height:44px}
+.toggle button.on{background:var(--orange);color:#fff}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 28px;display:flex;flex-direction:column}
+.pkg.pop{background:var(--dark);color:#fff;border-color:var(--dark);position:relative;transform:scale(1.03)}
+.pkg .pop-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;padding:7px 16px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.pkg h3{font-size:19px;font-weight:800}
+.pkg .hrs{color:var(--muted);font-weight:700;font-size:13.5px;margin-top:4px}
+.pkg.pop .hrs{color:#b9bcc4}
+.price{font-family:"Archivo";font-size:46px;font-weight:900;margin:20px 0 4px}
+.price.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotateX(80deg);opacity:0}100%{transform:none;opacity:1}}
+.pkg .per{color:var(--muted);font-size:13.5px;font-weight:700;margin-bottom:20px}
+.pkg.pop .per{color:#b9bcc4}
+.pkg ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;font-size:14.5px;font-weight:600}
+.pkg ul li{display:flex;gap:9px}.pkg ul li::before{content:"✓";color:var(--orange);font-weight:900}
+.pkg .btn{margin-top:auto;width:100%}
+.pkg.pop .btn-g{border-color:#3a3b42;color:#fff}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{padding:8px 4px}
+.step .n{font-family:"Archivo";font-size:52px;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--orange);line-height:1}
+.step h3{font-size:17.5px;font-weight:800;margin:14px 0 7px}
+.step p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0}
+/* reviews */
+.revs{background:var(--bg2)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.rev p{font-size:15.5px;line-height:1.65;margin:14px 0 18px}
+.rev-who{display:flex;align-items:center;gap:12px}
+.rev-who .ini{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.rev-who b{display:block;font-size:14.5px}.rev-who small{color:var(--muted);font-weight:700}
+/* areas + faq */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:52px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.area-chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:11px 18px;font-weight:700;font-size:14.5px;cursor:pointer;font:inherit;min-height:44px}
+.area-chip:hover,.area-chip.sel{border-color:var(--orange);background:var(--orange-soft);color:var(--orange-d)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:"Archivo";font-weight:700;font-size:16.5px;padding:19px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--orange);font-size:24px;font-weight:400}
+details[open ] summary::after{content:"–"}
+details p{color:var(--muted);line-height:1.6;margin:0 4px 19px;font-size:15px}
+/* booking */
+.book{background:var(--dark);color:#fff;border-radius:28px;padding:clamp(28px,5vw,54px);display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+.book h2{font-size:clamp(28px,3.8vw,42px);font-weight:800;line-height:1.1;margin:14px 0 12px}
+.book .eyebrow{color:var(--orange)}
+.book p{color:#b9bcc4;line-height:1.6;margin:0 0 26px}
+.crow{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #2b2c33;font-weight:700;font-size:16px}
+.crow .ic{width:44px;height:44px;border-radius:12px;background:#22232a;color:var(--orange);display:grid;place-items:center;flex:none}
+.crow small{display:block;color:#8f929c;font-size:12.5px;font-weight:700}
+form{display:grid;gap:13px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:13px 15px;border-radius:11px;border:1.5px solid #33343c;background:#1d1e24;color:#fff;min-height:50px}
+input::placeholder,textarea::placeholder{color:#7d8089}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+.err{display:none;color:#ff9d7a;font-size:13.5px;font-weight:700}
+.err.show{display:block}
+.success{display:none;background:#1d2b1e;border:1.5px solid #3f7a44;border-radius:14px;padding:20px;color:#cdeccd;font-weight:600;line-height:1.6}
+.success.show{display:block}
+/* footer */
+.cta-band{background:var(--orange);color:#fff;border-radius:22px;padding:34px clamp(22px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;margin:84px 0 0}
+.cta-band h3{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+.cta-band .btn{background:#fff;color:var(--orange-d);box-shadow:none}
+footer{padding:56px 0 30px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-bottom:38px;border-bottom:1px solid var(--line)}
+.fgrid p{color:var(--muted);font-size:14.5px;line-height:1.65;max-width:300px}
+.fgrid h4{font-family:"Archivo";font-size:15px;margin:4px 0 16px}
+.fgrid ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.fgrid ul a{color:var(--muted);font-weight:600;font-size:14.5px;padding:4px 0;display:inline-block}
+.fgrid ul a:hover{color:var(--orange)}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials a{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.socials a:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.fbot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:24px;color:var(--muted);font-size:13.5px;font-weight:600}
+.stickybar{display:none}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+@media(max-width:1020px){
+  nav.main{display:none}.hcta{display:none}.burger{display:grid}
+  .hslider{min-height:540px}
+  .svc-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
+  .pkg-grid,.rev-grid{grid-template-columns:1fr}
+  .pkg.pop{transform:none}
+  .about-grid,.split2,.book{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .sec{padding:60px 0}
+  .svc-grid,.car-grid{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .hslider{height:calc(100dvh - 76px);min-height:520px}
+  .hcap{padding-bottom:96px}
+  .hcap .btn{width:100%;min-width:0}
+  .hnav{left:22px;right:22px;flex-direction:row;justify-content:space-between;align-items:center;bottom:calc(22px + env(safe-area-inset-bottom))}
+  .harrows{display:none}
+  .hmeta{top:14px;right:16px}.hslide-name{top:14px;left:16px}
+  .hicons .hicon:first-child{display:none}
+  .stickybar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;gap:10px}
+  .stickybar a{flex:1;text-align:center;padding:15px;border-radius:13px;font-weight:800;font-size:15px;min-height:52px;display:flex;align-items:center;justify-content:center}
+  .stickybar .c1{background:var(--dark);color:#fff}.stickybar .c2{background:var(--orange);color:#fff}
+  body{padding-bottom:76px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#top" aria-label="Ellery Drive home">
+      <span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3v6.5M4.2 16.5l5.4-2.4M19.8 16.5l-5.4-2.4"/></svg></span>
+      Ellery<em>Drive</em>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#top">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#cars">Cars</a><a href="#packages">Packages</a><a href="#reviews">Reviews</a>
+    </nav>
+    <div class="hicons">
+      <a class="hicon" href="tel:+447700900461" aria-label="Call Ellery Drive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></a>
+      <a class="hicon" href="#book" aria-label="Your booking"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg></a>
+    </div>
+    <a class="btn btn-o hcta" href="#book">Get Started</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none"><path d="M3 6h18M3 12h18M3 18h12"/></svg></button>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="#services">Services <span>01</span></a>
+    <a href="#about">About <span>02</span></a>
+    <a href="#cars">Cars <span>03</span></a>
+    <a href="#packages">Packages <span>04</span></a>
+    <a href="#reviews">Reviews <span>05</span></a>
+    <a href="#book">Book a Lesson <span>06</span></a>
+  </div>
+</header>
 
+<main id="top">
+<!-- HERO — minimal: full mobile-portrait slider, one Book a Lesson CTA, no people -->
+<section class="hero" aria-label="Ellery Drive — driving lessons in Bristol">
+  <div class="hslider" id="hslider">
+    <div class="hslide on">
+      <img src="hero-silver-suv.webp" alt="Silver SUV learner car on a city street, shown from the rear three-quarter angle with no people in the frame" width="1666" height="1111" fetchpriority="high">
+    </div>
+    <div class="hslide">
+      <img src="white-toyota-test-centre.jpg" alt="White Toyota learner car with red L plates parked outside a driving test centre, no people visible" loading="lazy">
+    </div>
+    <div class="hslide">
+      <img src="grey-corsa.webp" alt="Grey Vauxhall Corsa learner car with L plates parked on a residential street, no people visible" loading="lazy">
+    </div>
+
+    <p class="hslide-name" id="hSlideName"><b>01</b>&nbsp; The Car</p>
+    <div class="hmeta"><span class="hcount"><b id="hCur">01</b> / 03</span></div>
+
+    <div class="hcap">
+      <p class="kicker">Ellery Drive · Bristol</p>
+      <h1>Learn to drive.<br><span class="o">Pass first time.</span></h1>
+      <a class="btn btn-o" href="#book">Book a Lesson — £32</a>
+    </div>
+
+    <div class="hnav">
+      <div class="hdots" role="tablist" aria-label="Hero slides">
+        <button class="hdot on" type="button" data-h="0" aria-label="Slide 1 — the car"></button>
+        <button class="hdot" type="button" data-h="1" aria-label="Slide 2 — test centre car"></button>
+        <button class="hdot" type="button" data-h="2" aria-label="Slide 3 — automatic car"></button>
+      </div>
+      <div class="harrows">
+        <button class="harrow" type="button" id="hPrev" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="harrow" type="button" id="hNext" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="trust"><div class="wrap trust-row">
+    <span><b>DVSA</b> Approved ADI</span><span>Dual Controls</span><span>Manual &amp; Automatic</span><span><b>Pass</b> Plus</span><span>Bristol Test Routes</span><span>Door-to-Door Pickup</span>
+  </div></div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">Our Services</p><h2>Lessons for every stage</h2><p>Pick the route that fits where you are now. Every lesson is one-to-one and in the same car.</p></div>
+    <div class="svc-grid">
+      <article class="svc reveal"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3v6.5M4.2 16.5l5.4-2.4M19.8 16.5l-5.4-2.4"/></svg></span><h3>Beginner Lessons</h3><p>Never driven? Start on quiet streets and build up at your pace.</p><p class="from">From <b>£35/hr</b></p></article>
+      <article class="svc reveal"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><h3>Intensive Courses</h3><p>Test in weeks, not months. Daily lessons with a test booked in.</p><p class="from">From <b>£620</b></p></article>
+      <article class="svc reveal"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 7v4M9 15h6"/></svg></span><h3>Automatic Lessons</h3><p>No gears, no clutch, no stalling. Just steering, judgement and calm.</p><p class="from">From <b>£38/hr</b></p></article>
+      <article class="svc reveal"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19 19 4M19 4h-6M19 4v6M5 20l-1-1"/></svg></span><h3>Refresher &amp; Motorway</h3><p>Back after a break, or new to motorways. Rebuild real confidence.</p><p class="from">From <b>£35/hr</b></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img reveal"><img src="empty-car-interior.jpg" alt="Empty dual-control learner car interior showing the steering wheel, dashboard and gear lever, with no people inside" loading="lazy"><div class="stat-chip"><b>11 yrs</b><small>TEACHING IN BRISTOL</small></div></div>
+      <div class="reveal">
+        <p class="eyebrow">About Us</p>
+        <h2 style="font-size:clamp(30px,4.4vw,46px);font-weight:800;line-height:1.08;margin:14px 0 12px">One instructor.<br>Start to pass.</h2>
+        <p style="color:var(--muted);line-height:1.65;margin:0">You learn with Tom Ellery every single lesson — the same voice, the same car, a plan built around you. That is why Ellery Drive learners pass first time.</p>
+        <ul class="checks">
+          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M20 6 9 17l-5-5"/></svg></span>DVSA-approved instructor (ADI), grade A</li>
+          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M20 6 9 17l-5-5"/></svg></span>Pickup from home, work or college</li>
+          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M20 6 9 17l-5-5"/></svg></span>Evenings and weekends, no surcharge</li>
+          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M20 6 9 17l-5-5"/></svg></span>Mock tests on real Avonmouth &amp; Kingswood routes</li>
+        </ul>
+        <p class="sig"><b>Tom Ellery</b> — your instructor<br>“Calm first. The pass follows.”</p>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b><span class="count" data-to="92">0</span>%</b><span>First-time pass rate</span></div>
+      <div class="stat"><b><span class="count" data-to="480">0</span>+</b><span>Learners passed</span></div>
+      <div class="stat"><b><span class="count" data-to="11">0</span> yrs</b><span>Teaching locally</span></div>
+      <div class="stat"><b>4.9★</b><span>Average rating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARS -->
+<section class="sec" id="cars">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">Learner Cars</p><h2>Learn in the car you will test in</h2><p>Both cars are dual-control, insured for learners, and kept spotless.</p></div>
+    <div class="car-grid">
+      <article class="car-card reveal"><img src="white-toyota-test-centre.jpg" alt="White Toyota learner car with red L plates parked outside a driving test centre, no people visible" loading="lazy"><div class="car-body"><h3>Toyota Hatchback — Manual</h3><div class="car-tags"><span class="tag">Manual</span><span class="tag">Dual controls</span><span class="tag">He-Man pedals</span><span class="tag">Test-day hire included</span></div><div class="car-foot"><b>£35/hr</b><a href="#book" data-car="Toyota Hatchback — Manual">Book this car →</a></div></div></article>
+      <article class="car-card reveal"><img src="grey-corsa.webp" alt="Grey Vauxhall Corsa learner car with L plates parked on a residential street, no people visible" loading="lazy"><div class="car-body"><h3>Vauxhall Corsa — Automatic</h3><div class="car-tags"><span class="tag">Automatic</span><span class="tag">Dual controls</span><span class="tag">Parking camera</span><span class="tag">Test-day hire included</span></div><div class="car-foot"><b>£38/hr</b><a href="#book" data-car="Vauxhall Corsa — Automatic">Book this car →</a></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- FILM -->
+<section style="padding:0 0 84px">
+  <div class="wrap">
+    <div class="film reveal" id="film">
+      <img src="white-toyota-test-centre.jpg" alt="" loading="lazy">
+      <div class="film-c">
+        <button class="playbtn" id="playBtn" aria-label="Play the in-car preview"><svg id="playIc" width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg></button>
+        <h3>See a real test route, from the driver’s seat</h3>
+        <small id="filmNote">Animated in-page preview — full route films are shared after your first lesson.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="sec pkgs" id="packages">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">Packages</p><h2>Simple, honest pricing</h2><p>No hidden fees. The test-day car is included in every package.</p></div>
+    <div class="toggle reveal" role="group" aria-label="Gearbox">
+      <button class="on" id="tgMan" type="button">Manual</button><button id="tgAuto" type="button">Automatic</button>
+    </div>
+    <div class="pkg-grid">
+      <article class="pkg reveal"><h3>Starter</h3><p class="hrs">5 hours · get moving</p><p class="price" data-man="£175" data-auto="£190">£175</p><p class="per">Pay in full or 2 instalments</p><ul><li>5 × 1-hour lessons</li><li>Pickup included</li><li>Progress tracker</li></ul><a class="btn btn-g" href="#book" data-pkg="Starter — 5 hours">Choose Starter</a></article>
+      <article class="pkg pop reveal"><span class="pop-tag">Most Popular</span><h3>Standard</h3><p class="hrs">10 hours · the full course</p><p class="price" data-man="£330" data-auto="£360">£330</p><p class="per">Save vs pay-as-you-go</p><ul><li>10 × 1-hour lessons</li><li>1 full mock test</li><li>Theory test support</li><li>Test-day car included</li></ul><a class="btn btn-o" href="#book" data-pkg="Standard — 10 hours">Choose Standard</a></article>
+      <article class="pkg reveal"><h3>Intensive</h3><p class="hrs">20 hours · test in weeks</p><p class="price" data-man="£620" data-auto="£680">£620</p><p class="per">Daily lessons, test booked in</p><ul><li>20 hours over 2–4 weeks</li><li>2 full mock tests</li><li>Priority test booking</li><li>Test-day car included</li></ul><a class="btn btn-g" href="#book" data-pkg="Intensive — 20 hours">Choose Intensive</a></article>
+    </div>
+    <div class="steps" style="margin-top:70px">
+      <div class="step reveal"><p class="n">01</p><h3>Book a quote</h3><p>Tell us your postcode and when suits you.</p></div>
+      <div class="step reveal"><p class="n">02</p><h3>First lesson £32</h3><p>A full hour at the wheel. No commitment after.</p></div>
+      <div class="step reveal"><p class="n">03</p><h3>Learn your routes</h3><p>Skills first, then real Bristol test routes.</p></div>
+      <div class="step reveal"><p class="n">04</p><h3>Pass &amp; drive</h3><p>Mock test, real test, licence in hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec revs" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">Reviews</p><h2>Passed in Bristol</h2></div>
+    <div class="rev-grid">
+      <article class="rev reveal"><span class="stars">★★★★★</span><p>“Calm from lesson one. Passed at Avonmouth first time with two minors.”</p><div class="rev-who"><span class="ini" style="background:#ff5a1f">SM</span><span><b>Sophie M.</b><small>Passed in 4 months · Clifton</small></span></div></article>
+      <article class="rev reveal"><span class="stars">★★★★★</span><p>“Failed twice elsewhere. Tom rebuilt my confidence and I passed in six weeks.”</p><div class="rev-who"><span class="ini" style="background:#131417">JT</span><span><b>James T.</b><small>Intensive course · Bedminster</small></span></div></article>
+      <article class="rev reveal"><span class="stars">★★★★★</span><p>“Automatic lessons fitted around my shifts. No pressure, ever. Passed first time.”</p><div class="rev-who"><span class="ini" style="background:#2e7d5b">AR</span><span><b>Amara R.</b><small>Automatic · Kingswood</small></span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS + FAQ -->
+<section class="sec">
+  <div class="wrap split2">
+    <div class="reveal">
+      <p class="eyebrow">Areas Covered</p>
+      <h2 style="font-size:clamp(28px,3.8vw,40px);font-weight:800;margin:14px 0 8px">Tap your area — it fills the form</h2>
+      <p style="color:var(--muted);line-height:1.6;margin:0">Pickup is included anywhere below, at no extra cost.</p>
+      <div class="chips" id="areaChips">
+        <button class="area-chip" type="button">Clifton</button><button class="area-chip" type="button">Bedminster</button><button class="area-chip" type="button">Kingswood</button><button class="area-chip" type="button">Fishponds</button><button class="area-chip" type="button">Horfield</button><button class="area-chip" type="button">Bishopston</button><button class="area-chip" type="button">Avonmouth</button><button class="area-chip" type="button">Filton</button><button class="area-chip" type="button">Knowle</button><button class="area-chip" type="button">St George</button>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 style="font-size:clamp(28px,3.8vw,40px);font-weight:800;margin:14px 0 18px">Quick answers</h2>
+      <details><summary>Do I need my theory pass first?</summary><p>No. You can start lessons with just a provisional licence, and theory support is included in Standard and Intensive.</p></details>
+      <details><summary>Can I use your car for my test?</summary><p>Yes — test-day car hire is included in every package, with a warm-up lesson beforehand.</p></details>
+      <details><summary>Manual or automatic?</summary><p>Manual lets you drive both later. Automatic is simpler and quicker to learn. Try the £32 first lesson and decide.</p></details>
+      <details><summary>What if I need to cancel?</summary><p>Free rescheduling with 24 hours’ notice. No cancellation fees, ever.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section style="padding:0 0 10px" id="book">
+  <div class="wrap">
+    <div class="book reveal">
+      <div>
+        <p class="eyebrow">Book a Quote</p>
+        <h2>Your first lesson is £32.</h2>
+        <p>Call, message, or send the form. Tom replies personally — usually within the hour, 8am–8pm.</p>
+        <a class="crow" href="tel:+447700900461"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><span><small>CALL OR TEXT</small>07700 900 461</span></a>
+        <a class="crow" href="https://wa.me/447700900461" target="_blank" rel="noopener"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span><small>WHATSAPP</small>Message Tom directly</span></a>
+        <a class="crow" href="mailto:book@ellerydrive.example"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>EMAIL</small>book@ellerydrive.example</span></a>
+        <div class="crow"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>HOURS</small>Mon–Sat · 8am–8pm</span></div>
+      </div>
+      <form id="bookForm" novalidate>
+        <div class="frow">
+          <input type="text" id="fName" placeholder="Your name *" autocomplete="name">
+          <input type="tel" id="fPhone" placeholder="Mobile number *" autocomplete="tel">
+        </div>
+        <div class="frow">
+          <input type="text" id="fArea" placeholder="Pickup area / postcode">
+          <select id="fPkg"><option value="">Choose a package…</option><option>First lesson — £32</option><option>Starter — 5 hours</option><option>Standard — 10 hours</option><option>Intensive — 20 hours</option><option>Not sure yet</option></select>
+        </div>
+        <select id="fCar"><option value="">Manual or automatic?</option><option>Toyota Hatchback — Manual</option><option>Vauxhall Corsa — Automatic</option><option>Not sure yet</option></select>
+        <textarea id="fMsg" rows="3" placeholder="Anything Tom should know? (optional)"></textarea>
+        <p class="err" id="formErr">Please add your name and a valid mobile number.</p>
+        <button class="btn btn-o" type="submit" style="width:100%">Request My Quote</button>
+        <div class="success" id="formOk">Thanks — your request is noted. Tom will call or text you back shortly to confirm your £32 first lesson.</div>
+      </form>
+    </div>
+    <div class="cta-band reveal"><h3>Ready when you are.<br>First lesson £32.</h3><a class="btn" href="#book">Get Started →</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3v6.5M4.2 16.5l5.4-2.4M19.8 16.5l-5.4-2.4"/></svg></span>Ellery<em>Drive</em></a>
+        <p>One-to-one driving lessons in Bristol with DVSA-approved instructor Tom Ellery. Manual and automatic, door-to-door.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v7H13v-7h2.6l.5-3.5H13V9c0-.6.4-1 1-1z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.7V3h3.1z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.3-.4-4.8a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.7 2 12 2 12s0 3.3.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8zM10 15.3V8.7L15.5 12 10 15.3z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#about">About Us</a></li><li><a href="#cars">Learner Cars</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
+      <div><h4>Packages</h4><ul><li><a href="#packages">Starter — 5 hrs</a></li><li><a href="#packages">Standard — 10 hrs</a></li><li><a href="#packages">Intensive — 20 hrs</a></li><li><a href="#book">First lesson £32</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+447700900461">07700 900 461</a></li><li><a href="mailto:book@ellerydrive.example">book@ellerydrive.example</a></li><li><a href="#book">Bristol, UK</a></li><li><a href="#book">Mon–Sat · 8am–8pm</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 Ellery Drive · Sample concept — instructor details are illustrative.</span><span>DVSA Approved ADI · Dual-control cars · Bristol</span></div>
+  </div>
+</footer>
+
+<div class="stickybar"><a class="c1" href="tel:+447700900461">Call Tom</a><a class="c2" href="#book">Book £32 Lesson</a></div>
+
+<script>
+document.documentElement.classList.add('js');
+/* mobile menu */
+var burger=document.getElementById('burger'),mm=document.getElementById('mmenu');
+burger.addEventListener('click',function(){var o=mm.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');burger.setAttribute('aria-expanded','false');});});
+/* hero slider — auto, dots, arrows, swipe */
+(function(){
+  var slides=document.querySelectorAll('.hslide'),dots=document.querySelectorAll('.hdot'),
+      names=['The Car','Test Routes','Automatic'],cur=0,timer=null,box=document.getElementById('hslider');
+  if(!slides.length)return;
+  function go(n){
+    cur=(n+slides.length)%slides.length;
+    slides.forEach(function(s,i){s.classList.toggle('on',i===cur);});
+    dots.forEach(function(d,i){d.classList.toggle('on',i===cur);});
+    document.getElementById('hCur').textContent='0'+(cur+1);
+    document.getElementById('hSlideName').innerHTML='<b>0'+(cur+1)+'</b>&nbsp; '+names[cur];
+  }
+  function play(){stop();timer=setInterval(function(){go(cur+1);},5200);}
+  function stop(){if(timer)clearInterval(timer);}
+  dots.forEach(function(d){d.addEventListener('click',function(){go(+d.dataset.h);play();});});
+  document.getElementById('hPrev').addEventListener('click',function(){go(cur-1);play();});
+  document.getElementById('hNext').addEventListener('click',function(){go(cur+1);play();});
+  var x0=null;
+  box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;stop();},{passive:true});
+  box.addEventListener('touchend',function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>42)go(cur+(dx<0?1:-1));x0=null;play();
+  },{passive:true});
+  box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',play);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+})();
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.count').forEach(runCount);io.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+function runCount(el){if(el.dataset.done)return;el.dataset.done=1;var to=+el.dataset.to,t0=null;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+/* gearbox price toggle */
+var man=true;
+function setGear(m){man=m;document.getElementById('tgMan').classList.toggle('on',m);document.getElementById('tgAuto').classList.toggle('on',!m);
+document.querySelectorAll('.price').forEach(function(p){p.textContent=m?p.dataset.man:p.dataset.auto;p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip');});}
+document.getElementById('tgMan').addEventListener('click',function(){setGear(true);});
+document.getElementById('tgAuto').addEventListener('click',function(){setGear(false);});
+/* package + car prefill */
+document.querySelectorAll('[data-pkg]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('fPkg');for(var i=0;i<s.options.length;i++){if(s.options[i].text.indexOf(a.dataset.pkg.split(' —')[0])===0){s.selectedIndex=i;break;}}});});
+document.querySelectorAll('[data-car]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('fCar');for(var i=0;i<s.options.length;i++){if(s.options[i].text===a.dataset.car){s.selectedIndex=i;break;}}});});
+/* area chips prefill */
+document.querySelectorAll('.area-chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.area-chip').forEach(function(x){x.classList.remove('sel');});c.classList.add('sel');document.getElementById('fArea').value=c.textContent+', Bristol';document.getElementById('book').scrollIntoView({behavior:'smooth'});});});
+/* film preview */
+var playing=false;
+document.getElementById('playBtn').addEventListener('click',function(){playing=!playing;document.getElementById('film').classList.toggle('playing',playing);
+document.getElementById('playIc').innerHTML=playing?'<rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/>':'<path d="M7 4.5v15l13-7.5-13-7.5z"/>';
+document.getElementById('filmNote').textContent=playing?'Playing animated preview… tap again to pause.':'Animated in-page preview — full route films are shared after your first lesson.';});
+/* form */
+document.getElementById('bookForm').addEventListener('submit',function(ev){ev.preventDefault();
+var n=document.getElementById('fName').value.trim(),p=document.getElementById('fPhone').value.replace(/[\s-]/g,'');
+var ok=n.length>1&&/^(\+44|0)7\d{9}$/.test(p);
+document.getElementById('formErr').classList.toggle('show',!ok);
+document.getElementById('formOk').classList.toggle('show',ok);
+if(ok)document.getElementById('formOk').scrollIntoView({behavior:'smooth',block:'center'});});
+</script>
+</body>
+</html>
