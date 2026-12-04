@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<meta name="description" content="Pink Pass — calm, 1-to-1 driving lessons for women in North London with Zara Malik. First lesson £30." />
+<title>Pink Pass — Drive in Pink · North London</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFF7FA;
+  --paper:#ffffff;
+  --ink:#2B0A1E;
+  --soft:#7A4A63;
+  --faint:#B98AA3;
+  --pink:#FF2E88;
+  --deep:#E6007E;
+  --line:#F3D3E3;
+  --wash:#FFE9F3;
+  --grad:linear-gradient(120deg,#FF2E88,#E6007E 55%,#FF6B4A);
+  --radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;line-height:.95;letter-spacing:-.03em;font-weight:800}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:999px}
+.wrap{width:min(680px,100% - 2.5rem);margin-inline:auto}
+.wrap-wide{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+@media(min-width:800px){.wrap{width:min(680px,100% - 4rem)}.wrap-wide{width:min(1120px,100% - 4rem)}}
+
+/* ---------- Header : almost invisible ---------- */
+header{position:absolute;top:0;left:0;right:0;z-index:50}
+.bar{width:min(1120px,100% - 2.5rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:#fff}
+.brand-mark{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.1rem;flex:none}
+.brand b{font-family:"Bricolage Grotesque";font-size:1.05rem;letter-spacing:.01em;line-height:1}
+.brand b i{font-style:normal;opacity:.65}
+.bar nav{display:none;gap:2rem}
+.bar nav a{color:#fff;text-decoration:none;font-weight:500;font-size:.92rem;opacity:.92}
+.bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.bar-book{background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:.7rem 1.25rem;border-radius:999px;min-height:44px;display:none;align-items:center}
+.header-actions{display:flex;align-items:center;gap:.6rem}
+.menu-btn{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.65);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.08em;padding:.65rem 1.1rem;border-radius:999px;min-height:48px;cursor:pointer;backdrop-filter:blur(6px)}
+.menu-btn .lines{display:grid;gap:5px}
+.menu-btn .lines i{display:block;width:20px;height:2px;background:#fff;border-radius:99px}
+@media(min-width:900px){.bar nav{display:flex}.bar-book{display:inline-flex}.menu-btn{display:none}}
+@media(min-width:900px) and (max-width:1080px){.bar nav{gap:1.15rem}.bar nav a{font-size:.88rem}}
+
+/* ---------- Mobile menu : full-screen calm sheet ---------- */
+.mobile-menu{position:fixed;inset:0;z-index:90;visibility:hidden}
+.mobile-menu.open{visibility:visible}
+.mobile-menu-backdrop{position:absolute;inset:0;background:rgba(43,10,30,.45);opacity:0;transition:opacity .35s ease}
+.mobile-menu.open .mobile-menu-backdrop{opacity:1}
+.mobile-menu-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--bg);color:var(--ink);padding:1.4rem 1.5rem 2rem;overflow-y:auto;transform:translateX(102%);transition:transform .45s cubic-bezier(.32,.9,.3,1);display:flex;flex-direction:column}
+.mobile-menu.open .mobile-menu-panel{transform:none}
+.menu-top{display:flex;align-items:center;justify-content:space-between}
+.menu-top .brand{color:var(--ink)}
+.menu-top .brand-mark{background:var(--grad);color:#fff}
+.menu-close{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none}
+.menu-links{list-style:none;margin:2.2rem 0 0;padding:0}
+.menu-links li{border-bottom:1px solid var(--line)}
+.menu-links a{display:flex;align-items:center;justify-content:space-between;gap:1rem;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:700;font-size:1.65rem;letter-spacing:-.02em;padding:1rem .15rem;min-height:60px}
+.menu-links a small{font-family:"DM Sans";font-weight:500;font-size:.82rem;color:var(--faint);letter-spacing:.14em}
+.menu-links a .arr{color:var(--deep);font-family:"DM Sans";font-size:1.1rem}
+.menu-links a:active{color:var(--deep)}
+.menu-foot{margin-top:auto;padding-top:2rem}
+.menu-foot .contact-row{margin:0}
+.menu-note{text-align:center;color:var(--faint);font-size:.85rem;margin-top:1rem}
+body.menu-locked{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.mobile-menu-panel,.mobile-menu-backdrop{transition:none}}
+
+/* ---------- Hero : one image, one line, one button ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--deep);isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;animation:heroZoom 14s ease-out forwards}
+@keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(43,10,30,.28) 0%,rgba(43,10,30,0) 34%,rgba(43,10,30,0) 52%,rgba(120,0,70,.55) 78%,rgba(43,10,30,.82) 100%)}
+.hero-inner{width:min(1120px,100% - 2.5rem);margin-inline:auto;padding:0 0 clamp(3.5rem,9vh,5.5rem);color:#fff}
+.hero-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.9;margin-bottom:1.1rem;animation:rise .9s .15s ease both}
+.hero h1{font-size:clamp(3.6rem,14vw,7.5rem);color:#fff;max-width:8ch;animation:rise .9s .3s ease both}
+.hero h1 em{font-style:normal;color:#FFC2DC}
+.hero-sub{margin-top:1.2rem;font-size:clamp(1.02rem,2.6vw,1.2rem);font-weight:500;max-width:34ch;opacity:.95;animation:rise .9s .45s ease both}
+.hero-cta{margin-top:2rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;animation:rise .9s .6s ease both}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.02rem;padding:1.05rem 1.9rem;border-radius:999px;min-height:58px;border:0;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 14px 34px rgba(43,10,30,.28)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn-pink{background:var(--grad);color:#fff;box-shadow:0 14px 34px rgba(230,0,126,.32)}
+.hero-meta{font-size:.9rem;font-weight:500;opacity:.9}
+.hero-meta b{font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.scroll-hint{position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);width:24px;height:38px;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;display:none}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:99px;background:#fff;animation:hint 2s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateY(0);opacity:1}60%{transform:translateY(10px);opacity:0}}
+@media(min-width:800px){.scroll-hint{display:block}.hero-inner{padding-bottom:6.5rem}}
+
+/* ---------- Calm sections ---------- */
+section{padding:clamp(5rem,14vh,8.5rem) 0 0}
+.kicker{font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--deep);text-align:center;margin-bottom:1rem}
+h2.big{font-size:clamp(2.4rem,7.5vw,3.6rem);text-align:center}
+h2.big em{font-style:normal;color:var(--deep)}
+.lede{text-align:center;color:var(--soft);font-size:1.08rem;max-width:44ch;margin:1.1rem auto 0}
+
+/* Intro — three quiet facts, no cards */
+.facts{display:grid;gap:2.2rem;margin-top:3.2rem;text-align:center}
+@media(min-width:700px){.facts{grid-template-columns:repeat(3,1fr);gap:1.5rem}}
+.fact b{display:block;font-family:"Bricolage Grotesque";font-weight:800;font-size:2.6rem;line-height:1;letter-spacing:-.02em}
+.fact b i{font-style:normal;color:var(--deep)}
+.fact span{display:block;margin-top:.45rem;color:var(--soft);font-size:.92rem;font-weight:500}
+
+/* Prices — a quiet list, not cards */
+.toggle{display:flex;justify-content:center;margin-top:2.6rem}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative}
+.seg button{border:0;background:transparent;border-radius:999px;padding:.7rem 1.5rem;font-weight:700;font-size:.95rem;cursor:pointer;color:var(--soft);min-height:48px;position:relative;z-index:1;transition:color .25s}
+.seg button.on{color:#fff}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--grad);border-radius:999px;transition:transform .38s cubic-bezier(.3,1.2,.4,1)}
+.seg.auto .thumb{transform:translateX(100%)}
+.price-list{margin-top:2.4rem;border-top:1px solid var(--line)}
+.price-row{display:flex;align-items:baseline;gap:1rem;padding:1.5rem .25rem;border-bottom:1px solid var(--line);text-decoration:none}
+.price-row .what{flex:1;min-width:0}
+.price-row h3{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+.price-row .what span{display:block;color:var(--soft);font-size:.9rem;margin-top:.15rem}
+.price-row .amount{font-family:"Bricolage Grotesque";font-weight:800;font-size:2rem;white-space:nowrap;letter-spacing:-.02em}
+.price-row .amount small{font-size:1rem;color:var(--faint);font-weight:600}
+.price-row .arrow{color:var(--deep);font-size:1.2rem;flex:none;transition:transform .25s}
+.price-row:hover .arrow{transform:translateX(4px)}
+.price-note{text-align:center;color:var(--faint);font-size:.88rem;margin-top:1.4rem}
+
+/* Single image moment */
+.moment{margin-top:clamp(5rem,14vh,8.5rem)}
+.moment figure{margin:0;border-radius:var(--radius);overflow:hidden}
+.moment img{width:100%;height:clamp(300px,52vh,520px);object-fit:cover;transform:scale(1.04);transition:transform 1.6s ease}
+.moment.in img{transform:scale(1)}
+.moment figcaption{text-align:center;color:var(--soft);font-size:1.02rem;margin-top:1.4rem}
+.moment figcaption b{color:var(--ink);font-family:"Bricolage Grotesque";font-size:1.15rem;display:block;margin-bottom:.2rem;letter-spacing:-.01em}
+
+/* Steps — numbers only */
+.steps{display:grid;gap:2.6rem;margin-top:3.4rem}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr);gap:2rem}}
+.step{text-align:center}
+.step .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:1rem;color:var(--deep);width:52px;height:52px;border:1.5px solid var(--line);background:var(--paper);border-radius:50%;display:grid;place-items:center;margin:0 auto}
+.step h3{font-size:1.3rem;margin-top:1rem;font-weight:700}
+.step p{color:var(--soft);font-size:.95rem;margin-top:.35rem}
+
+/* Reviews — three quiet quotes */
+.quotes{display:grid;gap:3rem;margin-top:3.4rem}
+@media(min-width:800px){.quotes{grid-template-columns:repeat(3,1fr);gap:2.2rem}}
+.quote{text-align:center}
+.quote .stars{color:var(--pink);letter-spacing:.3em;font-size:.8rem}
+.quote p{font-family:"Bricolage Grotesque";font-weight:600;font-size:1.35rem;line-height:1.25;letter-spacing:-.01em;margin-top:.9rem}
+.quote span{display:block;margin-top:.8rem;color:var(--faint);font-size:.86rem;font-weight:500}
+
+/* Areas — one calm line of pills */
+.areas{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:2.6rem}
+.areas a{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.75rem 1.2rem;font-weight:500;font-size:.95rem;min-height:48px;display:inline-flex;align-items:center;transition:border-color .2s,color .2s}
+.areas a:hover{border-color:var(--pink);color:var(--deep)}
+
+/* Booking — one soft panel */
+.book-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.8rem,5vw,3rem);margin-top:3rem;box-shadow:0 24px 60px rgba(230,0,126,.08)}
+.book-panel h3{font-size:1.7rem;text-align:center}
+.book-panel .sub{text-align:center;color:var(--soft);margin-top:.5rem;font-size:.98rem}
+.contact-row{display:flex;gap:.6rem;margin:1.8rem 0}
+.contact-row a{flex:1;text-decoration:none;text-align:center;font-weight:700;padding:1rem .5rem;border-radius:999px;min-height:56px;display:flex;align-items:center;justify-content:center;font-size:.98rem}
+.contact-row .call{background:var(--ink);color:#fff}
+.contact-row .wa{background:var(--wash);color:var(--deep)}
+form{display:grid;gap:.7rem}
+.inputs{display:grid;gap:.7rem}
+@media(min-width:640px){.inputs{grid-template-columns:1fr 1fr 1fr}}
+input,select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:1rem;min-height:56px;font-size:1rem}
+input::placeholder{color:var(--faint)}
+input:focus,select:focus{outline:none;border-color:var(--pink);background:#fff}
+.pick{display:flex;gap:.5rem;flex-wrap:wrap}
+.pick button{flex:1;min-width:100px;border:1px solid var(--line);background:#fff;color:var(--soft);border-radius:999px;padding:.75rem .4rem;font-weight:700;cursor:pointer;min-height:50px;font-size:.92rem;transition:.2s}
+.pick button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.done{display:none;border:1px solid #BFE89A;background:#F4FBEA;border-radius:16px;padding:1rem 1.1rem;line-height:1.5;font-size:.95rem;color:#33510F}
+.done.show{display:block}
+.done b{display:block;font-size:1rem;color:#2C4A0B}
+.done.err{border-color:#F3B8CF;background:#FFF0F6;color:#7A103F}
+.done.err b{color:var(--deep)}
+.submit{width:100%;margin-top:.4rem}
+.fine{text-align:center;color:var(--faint);font-size:.84rem;margin-top:1rem}
+
+/* FAQ — hairlines only */
+.faq{margin-top:2.8rem;border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item button{width:100%;background:none;border:0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.3rem .25rem;cursor:pointer;font-weight:700;font-size:1.02rem;color:var(--ink);min-height:56px}
+.faq-item button span{color:var(--deep);font-size:1.3rem;font-weight:400;flex:none;transition:transform .25s;line-height:1}
+.faq-item.open button span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 .25rem 1.3rem;color:var(--soft);font-size:.96rem;max-width:52ch}
+
+/* Footer — quiet and small */
+footer{padding:clamp(5rem,14vh,8rem) 0 3rem;text-align:center}
+.foot-name{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.foot-name i{font-style:normal;color:var(--deep)}
+.foot-line{color:var(--soft);font-size:.94rem;margin-top:.6rem}
+.foot-links{display:flex;gap:1.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
+.foot-links a{text-decoration:none;font-weight:500;font-size:.92rem;color:var(--soft)}
+.foot-links a:hover{color:var(--deep)}
+.foot-meta{margin-top:2.2rem;color:var(--faint);font-size:.8rem}
+.foot-meta a{color:var(--soft)}
+
+/* Meet Zara — image + short text, no portrait */
+.about{display:grid;gap:2rem;margin-top:3rem;align-items:center;text-align:left}
+@media(min-width:800px){.about{grid-template-columns:1fr 1fr;gap:3rem}}
+.about figure{margin:0;border-radius:var(--radius);overflow:hidden}
+.about figure img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.about h3{font-size:1.9rem;letter-spacing:-.02em}
+.about .about-lede{color:var(--soft);margin-top:.8rem;font-size:1.02rem}
+.about-list{list-style:none;margin:1.4rem 0 0;padding:0}
+.about-list li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.about-list li b{font-weight:700}
+.about-list li span{color:var(--soft);text-align:right}
+
+/* Plans — three calm panels */
+.plans{display:grid;gap:1rem;margin-top:2.8rem;text-align:left}
+@media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:1.9rem 1.6rem;display:flex;flex-direction:column}
+.plan.featured{background:var(--wash);border-color:#FFB9D9}
+.plan .plan-tag{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--deep)}
+.plan h3{font-size:1.5rem;margin-top:.6rem}
+.plan .plan-price{font-family:"Bricolage Grotesque";font-weight:800;font-size:2.4rem;letter-spacing:-.02em;margin-top:.7rem}
+.plan .plan-price small{font-size:.95rem;color:var(--faint);font-family:"DM Sans";font-weight:500;letter-spacing:0}
+.plan ul{list-style:none;margin:1.2rem 0 1.6rem;padding:0;display:grid;gap:.55rem;color:var(--soft);font-size:.95rem}
+.plan ul li{padding-left:1.3rem;position:relative}
+.plan ul li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.plan .btn{margin-top:auto;width:100%;min-height:54px;font-size:.98rem;padding:.9rem 1rem}
+.plan .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+
+/* Video player */
+.video-shell{position:relative;margin-top:2.8rem;border-radius:var(--radius);overflow:hidden;background:#1d0513;box-shadow:0 24px 60px rgba(230,0,126,.14)}
+.video-shell video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;background:#1d0513}
+.play-overlay{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(180deg,rgba(43,10,30,0) 45%,rgba(43,10,30,.55));cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:1.2rem;color:#fff}
+.play-overlay.hide{display:none}
+.play-label{text-align:left;font-weight:700;font-size:.95rem;line-height:1.35}
+.play-label small{display:block;font-weight:500;opacity:.85;font-size:.82rem}
+.play-circle{width:76px;height:76px;flex:none;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;font-size:1.5rem;padding-left:5px;box-shadow:0 16px 36px rgba(43,10,30,.35);transition:transform .25s}
+.play-overlay:hover .play-circle{transform:scale(1.06)}
+.video-caption{text-align:center;color:var(--soft);font-size:.95rem;margin-top:1.2rem}
+.video-caption a{color:var(--deep);font-weight:700}
+
+/* Contact — info + form side by side */
+.contact-grid{display:grid;gap:1rem;margin-top:3rem;text-align:left}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr;gap:1.4rem;align-items:start}}
+.contact-info{background:var(--ink);color:#fff;border-radius:var(--radius);padding:clamp(1.8rem,4vw,2.4rem)}
+.contact-info h3{font-size:1.6rem;color:#fff}
+.contact-info p{color:rgba(255,255,255,.75);margin-top:.5rem;font-size:.96rem}
+.contact-lines{list-style:none;margin:1.6rem 0 0;padding:0}
+.contact-lines li{border-top:1px solid rgba(255,255,255,.16)}
+.contact-lines a,.contact-lines span.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-decoration:none;padding:1.05rem 0;min-height:56px;font-weight:600}
+.contact-lines small{display:block;font-weight:500;color:rgba(255,255,255,.6);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.contact-lines .arr{color:#FF8FC0}
+.contact-form-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.8rem,4vw,2.4rem)}
+.contact-form-panel h3{font-size:1.6rem}
+.contact-form-panel .sub{color:var(--soft);margin:.5rem 0 1.4rem;font-size:.96rem}
+textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:1rem;min-height:120px;font:inherit;font-size:1rem;resize:vertical}
+textarea::placeholder{color:var(--faint)}
+textarea:focus{outline:none;border-color:var(--pink);background:#fff}
+label.field{display:grid;gap:.4rem;font-weight:700;font-size:.88rem}
+label.field input,label.field select,label.field textarea{font-weight:400}
+
+/* Floating book — appears after the hero, mobile only */
+.float-book{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease}
+.float-book.show{opacity:1;transform:none;pointer-events:auto}
+.float-book a{flex:1;max-width:420px;text-align:center}
+@media(min-width:900px){.float-book{display:none}}
+
+/* Reveal — soft and slow */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .hero img{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Pink Pass home">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <b>PINK<i>·</i>PASS</b>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about">Meet Zara</a>
+      <a href="#prices">Prices</a>
+      <a href="#plans">Plans</a>
+      <a href="#video">Video</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="bar-book" href="#book">Book · £30</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span class="lines" aria-hidden="true"><i></i><i></i></span> Menu
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu-backdrop" id="menuBackdrop"></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="menu-top">
+      <a class="brand" href="#top" data-menu-close aria-label="Pink Pass home">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <b>PINK<i>·</i>PASS</b>
+      </a>
+      <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">×</button>
+    </div>
+    <ul class="menu-links">
+      <li><a href="#about" data-menu-close>Meet Zara <span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="#prices" data-menu-close>Prices <span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="#plans" data-menu-close>Plans <span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="#video" data-menu-close>Watch a drive <span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="#reviews" data-menu-close>Reviews <span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="#areas" data-menu-close>Areas <span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="#faq" data-menu-close>FAQ <span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="#contact" data-menu-close>Contact <span class="arr" aria-hidden="true">→</span></a></li>
+    </ul>
+    <div class="menu-foot">
+      <div class="contact-row">
+        <a class="call" href="tel:+447700900123">Call Zara</a>
+        <a class="wa" href="https://wa.me/447700900123?text=Hi%20Zara%2C%20I%27d%20like%20to%20book%20a%20first%20lesson." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <a class="btn btn-pink" href="#book" data-menu-close style="width:100%;margin-top:.6rem">Book first lesson · £30</a>
+      <p class="menu-note">North London · Thu–Sun lessons</p>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="pink-hatchback-studio.webp" alt="Glossy hot-pink hatchback on a pink studio background" width="1920" height="1280" fetchpriority="high" />
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Lessons for her · North London</p>
+      <h1>Drive <em>in pink.</em></h1>
+      <p class="hero-sub">Calm, 1-to-1 lessons with Zara — one instructor, one car, your pace.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#book">Book first lesson · £30</a>
+      </div>
+    </div>
+    <span class="scroll-hint" aria-hidden="true"></span>
+  </div>
+
+  <!-- INTRO -->
+  <section aria-label="About">
+    <div class="wrap">
+      <p class="kicker reveal">Just Zara</p>
+      <h2 class="big reveal">One instructor.<br /><em>Nothing else.</em></h2>
+      <p class="lede reveal">No school, no call centre, no swapping teachers. You learn with Zara, in her car, from your door.</p>
+      <div class="facts reveal">
+        <div class="fact"><b><span data-count="340">0</span><i>+</i></b><span>learners passed</span></div>
+        <div class="fact"><b><span data-count="87">0</span><i>%</i></b><span>pass first time</span></div>
+        <div class="fact"><b>4.9<i>★</i></b><span>from 214 reviews</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET ZARA -->
+  <section id="about" aria-label="Meet Zara">
+    <div class="wrap-wide">
+      <p class="kicker reveal">Meet Zara</p>
+      <h2 class="big reveal">The instructor,<br /><em>not a school.</em></h2>
+      <div class="about reveal">
+        <figure>
+          <img src="pink-car-interior.webp" alt="Inside Zara's pink car — steering wheel and dashboard, no people" width="1200" height="900" loading="lazy" />
+        </figure>
+        <div>
+          <h3>Hi, I'm Zara.</h3>
+          <p class="about-lede">I teach women across North London, one at a time, in my own car. Quiet roads first, test routes when you're ready — nothing rushed, nothing shouted.</p>
+          <ul class="about-list">
+            <li><b>Qualified</b><span>DVSA Approved, Grade A</span></li>
+            <li><b>Checked</b><span>DBS checked</span></li>
+            <li><b>Car</b><span>Dual controls, manual &amp; auto</span></li>
+            <li><b>Pick-up</b><span>Free, from your door</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section id="prices" aria-label="Prices">
+    <div class="wrap">
+      <p class="kicker reveal">Prices</p>
+      <h2 class="big reveal">Simple, <em>honest</em> prices.</h2>
+      <div class="toggle">
+        <div class="seg" id="gearSeg" role="group" aria-label="Gearbox">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" id="segManual" class="on" aria-pressed="true">Manual</button>
+          <button type="button" id="segAuto" aria-pressed="false">Automatic</button>
+        </div>
+      </div>
+      <div class="price-list">
+        <a class="price-row" href="#book" data-course="First lesson">
+          <span class="what"><h3>First lesson</h3><span>60 minutes · start here</span></span>
+          <span class="amount">£<span data-price data-manual="30" data-auto="32">30</span></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="price-row" href="#book" data-course="Pay as you go">
+          <span class="what"><h3>Pay as you go</h3><span>per hour, no commitment</span></span>
+          <span class="amount"><small>£</small><span data-price data-manual="38" data-auto="41">38</span></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="price-row" href="#book" data-course="Block of 10 hours">
+          <span class="what"><h3>Block of 10</h3><span>save £20 · mock test free</span></span>
+          <span class="amount"><small>£</small><span data-price data-manual="360" data-auto="390">360</span></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="price-row" href="#book" data-course="Intensive course">
+          <span class="what"><h3>Intensive</h3><span>30 hours · test included</span></span>
+          <span class="amount"><small>£</small><span data-price data-manual="1090" data-auto="1180">1,090</span></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="price-note reveal">No payment today. Pay Zara at your first lesson.</p>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans" aria-label="Plans">
+    <div class="wrap-wide">
+      <p class="kicker reveal">Plans</p>
+      <h2 class="big reveal">Pick a <em>plan.</em></h2>
+      <p class="lede reveal">Start with one, switch any time. No payment today.</p>
+      <div class="plans reveal">
+        <article class="plan">
+          <p class="plan-tag">Start gently</p>
+          <h3>Starter</h3>
+          <p class="plan-price">£38<small> / hour</small></p>
+          <ul>
+            <li>Pay as you go, hour by hour</li>
+            <li>Free door pick-up</li>
+            <li>Same car every lesson</li>
+          </ul>
+          <a class="btn btn-ghost" href="#book" data-plan-course="Pay as you go">Choose Starter</a>
+        </article>
+        <article class="plan featured">
+          <p class="plan-tag">Most chosen</p>
+          <h3>Complete · 10 hours</h3>
+          <p class="plan-price">£360<small> · save £20</small></p>
+          <ul>
+            <li>Block of 10 hours with Zara</li>
+            <li>Free mock test included</li>
+            <li>Test-route practice built in</li>
+          </ul>
+          <a class="btn btn-pink" href="#book" data-plan-course="Block of 10 hours">Choose Complete</a>
+        </article>
+        <article class="plan">
+          <p class="plan-tag">Pass sooner</p>
+          <h3>Intensive</h3>
+          <p class="plan-price">£1,090<small> · 30 hours</small></p>
+          <ul>
+            <li>30 hours over a few weeks</li>
+            <li>Practical test included</li>
+            <li>Zara's car on test day</li>
+          </ul>
+          <a class="btn btn-ghost" href="#book" data-plan-course="Intensive course">Choose Intensive</a>
+        </article>
+      </div>
+      <p class="price-note reveal">Automatic: £41/hr · £390 block · £1,180 intensive — use the toggle above.</p>
+    </div>
+  </section>
+
+  <!-- IMAGE MOMENT -->
+  <div class="wrap-wide moment reveal">
+    <figure>
+      <img src="pink-car-london-street.webp" alt="Pink car on a quiet London street at sunset" width="1920" height="1280" loading="lazy" />
+    </figure>
+    <figcaption><b>Your car, your pace.</b>Free pick-up from your door, and the same car on test day.</figcaption>
+  </div>
+
+  <!-- VIDEO -->
+  <section id="video" aria-label="Watch a drive">
+    <div class="wrap-wide">
+      <p class="kicker reveal">Watch</p>
+      <h2 class="big reveal">See the road <em>first.</em></h2>
+      <p class="lede reveal">Twenty seconds from the driver's seat. This is the pace of a first lesson.</p>
+      <div class="video-shell reveal">
+        <video id="lessonVideo" controls preload="none" playsinline poster="video-poster.jpg" aria-label="Point-of-view driving video — road ahead from the driver's seat, no people shown">
+          <source src="driving-lesson.mp4" type="video/mp4" />
+          Your browser can't play this video — <a href="driving-lesson.mp4">download the driving clip</a> instead.
+        </video>
+        <button class="play-overlay" id="playOverlay" type="button" aria-label="Play the driving video">
+          <span class="play-label">Watch a drive<small>0:20 · driver's-eye view · no faces</small></span>
+          <span class="play-circle" aria-hidden="true">▶</span>
+        </button>
+      </div>
+      <p class="video-caption reveal">Filmed from the driver's seat. Ready when you are — <a href="#book">book your first hour</a>.</p>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section aria-label="How it works">
+    <div class="wrap-wide">
+      <p class="kicker reveal">How it works</p>
+      <h2 class="big reveal">Three <em>quiet</em> steps.</h2>
+      <div class="steps reveal">
+        <div class="step"><span class="n">1</span><h3>Book</h3><p>Sixty seconds, below.</p></div>
+        <div class="step"><span class="n">2</span><h3>Drive</h3><p>From your door, at your pace.</p></div>
+        <div class="step"><span class="n">3</span><h3>Pass</h3><p>Test day, in Zara's car.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" aria-label="Reviews">
+    <div class="wrap-wide">
+      <p class="kicker reveal">Reviews</p>
+      <h2 class="big reveal">She <em>passed.</em></h2>
+      <div class="quotes reveal">
+        <div class="quote"><div class="stars" aria-label="5 stars">★★★★★</div><p>“So patient. I cried happy tears.”</p><span>Amara · Wood Green · passed first time</span></div>
+        <div class="quote"><div class="stars" aria-label="5 stars">★★★★★</div><p>“Nervous for years. She made it feel easy.”</p><span>Sofia · Finsbury Park</span></div>
+        <div class="quote"><div class="stars" aria-label="5 stars">★★★★★</div><p>“Passed in five weeks, start to finish.”</p><span>Priya · Tottenham · intensive</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section id="areas" aria-label="Areas covered">
+    <div class="wrap">
+      <p class="kicker reveal">Areas</p>
+      <h2 class="big reveal">North London, <em>covered.</em></h2>
+      <div class="areas">
+        <a href="#book">Islington</a><a href="#book">Highbury</a><a href="#book">Finsbury Park</a><a href="#book">Crouch End</a><a href="#book">Muswell Hill</a><a href="#book">Wood Green</a><a href="#book">Tottenham</a><a href="#book">Stoke Newington</a><a href="#book">Hackney</a><a href="#book">Holloway</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="book" aria-label="Book a lesson">
+    <div class="wrap">
+      <p class="kicker reveal">Book</p>
+      <h2 class="big reveal">Your first <em>hour.</em></h2>
+      <div class="book-panel">
+        <h3>Talk to Zara directly</h3>
+        <p class="sub">Call, message, or leave your details — she replies herself.</p>
+        <div class="contact-row">
+          <a class="call" href="tel:+447700900123">Call · 07700 900 123</a>
+          <a class="wa" href="https://wa.me/447700900123?text=Hi%20Zara%2C%20I%27d%20like%20to%20book%20a%20first%20lesson." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <form id="bookForm" novalidate>
+          <div class="inputs">
+            <input type="text" id="bkName" placeholder="Your name" autocomplete="name" aria-label="Your name" required />
+            <input type="tel" id="bkPhone" placeholder="Mobile" autocomplete="tel" aria-label="Mobile" required />
+            <input type="text" id="bkPostcode" placeholder="Postcode" autocomplete="postal-code" aria-label="Postcode" required />
+          </div>
+          <div class="pick" id="gearChoices" role="group" aria-label="Gearbox">
+            <button type="button" class="on" data-val="Manual">Manual</button>
+            <button type="button" data-val="Automatic">Automatic</button>
+            <button type="button" data-val="Not sure yet">Not sure</button>
+          </div>
+          <div class="pick" id="courseChoices" role="group" aria-label="Course">
+            <button type="button" class="on" data-val="First lesson">First lesson · £30</button>
+            <button type="button" data-val="Pay as you go">Pay as you go</button>
+            <button type="button" data-val="Block of 10 hours">Block of 10</button>
+            <button type="button" data-val="Intensive course">Intensive</button>
+          </div>
+          <div class="done" id="bookDone" role="status"></div>
+          <button class="btn btn-pink submit" type="submit">Send to Zara</button>
+        </form>
+        <p class="fine">No payment today. Zara replies within a few hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-label="Contact Zara">
+    <div class="wrap-wide">
+      <p class="kicker reveal">Contact</p>
+      <h2 class="big reveal">Say <em>hello.</em></h2>
+      <p class="lede reveal">A question, a worry, a postcode check — message Zara directly.</p>
+      <div class="contact-grid reveal">
+        <div class="contact-info">
+          <h3>Zara Malik</h3>
+          <p>North London · Lessons Thu–Sun</p>
+          <ul class="contact-lines">
+            <li><a href="tel:+447700900123"><span><small>Call</small>07700 900 123</span><span class="arr" aria-hidden="true">→</span></a></li>
+            <li><a href="https://wa.me/447700900123?text=Hi%20Zara%2C%20I%20have%20a%20question%20about%20lessons." target="_blank" rel="noopener"><span><small>WhatsApp</small>Message any time</span><span class="arr" aria-hidden="true">→</span></a></li>
+            <li><a href="mailto:zara@pinkpass.example"><span><small>Email</small>zara@pinkpass.example</span><span class="arr" aria-hidden="true">→</span></a></li>
+            <li><span class="row"><span><small>Replies</small>Within a few hours</span></span></li>
+          </ul>
+        </div>
+        <div class="contact-form-panel">
+          <h3>Send a message</h3>
+          <p class="sub">No booking needed — just ask.</p>
+          <form id="contactForm" novalidate>
+            <label class="field">Your name
+              <input type="text" id="ctName" placeholder="Your name" autocomplete="name" required />
+            </label>
+            <label class="field">Mobile or email
+              <input type="text" id="ctReach" placeholder="How Zara replies to you" autocomplete="email" required />
+            </label>
+            <label class="field">What's it about?
+              <select id="ctTopic" aria-label="What's it about">
+                <option>First lesson</option>
+                <option>Prices &amp; plans</option>
+                <option>Nervous beginner</option>
+                <option>Test coming up</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label class="field">Your message
+              <textarea id="ctMsg" placeholder="Hi Zara, I'd like to ask…" required></textarea>
+            </label>
+            <div class="done" id="contactDone" role="status"></div>
+            <button class="btn btn-pink submit" type="submit">Send message</button>
+          </form>
+          <p class="fine">Prefer to book straight away? Use the <a href="#book" style="color:var(--deep);font-weight:700">booking panel</a> above.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-label="Questions">
+    <div class="wrap">
+      <p class="kicker reveal">Questions</p>
+      <h2 class="big reveal">Before you <em>ask.</em></h2>
+      <div class="faq">
+        <div class="faq-item">
+          <button aria-expanded="false">Is it always Zara?<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Yes. She's a solo instructor — every lesson is with her, in the same car.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">I'm really nervous. Is that okay?<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Completely normal here. Quiet roads first, everything at your pace, no pressure.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">What do I need to start?<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>A provisional licence and to be 17 or over. That's it.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Manual or automatic?<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Both. Zara teaches in either — pick yours in Prices, or start unsure and decide after lesson one.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Can I use Zara's car for my test?<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Yes — the same car you learn in, with Zara beside you on the day.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-name">PINK<i>·</i>PASS</p>
+    <p class="foot-line">Zara Malik · DVSA Approved Driving Instructor, Grade A · DBS checked</p>
+    <div class="foot-links">
+      <a href="#about">Meet Zara</a>
+      <a href="#prices">Prices</a>
+      <a href="#plans">Plans</a>
+      <a href="#video">Video</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#areas">Areas</a>
+      <a href="#book">Book</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p class="foot-meta">© 2026 Pink Pass · North London · Concept site with sample details</p>
+  </div>
+</footer>
+
+<div class="float-book" id="floatBook" aria-hidden="true">
+  <a class="btn btn-pink" href="#book" tabindex="-1">Book first lesson · £30</a>
+</div>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Reveal + count-up */
+  var counted = false;
+  function countUp(){
+    if(counted) return; counted = true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target = +el.getAttribute('data-count');
+      if(reduced){ el.textContent = target; return; }
+      var startT = null;
+      function tick(t){
+        if(!startT) startT = t;
+        var p = Math.min((t - startT) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          if(e.target.querySelector('[data-count]')) countUp();
+          obs.unobserve(e.target);
+        }
+      });
+    }, {threshold: .12});
+    revealEls.forEach(function(el){ obs.observe(el); });
+    setTimeout(function(){ revealEls.forEach(function(el){ el.classList.add('in'); }); countUp(); }, 3000);
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+    countUp();
+  }
+
+  /* Floating book button — only after the hero, mobile only */
+  var floatBook = document.getElementById('floatBook');
+  var hero = document.querySelector('.hero');
+  function onScroll(){
+    var past = window.scrollY > hero.offsetHeight - 120;
+    var nearBook = false;
+    var book = document.getElementById('book');
+    if(book){
+      var r = book.getBoundingClientRect();
+      nearBook = r.top < window.innerHeight && r.bottom > 0;
+    }
+    var show = past && !nearBook;
+    floatBook.classList.toggle('show', show);
+    floatBook.setAttribute('aria-hidden', show ? 'false' : 'true');
+    floatBook.querySelector('a').setAttribute('tabindex', show ? '0' : '-1');
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  /* Gearbox toggle */
+  var seg = document.getElementById('gearSeg'),
+      segM = document.getElementById('segManual'),
+      segA = document.getElementById('segAuto');
+  function fmt(n){ return Number(n).toLocaleString('en-GB'); }
+  function setGear(auto){
+    seg.classList.toggle('auto', auto);
+    segM.classList.toggle('on', !auto);
+    segA.classList.toggle('on', auto);
+    segM.setAttribute('aria-pressed', !auto ? 'true' : 'false');
+    segA.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    document.querySelectorAll('[data-price]').forEach(function(el){
+      el.textContent = fmt(auto ? el.getAttribute('data-auto') : el.getAttribute('data-manual'));
+    });
+    document.querySelectorAll('#gearChoices button').forEach(function(c){
+      var v = c.getAttribute('data-val');
+      if(v === 'Automatic') c.classList.toggle('on', auto);
+      if(v === 'Manual') c.classList.toggle('on', !auto);
+      if(v === 'Not sure yet') c.classList.remove('on');
+    });
+  }
+  segM.addEventListener('click', function(){ setGear(false); });
+  segA.addEventListener('click', function(){ setGear(true); });
+
+  function wirePick(id, onPick){
+    var box = document.getElementById(id);
+    if(!box) return;
+    box.querySelectorAll('button').forEach(function(c){
+      c.addEventListener('click', function(){
+        box.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+        c.classList.add('on');
+        if(onPick) onPick(c.getAttribute('data-val'));
+      });
+    });
+  }
+  wirePick('gearChoices', function(v){
+    if(v === 'Manual') setGear(false);
+    if(v === 'Automatic') setGear(true);
+  });
+  wirePick('courseChoices', null);
+
+  function selectedVal(id){
+    var el = document.querySelector('#' + id + ' button.on');
+    return el ? el.getAttribute('data-val') : '';
+  }
+
+  /* Price rows pre-select the course in the form */
+  document.querySelectorAll('.price-row').forEach(function(row){
+    row.addEventListener('click', function(){
+      var course = row.getAttribute('data-course');
+      document.querySelectorAll('#courseChoices button').forEach(function(c){
+        c.classList.toggle('on', c.getAttribute('data-val') === course);
+      });
+    });
+  });
+
+  /* Booking form */
+  document.getElementById('bookForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('bkName').value.trim(),
+        phone = document.getElementById('bkPhone').value.trim(),
+        pc = document.getElementById('bkPostcode').value.trim(),
+        done = document.getElementById('bookDone');
+    if(!name || !phone || !pc){
+      done.className = 'done show err';
+      done.innerHTML = '<b>Nearly there</b> Add your name, mobile and postcode and Zara can reply.';
+      done.scrollIntoView({behavior: 'smooth', block: 'center'});
+      return;
+    }
+    var first = name.split(' ')[0];
+    done.className = 'done show';
+    done.innerHTML = '<b>Thank you, ' + first + ' — you\u2019re booked in to hear back.</b> ' +
+      selectedVal('courseChoices') + ' · ' + selectedVal('gearChoices') + ' · ' + pc.toUpperCase() +
+      '. Zara will text ' + phone + ' within a few hours to arrange your first lesson.';
+    done.scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
+
+  /* Mobile menu */
+  var menu = document.getElementById('mobileMenu'),
+      menuBtn = document.getElementById('menuBtn'),
+      menuClose = document.getElementById('menuClose');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('menu-locked', open);
+    if(open){ menuClose.focus(); } else { menuBtn.focus(); }
+  }
+  menuBtn.addEventListener('click', function(){ setMenu(true); });
+  menuClose.addEventListener('click', function(){ setMenu(false); });
+  document.getElementById('menuBackdrop').addEventListener('click', function(){ setMenu(false); });
+  menu.querySelectorAll('[data-menu-close]').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')) setMenu(false);
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth >= 900 && menu.classList.contains('open')) setMenu(false);
+  });
+
+  /* Plans pre-select the course in the booking form */
+  document.querySelectorAll('[data-plan-course]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var course = a.getAttribute('data-plan-course');
+      document.querySelectorAll('#courseChoices button').forEach(function(c){
+        c.classList.toggle('on', c.getAttribute('data-val') === course);
+      });
+    });
+  });
+
+  /* Video player */
+  var video = document.getElementById('lessonVideo'),
+      overlay = document.getElementById('playOverlay');
+  if(video && overlay){
+    overlay.addEventListener('click', function(){
+      overlay.classList.add('hide');
+      var p = video.play();
+      if(p && p.catch) p.catch(function(){ overlay.classList.remove('hide'); });
+    });
+    video.addEventListener('play', function(){ overlay.classList.add('hide'); });
+    video.addEventListener('ended', function(){ overlay.classList.remove('hide'); });
+  }
+
+  /* Contact form */
+  var contactForm = document.getElementById('contactForm');
+  if(contactForm){
+    contactForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var n = document.getElementById('ctName').value.trim(),
+          r = document.getElementById('ctReach').value.trim(),
+          m = document.getElementById('ctMsg').value.trim(),
+          topic = document.getElementById('ctTopic').value,
+          done = document.getElementById('contactDone');
+      if(!n || !r || !m){
+        done.className = 'done show err';
+        done.innerHTML = '<b>Nearly there</b> Add your name, how Zara can reply, and a short message.';
+        done.scrollIntoView({behavior: 'smooth', block: 'center'});
+        return;
+      }
+      var first = n.split(' ')[0];
+      done.className = 'done show';
+      done.innerHTML = '<b>Thank you, ' + first + ' — message noted.</b> Topic: ' + topic + '. Zara will reply to ' + r + ' within a few hours.';
+      done.scrollIntoView({behavior: 'smooth', block: 'center'});
+      contactForm.reset();
+    });
+  }
+
+  /* FAQ */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('button'), panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var was = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = '0px';
+        o.querySelector('button').setAttribute('aria-expanded', 'false');
+      });
+      if(!was){
+        item.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
