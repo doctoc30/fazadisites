@@ -1,1 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>First Gear — Driving School, Manchester</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ec; --bg2:#efece0; --card:#fffdf6; --ink:#101613; --muted:#5b665e;
+  --green:#0e3b2e; --green2:#14503d; --lime:#d7f651; --lime-ink:#1d2a05;
+  --line:rgba(16,22,19,.14); --radius:22px;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1512; --bg2:#111c17; --card:#16211b; --ink:#f2f1e6; --muted:#a7b3aa; --line:rgba(242,241,230,.16); --green:#0e3b2e; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth;overflow-x:clip}
+.hero-grid>*{min-width:0} .carsel button{min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%} a{color:inherit}
+button,[role="button"],select,summary,input:not([type=checkbox]){min-height:44px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--disp);line-height:.98;letter-spacing:-.01em;margin:0}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green2)}
+@media (prefers-color-scheme: dark){.kicker{color:var(--lime)}}
 
+/* ---------- utility strip + floating header (new layout) ---------- */
+.strip{background:var(--green);color:#eef3d8;font-size:13px}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px}
+.strip a{font-weight:700;text-decoration:none;color:var(--lime)}
+header.site{position:sticky;top:10px;z-index:60;padding:10px 12px 0}
+.bar{max-width:1180px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px rgba(14,59,46,.10)}
+.logo{font-family:var(--disp);font-weight:800;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo .lplate{background:#fff;border:2px solid #c8102e;color:#c8102e;font-family:var(--disp);font-weight:800;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-size:19px;line-height:1}
+nav.main{display:none;gap:4px;margin:0 auto}
+nav.main a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 13px;border-radius:999px}
+nav.main a:hover{background:var(--bg2)}
+.bar .cta{display:none;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;font-size:15px}
+.burger{margin-left:auto;background:var(--lime);color:var(--lime-ink);border:0;border-radius:999px;font-weight:700;font-family:var(--body);padding:11px 18px;cursor:pointer;font-size:15px}
+@media(min-width:900px){nav.main{display:flex}.bar .cta{display:block}.burger{display:none}}
+
+/* visual drawer menu — car thumbnails as links */
+.drawer{position:fixed;inset:0;z-index:90;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(8,20,15,.55)}
+.drawer .panel{position:absolute;top:0;left:0;bottom:0;width:min(430px,92vw);background:var(--bg);padding:22px;overflow:auto;animation:slideIn .38s cubic-bezier(.2,.9,.25,1)}
+@keyframes slideIn{from{transform:translateX(-102%)}to{transform:none}}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.drawer .close{background:var(--card);border:1px solid var(--line);border-radius:999px;width:46px;height:46px;font-size:20px;cursor:pointer}
+.dlink{display:flex;gap:14px;align-items:center;text-decoration:none;padding:10px;border-radius:16px}
+.dlink:hover{background:var(--bg2)}
+.dlink img{width:86px;height:60px;object-fit:cover;border-radius:11px}
+.dlink b{font-family:var(--disp);font-size:19px;display:block}
+.dlink span{font-size:13px;color:var(--muted)}
+.drawer .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.drawer .acts a{text-align:center;text-decoration:none;font-weight:700;padding:14px;border-radius:14px}
+.a-call{background:var(--green);color:#fff}.a-wa{background:#25d366;color:#062b16}
+
+/* ---------- HERO : showroom stage ---------- */
+.hero{padding:34px 0 8px;overflow:hidden}
+.hero-grid{display:grid;gap:28px}
+@media(min-width:960px){.hero-grid{grid-template-columns:1fr 1.15fr;align-items:center;gap:40px}}
+.hero h1{font-size:clamp(46px,9vw,84px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--green2);position:relative}
+@media (prefers-color-scheme: dark){.hero h1 em{color:var(--lime)}}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:.18em;background:var(--lime);z-index:-1;border-radius:4px}
+.hero .sub{font-size:18px;color:var(--muted);max-width:34ch;margin:16px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badges span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+
+/* postcode checker card */
+.checker{margin-top:26px;background:var(--green);color:#f2f5e4;border-radius:var(--radius);padding:20px;max-width:520px}
+.checker h2{font-size:22px;color:#fff}
+.checker p{margin:6px 0 14px;font-size:14px;color:#cfe0cd}
+.checker form{display:flex;gap:8px}
+.checker input{flex:1 1 110px;min-width:0;border:0;border-radius:13px;padding:13px 15px;font-size:17px;font-weight:700;text-transform:uppercase;font-family:var(--body);background:#fff;color:#101613}
+.checker button{background:var(--lime);color:var(--lime-ink);border:0;border-radius:13px;font-weight:800;padding:13px 20px;cursor:pointer;font-size:16px;font-family:var(--body)}
+.checker .result{margin-top:13px;font-size:15px;font-weight:600;display:none}
+.checker .result.show{display:block;animation:pop .35s ease}
+.checker .result a{color:var(--lime)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* stage */
+.stage{position:relative}
+.stage .frame{position:relative;border-radius:200px 200px 26px 26px;overflow:hidden;aspect-ratio:4/3.4;background:var(--bg2);border:1px solid var(--line)}
+@media(min-width:960px){.stage .frame{aspect-ratio:4/3.55}}
+.slide{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .8s ease,transform 1.4s ease}
+.slide.on{opacity:1;transform:scale(1)}
+.slide img{width:100%;height:100%;object-fit:cover}
+.stage .tag{position:absolute;top:18px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:92%;background:rgba(255,253,246,.94);color:#101613;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center}
+.stage .tag i{width:9px;height:9px;border-radius:50%;background:#1faa55;display:inline-block;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.stage .pricechip{position:absolute;right:16px;bottom:16px;background:var(--lime);color:var(--lime-ink);border-radius:16px;padding:10px 15px;font-family:var(--disp);font-weight:800;font-size:19px;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.stage .pricechip small{display:block;font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.roadline{height:10px;margin:14px 6px 0;border-radius:99px;background:repeating-linear-gradient(90deg,var(--green) 0 34px,transparent 34px 58px);opacity:.35;animation:road 1.2s linear infinite}
+@keyframes road{to{background-position-x:-58px}}
+.carsel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.carsel button{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;cursor:pointer;text-align:left;font-family:var(--body)}
+.carsel button[aria-pressed="true"]{border-color:var(--green);background:var(--card)}
+.carsel img{width:100%;height:56px;object-fit:cover;border-radius:10px;margin-bottom:7px}
+.carsel b{font-size:13.5px;display:block;line-height:1.2}
+.carsel span{font-size:12px;color:var(--muted)}
+
+/* stats editorial row */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:52px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:22px 16px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{font-family:var(--disp);font-size:clamp(34px,5vw,50px);font-weight:800;display:block;line-height:1}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+
+/* sections */
+section{padding:64px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(32px,5.5vw,48px);font-weight:800}
+.sec-head p{color:var(--muted);margin:0;max-width:36ch}
+
+/* fleet asymmetric grid */
+.fleet{display:grid;gap:14px}
+@media(min-width:860px){.fleet{grid-template-columns:1.25fr 1fr 1fr}}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.fcard img{width:100%;height:210px;object-fit:cover}
+@media(min-width:860px){.fcard:first-child img{height:260px}}
+.fcard .in{padding:18px}
+.fcard h3{font-size:23px}
+.fcard ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.fcard li{font-size:12.5px;font-weight:700;background:var(--bg2);border-radius:999px;padding:6px 11px}
+.fcard .from{margin-top:14px;font-family:var(--disp);font-weight:800;font-size:20px}
+.fcard .from small{font-family:var(--body);font-weight:600;font-size:12px;color:var(--muted)}
+
+/* prices — editorial rows + toggle */
+.toggle{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.toggle button{border:0;background:transparent;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;font-family:var(--body);font-size:15px;color:var(--ink)}
+.toggle button[aria-pressed="true"]{background:var(--green);color:#fff}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:20px 4px;border-bottom:1px solid var(--line)}
+.prow h3{font-size:21px}
+.prow p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.prow .amt{font-family:var(--disp);font-weight:800;font-size:clamp(28px,4.5vw,40px);white-space:nowrap}
+.prow .amt small{font-size:13px;font-family:var(--body);font-weight:600;color:var(--muted)}
+.prow.hot{background:var(--lime);border-radius:16px;padding:20px 16px;border-bottom:0}
+.prow.hot p{color:#3d4d12}.prow.hot .amt small{color:#3d4d12}
+.booklink{font-weight:700;color:var(--green2);white-space:nowrap}
+@media (prefers-color-scheme: dark){.booklink{color:var(--lime)} .prow.hot .booklink{color:var(--green)}}
+
+/* steps with sticky image */
+.steps{display:grid;gap:22px}
+@media(min-width:900px){.steps{grid-template-columns:1fr 1fr;gap:44px}}
+.steps .sticky{border-radius:var(--radius);overflow:hidden}
+.steps .sticky img{width:100%;height:100%;min-height:280px;object-fit:cover}
+@media(min-width:900px){.steps .sticky{position:sticky;top:110px;height:420px}}
+.step{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.step .n{font-family:var(--disp);font-weight:800;font-size:30px;color:var(--green2);line-height:1}
+@media (prefers-color-scheme: dark){.step .n{color:var(--lime)}}
+.step h3{font-size:21px}.step p{margin:4px 0 0;color:var(--muted);font-size:15px}
+
+/* areas postcode grid */
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:800px){.areas{grid-template-columns:repeat(6,1fr)}}
+.areas button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;font-family:var(--disp);font-weight:800;font-size:19px;cursor:pointer;color:var(--ink)}
+.areas button small{display:block;font-family:var(--body);font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px}
+.areas button:hover{border-color:var(--green);background:var(--bg2)}
+
+/* reviews — one big rotating quote */
+.quote{background:var(--green);color:#eef3d8;border-radius:var(--radius);padding:clamp(26px,5vw,52px);text-align:left;position:relative;overflow:hidden}
+.quote blockquote{margin:0;font-family:var(--disp);font-weight:600;font-size:clamp(25px,4.4vw,40px);line-height:1.15;min-height:2.4em}
+.quote figcaption{margin-top:16px;font-size:14px;color:#bcd2b6}
+.quote .dots{display:flex;gap:8px;margin-top:22px}
+.quote .dots button{width:40px;height:44px;background:transparent;border:0;cursor:pointer;display:grid;place-items:center;padding:0}
+.quote .dots i{width:26px;height:5px;border-radius:99px;background:rgba(255,255,255,.3);display:block}
+.quote .dots button[aria-pressed="true"] i{background:var(--lime)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--disp);font-weight:600;font-size:19px;padding:18px 4px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--green2)}
+details[open ] summary::after{content:"–"}
+details p{margin:0 4px 18px;color:var(--muted);max-width:62ch}
+
+/* booking split panel */
+.book{display:grid;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+@media(min-width:900px){.book{grid-template-columns:.9fr 1.1fr}}
+.book .side{background:var(--green);color:#eef3d8;padding:30px}
+.book .side h2{color:#fff;font-size:clamp(30px,4.5vw,42px)}
+.book .side p{color:#cfe0cd;font-size:15px}
+.book .side a.row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;border-radius:14px;padding:15px 17px;margin-top:11px;font-weight:700}
+.book .side a.row span{color:var(--lime);font-family:var(--disp)}
+.book form{background:var(--card);padding:30px;display:grid;gap:13px}
+.book label{font-size:13px;font-weight:700;display:grid;gap:6px}
+.book input,.book select{border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:16px;font-family:var(--body);background:var(--bg);color:var(--ink);width:100%}
+.book .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.book .go{background:var(--lime);color:var(--lime-ink);border:0;border-radius:14px;font-weight:800;font-size:17px;padding:15px;cursor:pointer;font-family:var(--body)}
+.book .done{display:none;background:var(--card);padding:30px}
+.book .done.show{display:block}
+.book .done h3{font-size:26px;margin-bottom:8px}
+.book .done p{color:var(--muted)}
+
+/* footer — road-line layout, no giant wordmark */
+footer{margin-top:76px;background:var(--green);color:#dcead2}
+footer .road{height:12px;background:repeating-linear-gradient(90deg,var(--lime) 0 40px,transparent 40px 72px);opacity:.8}
+footer .wrap{padding-top:42px;padding-bottom:30px}
+footer h2{color:#fff;font-size:clamp(30px,5vw,46px);max-width:16ch}
+footer .cols{display:grid;gap:28px;margin-top:30px}
+@media(min-width:820px){footer .cols{grid-template-columns:1.2fr 1fr 1fr}}
+footer h3{font-size:15px;color:var(--lime);margin-bottom:12px;font-family:var(--body);letter-spacing:.1em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer ul a{text-decoration:none;font-size:19px;font-family:var(--disp);font-weight:600;padding:6px 0;display:inline-block}
+footer .small{font-size:13.5px;color:#a9c2a2;line-height:1.7}
+footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#a9c2a2}
+footer .base a{color:var(--lime);font-weight:700;text-decoration:none;padding:8px 0;display:inline-block}
+
+/* mid-section slider */
+.midslider{position:relative;border-radius:var(--radius);overflow:hidden;background:#0e3b2e;border:1px solid var(--line)}
+.midslider .track{display:flex;transition:transform .65s cubic-bezier(.2,.9,.25,1)}
+.mslide{min-width:100%;position:relative}
+.mslide img{width:100%;height:340px;object-fit:cover;display:block}
+@media(min-width:860px){.mslide img{height:440px}}
+.mslide .cap{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.mslide .cap .txt{background:rgba(255,253,246,.95);color:#101613;border-radius:14px;padding:12px 16px;max-width:420px}
+.mslide .cap .txt b{font-family:var(--disp);font-size:20px;display:block;line-height:1.1}
+.mslide .cap .txt span{font-size:13px;color:#44524a}
+.mslide .cap a{background:var(--lime);color:var(--lime-ink);font-weight:800;text-decoration:none;border-radius:999px;padding:12px 18px;white-space:nowrap}
+.midslider .navbtn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,246,.95);color:#101613;font-size:22px;cursor:pointer;display:grid;place-items:center;z-index:3}
+.midslider .prev{left:12px}.midslider .next{right:12px}
+.midslider .mdots{position:absolute;top:14px;right:14px;display:flex;gap:7px;z-index:3}
+.midslider .mdots button{width:34px;height:44px;background:transparent;border:0;cursor:pointer;display:grid;place-items:center;padding:0}
+.midslider .mdots i{width:26px;height:5px;border-radius:99px;background:rgba(255,255,255,.45);display:block;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.midslider .mdots button[aria-pressed="true"] i{background:var(--lime)}
+.midslider .mcount{position:absolute;top:14px;left:14px;z-index:3;background:rgba(14,59,46,.9);color:#fff;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;letter-spacing:.08em}
+
+/* video grid — 4 tiles */
+.vgrid{display:grid;gap:14px}
+@media(min-width:700px){.vgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.vgrid{grid-template-columns:repeat(4,1fr)}}
+.vtile{position:relative;border:0;padding:0;background:var(--card);border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;font-family:var(--body);border:1px solid var(--line);width:100%}
+.vtile .thumb{display:block;position:relative;aspect-ratio:4/3;overflow:hidden}
+.vtile .vin{display:block}
+.vtile img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.vtile:hover img,.vtile:focus-visible img{transform:scale(1.06)}
+.vtile .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.vtile .play svg{width:24px;height:24px;margin-left:3px}
+.vtile .dur{position:absolute;right:10px;bottom:10px;background:rgba(10,18,14,.88);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px}
+.vtile .vin{padding:15px 16px 17px}
+.vtile .vin b{font-family:var(--disp);font-size:18px;display:block;line-height:1.15;color:var(--ink)}
+.vtile .vin span{font-size:13px;color:var(--muted)}
+/* video player modal */
+.vmodal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px}
+.vmodal.open{display:flex}
+.vmodal .vscrim{position:absolute;inset:0;background:rgba(6,14,10,.82)}
+.vmodal .vbox{position:relative;width:min(860px,100%);background:#0b1511;border-radius:20px;overflow:hidden;animation:pop .3s ease}
+.vmodal .vstage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.vmodal .vstage img{width:100%;height:100%;object-fit:cover}
+.vmodal.playing .vstage img{animation:kenburns 14s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translateX(0)}to{transform:scale(1.14) translateX(-2.5%)}}
+.vmodal .vbar{height:6px;background:rgba(255,255,255,.18)}
+.vmodal .vbar i{display:block;height:100%;width:0;background:var(--lime)}
+.vmodal.playing .vbar i{animation:vprog 14s linear forwards}
+@keyframes vprog{from{width:0}to{width:100%}}
+.vmodal .vmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;color:#eef3d8}
+.vmodal .vmeta b{font-family:var(--disp);font-size:20px;color:#fff;display:block}
+.vmodal .vmeta span{font-size:13px;color:#a9c2a2}
+.vmodal .vclose{background:var(--lime);color:var(--lime-ink);border:0;border-radius:999px;width:46px;height:46px;font-size:19px;cursor:pointer;flex:none}
+.vmodal .vbigplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.vmodal .vbigplay svg{width:30px;height:30px;margin-left:4px}
+.vmodal.playing .vbigplay{display:none}
+
+/* contact form */
+.contact{display:grid;gap:0;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+@media(min-width:900px){.contact{grid-template-columns:.85fr 1.15fr}}
+.contact .cside{background:var(--card);padding:30px}
+.contact .cside h2{font-size:clamp(30px,4.5vw,42px)}
+.contact .cside p{color:var(--muted);font-size:15px}
+.contact .cside a.crow{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--bg);text-decoration:none;border-radius:14px;padding:14px 16px;margin-top:10px;font-weight:700}
+.contact .cside a.crow span{color:var(--green2);font-family:var(--disp)}
+@media (prefers-color-scheme: dark){.contact .cside a.crow span{color:var(--lime)}}
+.contact form{background:var(--green);padding:30px;display:grid;gap:13px}
+.contact label{font-size:13px;font-weight:700;display:grid;gap:6px;color:#eef3d8}
+.contact input,.contact select,.contact textarea{border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 13px;font-size:16px;font-family:var(--body);background:#fff;color:#101613;width:100%}
+.contact textarea{resize:vertical;min-height:96px}
+.contact .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:560px){.contact .two{grid-template-columns:1fr}}
+.contact .go{background:var(--lime);color:var(--lime-ink);border:0;border-radius:14px;font-weight:800;font-size:17px;padding:15px;cursor:pointer;font-family:var(--body)}
+.contact .cerr{margin:0;color:#ffd7de;font-weight:600;font-size:14px;display:none}
+.contact .cdone{display:none;background:var(--green);color:#eef3d8;padding:30px}
+.contact .cdone.show{display:block}
+.contact .cdone h3{font-size:26px;color:#fff;margin-bottom:8px}
+.contact .cdone p{color:#cfe0cd}
+
+/* footer socials */
+.socials{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.socials a{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.06)}
+.socials a:hover{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.socials svg{width:23px;height:23px;fill:currentColor}
+.socials .slab{font-size:12px;font-weight:700;color:#a9c2a2;align-self:center;margin-right:2px;letter-spacing:.08em;text-transform:uppercase}
+
+.reveal{opacity:1}
+.reveal.in{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap"><span>Manchester · M, SK &amp; OL postcodes</span><a href="tel:+441614960128">0161 496 0128</a></div></div>
+
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="#top"><span class="lplate">L</span>First&nbsp;Gear</a>
+    <nav class="main" aria-label="Main">
+      <a href="#cars">Cars</a><a href="#prices">Prices</a><a href="#watch">Watch</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="cta" href="#book">Book a lesson</a>
+    <button class="burger" id="openMenu" aria-haspopup="dialog">Menu ☰</button>
+  </div>
+</header>
+
+<!-- Visual drawer menu -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="scrim" id="scrim"></div>
+  <div class="panel">
+    <div class="top"><a class="logo" href="#top"><span class="lplate">L</span>First&nbsp;Gear</a><button class="close" id="closeMenu" aria-label="Close menu">✕</button></div>
+    <a class="dlink" href="#cars"><img src="yellow-mini-city.webp" alt="Yellow Mini learner car"><span><b>Pick your car</b><span>Mini · Polo · Test hatch</span></span></a>
+    <a class="dlink" href="#prices"><img src="blue-polo.jpg" alt="Blue Polo learner car"><span><b>Prices</b><span>From £32/hr · blocks save more</span></span></a>
+    <a class="dlink" href="#areas"><img src="grey-hatch-test-centre.webp" alt="Learner car at a driving test centre"><span><b>Areas &amp; postcodes</b><span>M · SK · OL covered</span></span></a>
+    <a class="dlink" href="#watch"><img src="blue-polo.jpg" alt="Blue Polo learner car on the road"><span><b>Watch lessons</b><span>4 short clips · tap to play</span></span></a>
+    <a class="dlink" href="#book"><img src="yellow-mini-city.webp" alt="Yellow Mini on a city street"><span><b>Book a lesson</b><span>First lesson £32</span></span></a>
+    <a class="dlink" href="#contact"><img src="grey-hatch-test-centre.webp" alt="Learner car at a driving test centre"><span><b>Contact us</b><span>Message, call or WhatsApp</span></span></a>
+    <div class="acts">
+      <a class="a-call" href="tel:+441614960128">Call now</a>
+      <a class="a-wa" href="https://wa.me/441614960128" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero"><div class="wrap"><div class="hero-grid">
+    <div>
+      <p class="kicker">Driving school · Manchester</p>
+      <h1>Your first car. <em>Your first pass.</em></h1>
+      <p class="sub">Learn in the car you actually like. Check your postcode, pick your car, book in a minute.</p>
+      <div class="badges"><span>★ 4.9 · 212 reviews</span><span>DVSA approved</span><span>Dual controls</span></div>
+
+      <div class="checker" id="checker">
+        <h2>Do we cover your street?</h2>
+        <p>Type your postcode — instant answer, no sign-up.</p>
+        <form id="pcForm" novalidate>
+          <input id="pcInput" type="text" inputmode="text" autocomplete="postal-code" placeholder="e.g. M14 6HS" aria-label="Your postcode" maxlength="8">
+          <button type="submit">Check →</button>
+        </form>
+        <p class="result" id="pcResult" role="status"></p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="frame">
+        <figure class="slide on" style="margin:0"><img src="yellow-mini-city.webp" alt="Yellow Mini hatchback driving through the city — one of the First Gear learner cars"></figure>
+        <figure class="slide" style="margin:0"><img src="blue-polo.jpg" alt="Blue Volkswagen Polo hatchback — one of the First Gear learner cars"></figure>
+        <figure class="slide" style="margin:0"><img src="grey-hatch-test-centre.webp" alt="Grey hatchback with an L plate outside a driving test centre"></figure>
+        <span class="tag"><i></i><span id="carName">The Mini — City Hatch</span></span>
+        <span class="pricechip"><small>First lesson</small>£32</span>
+      </div>
+      <div class="roadline" aria-hidden="true"></div>
+      <div class="carsel" role="group" aria-label="Choose a learner car">
+        <button type="button" data-car="0" aria-pressed="true"><img src="yellow-mini-city.webp" alt=""><b>Mini Hatch</b><span>Manual · Petrol</span></button>
+        <button type="button" data-car="1" aria-pressed="false"><img src="blue-polo.jpg" alt=""><b>Polo</b><span>Manual / Auto</span></button>
+        <button type="button" data-car="2" aria-pressed="false"><img src="grey-hatch-test-centre.webp" alt=""><b>Test Hatch</b><span>Auto · Test-ready</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b><span data-count="89">0</span>%</b><span>First-time pass rate</span></div>
+    <div class="stat"><b><span data-count="620">0</span>+</b><span>Passes in Manchester</span></div>
+    <div class="stat"><b><span data-count="3">0</span></b><span>Cars to choose from</span></div>
+    <div class="stat"><b>£<span data-count="32">0</span></b><span>First lesson, any car</span></div>
+  </div>
+  </div></div>
+
+  <!-- FLEET -->
+  <section id="cars"><div class="wrap">
+    <div class="sec-head reveal"><div><p class="kicker">The fleet</p><h2>Pick your learner car</h2></div><p>Same instructor team, same price — the car is your call.</p></div>
+    <div class="fleet">
+      <article class="fcard reveal"><img src="yellow-mini-city.webp" alt="Yellow Mini hatchback driving in the city"><div class="in"><h3>The Mini — City Hatch</h3><ul><li>Manual</li><li>Petrol</li><li>Tight turning</li><li>Best for city routes</li></ul><p class="from">£36<small> /hr · or £32 first lesson</small></p></div></article>
+      <article class="fcard reveal"><img src="blue-polo.jpg" alt="Blue Volkswagen Polo hatchback"><div class="in"><h3>The Polo — All-Rounder</h3><ul><li>Manual / Auto</li><li>Light clutch</li><li>Best for beginners</li></ul><p class="from">£36<small> /hr · or £32 first lesson</small></p></div></article>
+      <article class="fcard reveal"><img src="grey-hatch-test-centre.webp" alt="Grey hatchback with L plate at a driving test centre"><div class="in"><h3>The Test Hatch</h3><ul><li>Automatic</li><li>Test routes daily</li><li>Best for test week</li></ul><p class="from">£38<small> /hr · auto</small></p></div></article>
+    </div>
+  </div></section>
+
+  <!-- MID-SECTION SLIDER -->
+  <section id="routes" aria-label="On the road slider"><div class="wrap">
+    <div class="sec-head reveal"><div><p class="kicker">On the road</p><h2>Real routes. Real cars.</h2></div><p>Swipe or use the arrows — this is where your lessons actually happen.</p></div>
+    <div class="midslider reveal" id="midSlider">
+      <span class="mcount" id="mCount">1 / 3</span>
+      <div class="mdots" role="group" aria-label="Choose slide">
+        <button type="button" data-m="0" aria-pressed="true" aria-label="Slide 1"><i></i></button>
+        <button type="button" data-m="1" aria-pressed="false" aria-label="Slide 2"><i></i></button>
+        <button type="button" data-m="2" aria-pressed="false" aria-label="Slide 3"><i></i></button>
+      </div>
+      <div class="track" id="mTrack">
+        <div class="mslide"><img src="yellow-mini-city.webp" alt="Yellow Mini learner car on a Manchester city route"><div class="cap"><div class="txt"><b>City routes in the Mini</b><span>Fallowfield · Didsbury · City Centre</span></div><a href="#book">Book the Mini →</a></div></div>
+        <div class="mslide"><img src="blue-polo.jpg" alt="Blue Polo learner car on a suburban test route"><div class="cap"><div class="txt"><b>Test routes in the Polo</b><span>West Didsbury &amp; Stockport test centres</span></div><a href="#book">Book the Polo →</a></div></div>
+        <div class="mslide"><img src="grey-hatch-test-centre.webp" alt="Automatic Test Hatch with L plate at a driving test centre"><div class="cap"><div class="txt"><b>Test day in the Hatch</b><span>Automatic · mock tests on real routes</span></div><a href="#book">Book the Hatch →</a></div></div>
+      </div>
+      <button type="button" class="navbtn prev" id="mPrev" aria-label="Previous slide">‹</button>
+      <button type="button" class="navbtn next" id="mNext" aria-label="Next slide">›</button>
+    </div>
+  </div></section>
+
+  <!-- PRICES -->
+  <section id="prices"><div class="wrap">
+    <div class="sec-head reveal"><div><p class="kicker">Prices</p><h2>Simple. No surprises.</h2></div>
+      <div class="toggle" role="group" aria-label="Gearbox">
+        <button type="button" id="tMan" aria-pressed="true">Manual</button>
+        <button type="button" id="tAuto" aria-pressed="false">Automatic</button>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="prow hot"><div><h3>First lesson</h3><p>Full hour · any car · door-to-door pickup</p></div><span class="amt" data-m="£32" data-a="£34">£32</span><a class="booklink" href="#book">Book →</a></div>
+      <div class="prow"><div><h3>Pay as you go</h3><p>Per hour, whenever suits you</p></div><span class="amt" data-m="£36<small>/hr</small>" data-a="£38<small>/hr</small>">£36<small>/hr</small></span><a class="booklink" href="#book">Book →</a></div>
+      <div class="prow"><div><h3>Block of 10 hours</h3><p>Most popular · priority slots</p></div><span class="amt" data-m="£340" data-a="£360">£340</span><a class="booklink" href="#book">Book →</a></div>
+      <div class="prow"><div><h3>Intensive · 2–4 weeks</h3><p>30 hours + test-day car hire</p></div><span class="amt" data-m="£1,050" data-a="£1,120">£1,050</span><a class="booklink" href="#book">Book →</a></div>
+    </div>
+  </div></section>
+
+  <!-- HOW -->
+  <section id="how"><div class="wrap">
+    <div class="sec-head reveal"><div><p class="kicker">How it works</p><h2>Postcode to pass, in 4 steps</h2></div></div>
+    <div class="steps">
+      <div class="sticky reveal"><img src="grey-hatch-test-centre.webp" alt="Learner car with L plate parked by a Driving Test Centre sign"></div>
+      <div class="reveal">
+        <div class="step"><span class="n">1</span><div><h3>Check your postcode</h3><p>Top of this page. Ten seconds, instant answer.</p></div></div>
+        <div class="step"><span class="n">2</span><div><h3>Pick your car</h3><p>Mini, Polo or the automatic Test Hatch.</p></div></div>
+        <div class="step"><span class="n">3</span><div><h3>Drive, weekly</h3><p>Same instructor, progress tracked every lesson.</p></div></div>
+        <div class="step"><span class="n">4</span><div><h3>Pass, first time</h3><p>Mock tests on real routes before the big day.</p></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- WATCH — 4 VIDEO TILES -->
+  <section id="watch"><div class="wrap">
+    <div class="sec-head reveal"><div><p class="kicker">Watch</p><h2>See a lesson first</h2></div><p>Four short clips. Tap play — no faces, just the road.</p></div>
+    <div class="vgrid reveal">
+      <button type="button" class="vtile" data-vtitle="Your first lesson — what happens" data-vsub="Mini · City Hatch · Lesson one" data-vimg="yellow-mini-city.webp">
+        <span class="thumb"><img src="yellow-mini-city.webp" alt="Yellow Mini learner car — first lesson video thumbnail"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:48</span></span>
+        <span class="vin"><b>Your first lesson</b><span>What happens, minute by minute</span></span>
+      </button>
+      <button type="button" class="vtile" data-vtitle="Parallel parking in the Polo" data-vsub="Polo · Manoeuvres made simple" data-vimg="blue-polo.jpg">
+        <span class="thumb"><img src="blue-polo.jpg" alt="Blue Polo learner car — parallel parking video thumbnail"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">1:12</span></span>
+        <span class="vin"><b>Parallel parking</b><span>The 3-point method that works</span></span>
+      </button>
+      <button type="button" class="vtile" data-vtitle="Test route — West Didsbury" data-vsub="Test Hatch · Automatic · Real route" data-vimg="grey-hatch-test-centre.webp">
+        <span class="thumb"><img src="grey-hatch-test-centre.webp" alt="Test Hatch at a driving test centre — test route video thumbnail"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">2:05</span></span>
+        <span class="vin"><b>Test route drive</b><span>West Didsbury, start to finish</span></span>
+      </button>
+      <button type="button" class="vtile" data-vtitle="Roundabouts, made simple" data-vsub="Mini · City Hatch · Junctions" data-vimg="yellow-mini-city.webp">
+        <span class="thumb"><img src="yellow-mini-city.webp" alt="Yellow Mini learner car — roundabouts video thumbnail" style="object-position:center 70%"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:57</span></span>
+        <span class="vin"><b>Roundabouts, simple</b><span>Lanes, signals, exits — sorted</span></span>
+      </button>
+    </div>
+  </div></section>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div class="vmodal" id="vModal" role="dialog" aria-modal="true" aria-label="Video player">
+    <div class="vscrim" id="vScrim"></div>
+    <div class="vbox">
+      <div class="vstage">
+        <img id="vImg" src="yellow-mini-city.webp" alt="Lesson video preview">
+        <button type="button" class="vbigplay" id="vPlay" aria-label="Play video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="vbar"><i id="vProg"></i></div>
+      <div class="vmeta"><div><b id="vTitle">Your first lesson</b><span id="vSub">Tap play to preview the clip</span></div><button type="button" class="vclose" id="vClose" aria-label="Close video">✕</button></div>
+    </div>
+  </div>
+
+  <!-- AREAS -->
+  <section id="areas"><div class="wrap">
+    <div class="sec-head reveal"><div><p class="kicker">Areas</p><h2>Tap your postcode district</h2></div><p>Tap one to check it instantly in the hero checker.</p></div>
+    <div class="areas reveal" id="areaGrid">
+      <button type="button" data-pc="M1 1AA">M1<small>City Centre</small></button>
+      <button type="button" data-pc="M14 6HS">M14<small>Fallowfield</small></button>
+      <button type="button" data-pc="M20 2RR">M20<small>Didsbury</small></button>
+      <button type="button" data-pc="M16 0AA">M16<small>Old Trafford</small></button>
+      <button type="button" data-pc="SK4 1AA">SK4<small>Stockport</small></button>
+      <button type="button" data-pc="OL8 1AA">OL8<small>Oldham</small></button>
+    </div>
+  </div></section>
+
+  <!-- REVIEWS -->
+  <section id="reviews"><div class="wrap">
+    <figure class="quote reveal">
+      <blockquote id="quoteText">“Passed first time in the Mini. Every lesson felt calm, never rushed.”</blockquote>
+      <figcaption id="quoteMeta">Amira · M14 · Passed at West Didsbury</figcaption>
+      <div class="dots" role="group" aria-label="Reviews">
+        <button type="button" data-q="0" aria-pressed="true" aria-label="Review 1"><i></i></button>
+        <button type="button" data-q="1" aria-pressed="false" aria-label="Review 2"><i></i></button>
+        <button type="button" data-q="2" aria-pressed="false" aria-label="Review 3"><i></i></button>
+      </div>
+    </figure>
+  </div></section>
+
+  <!-- FAQ -->
+  <section id="faq"><div class="wrap">
+    <div class="sec-head reveal"><div><p class="kicker">Quick answers</p><h2>Before you book</h2></div></div>
+    <div class="reveal">
+      <details><summary>Can I choose my car?</summary><p>Yes — Mini, Polo or automatic Test Hatch, subject to your area. Tell us when you book and we’ll match your lessons to that car, including your test.</p></details>
+      <details><summary>Do you pick me up?</summary><p>Yes. Home, work or college pickup is included anywhere inside our M, SK and OL coverage.</p></details>
+      <details><summary>What do I need before lesson one?</summary><p>Just your provisional licence. No car, no insurance, no experience needed.</p></details>
+      <details><summary>Can I switch manual to automatic?</summary><p>Any time. Lots of learners start manual in the Polo and finish automatic in the Test Hatch.</p></details>
+    </div>
+  </div></section>
+
+  <!-- BOOK -->
+  <section id="book"><div class="wrap">
+    <div class="book reveal">
+      <div class="side">
+        <p class="kicker" style="color:var(--lime)">Book now</p>
+        <h2>First lesson £32. Pick a car, we’ll call you back.</h2>
+        <p>Prefer to talk? Lines open 8am–8pm, every day.</p>
+        <a class="row" href="tel:+441614960128">Call <span>0161 496 0128 →</span></a>
+        <a class="row" href="https://wa.me/441614960128" target="_blank" rel="noopener">WhatsApp <span>Chat now →</span></a>
+        <a class="row" href="mailto:hello@firstgeardrive.example">Email <span>hello@firstgeardrive.example →</span></a>
+      </div>
+      <form id="bookForm" novalidate>
+        <div class="two">
+          <label>Your name<input id="fName" type="text" autocomplete="name" placeholder="Full name" required></label>
+          <label>Mobile<input id="fPhone" type="tel" autocomplete="tel" placeholder="07…" required></label>
+        </div>
+        <div class="two">
+          <label>Postcode<input id="fPc" type="text" autocomplete="postal-code" placeholder="e.g. M14 6HS" style="text-transform:uppercase"></label>
+          <label>Pick your car
+            <select id="fCar"><option>The Mini — City Hatch</option><option>The Polo — All-Rounder</option><option>The Test Hatch — Automatic</option><option>Not sure yet</option></select>
+          </label>
+        </div>
+        <label>Course
+          <select id="fCourse"><option>First lesson — £32</option><option>Pay as you go</option><option>Block of 10 hours</option><option>Intensive course</option></select>
+        </label>
+        <button class="go" type="submit">Request my callback →</button>
+        <p id="formErr" style="margin:0;color:#c8102e;font-weight:600;font-size:14px;display:none"></p>
+      </form>
+      <div class="done" id="bookDone">
+        <h3>You’re in the diary queue ✅</h3>
+        <p id="doneText"></p>
+        <p>Want it faster? <a href="tel:+441614960128"><b>Call 0161 496 0128</b></a> or <a href="https://wa.me/441614960128" target="_blank" rel="noopener"><b>WhatsApp us</b></a> and quote your postcode.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- CONTACT FORM -->
+  <section id="contact"><div class="wrap">
+    <div class="contact reveal">
+      <div class="cside">
+        <p class="kicker">Contact</p>
+        <h2>Questions? Just ask.</h2>
+        <p>Not ready to book? Send a message — we reply the same day, 8am–8pm.</p>
+        <a class="crow" href="tel:+441614960128">Call <span>0161 496 0128 →</span></a>
+        <a class="crow" href="https://wa.me/441614960128" target="_blank" rel="noopener">WhatsApp <span>Chat now →</span></a>
+        <a class="crow" href="mailto:hello@firstgeardrive.example">Email <span>hello@firstgeardrive.example →</span></a>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="two">
+          <label>Your name<input id="cName" type="text" autocomplete="name" placeholder="Full name" required></label>
+          <label>Mobile or email<input id="cReach" type="text" autocomplete="tel" placeholder="07… or you@email.com" required></label>
+        </div>
+        <label>What’s it about?
+          <select id="cTopic"><option>Lessons &amp; prices</option><option>My postcode / area</option><option>Manual vs automatic</option><option>Intensive course</option><option>Something else</option></select>
+        </label>
+        <label>Your message<textarea id="cMsg" placeholder="e.g. I’m in M14, never driven — where do I start?" required></textarea></label>
+        <button class="go" type="submit">Send message →</button>
+        <p class="cerr" id="cErr"></p>
+      </form>
+      <div class="cdone" id="contactDone">
+        <h3>Message received</h3>
+        <p id="cDoneText"></p>
+        <p>In a hurry? <a href="tel:+441614960128" style="color:var(--lime)"><b>Call 0161 496 0128</b></a> — lines open 8am–8pm.</p>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <div class="road" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>First Gear Driving School — Manchester</h2>
+    <div class="socials" aria-label="First Gear on social media">
+      <span class="slab">Follow us</span>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="First Gear on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="First Gear on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="First Gear on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.5-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.1 2.7-2.9V3h3.1z"/></svg></a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="First Gear on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#cars">Pick your car</a></li>
+          <li><a href="#prices">Prices</a></li>
+          <li><a href="#watch">Watch lessons</a></li>
+          <li><a href="#areas">Areas &amp; postcodes</a></li>
+          <li><a href="#book">Book a lesson</a></li>
+          <li><a href="#contact">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+441614960128">0161 496 0128</a></li>
+          <li><a href="https://wa.me/441614960128" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><a href="mailto:hello@firstgeardrive.example">Email us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Good to know</h3>
+        <p class="small">DVSA-approved instructors · Dual-controlled cars · Pickup from home, work or college across M, SK &amp; OL postcodes · Lessons 8am–8pm, 7 days.</p>
+      </div>
+    </div>
+    <div class="base"><span>© 2026 First Gear Driving School · Manchester</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* --- drawer menu --- */
+  var drawer=document.getElementById('drawer');
+  document.getElementById('openMenu').addEventListener('click',function(){drawer.classList.add('open');});
+  function closeDrawer(){drawer.classList.remove('open');}
+  document.getElementById('closeMenu').addEventListener('click',closeDrawer);
+  document.getElementById('scrim').addEventListener('click',closeDrawer);
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeDrawer);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+
+  /* --- hero car stage --- */
+  var cars=[
+    {name:'The Mini — City Hatch'},
+    {name:'The Polo — All-Rounder'},
+    {name:'The Test Hatch — L-plate ready'}
+  ];
+  var slides=document.querySelectorAll('.slide');
+  var selBtns=document.querySelectorAll('.carsel button');
+  var carName=document.getElementById('carName');
+  var cur=0, timer=null;
+  function showCar(i){
+    cur=i;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    selBtns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');});
+    carName.textContent=cars[i].name;
+    var fCar=document.getElementById('fCar');
+    if(fCar) fCar.selectedIndex=i;
+  }
+  function auto(){ clearInterval(timer); timer=setInterval(function(){showCar((cur+1)%3);},4200); }
+  selBtns.forEach(function(b){ b.addEventListener('click',function(){showCar(parseInt(b.dataset.car,10)); auto();}); });
+  auto();
+
+  /* --- postcode checker --- */
+  var covered={M:1,SK:1,OL:1};
+  var areas={M14:'Fallowfield / Didsbury',M20:'Didsbury',M1:'Manchester City Centre',M16:'Old Trafford',SK4:'Stockport',OL8:'Oldham'};
+  var pcResult=document.getElementById('pcResult');
+  function checkPostcode(raw){
+    var pc=(raw||'').toUpperCase().replace(/\s+/g,' ').trim();
+    var m=pc.match(/^([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})?$/);
+    if(!m){ pcResult.innerHTML='That doesn’t look like a full postcode — try e.g. <b>M14 6HS</b>.'; pcResult.classList.add('show'); return; }
+    var outward=m[1], letters=outward.replace(/\d.*$/,'');
+    var place=areas[outward]||'';
+    if(covered[letters]){
+      pcResult.innerHTML='✅ <b>Yes — we cover '+outward+'</b>'+(place?' ('+place+')':'')+'. First lesson £32 this week. <a href="#book">Book yours →</a>';
+      var fPc=document.getElementById('fPc'); if(fPc) fPc.value=pc;
+    }else{
+      pcResult.innerHTML='Not yet for <b>'+outward+'</b> — we cover M, SK &amp; OL. <a href="tel:+441614960128">Call us</a> and we’ll try to help.';
+    }
+    pcResult.classList.add('show');
+  }
+  document.getElementById('pcForm').addEventListener('submit',function(e){e.preventDefault();checkPostcode(document.getElementById('pcInput').value);});
+  document.querySelectorAll('#areaGrid button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById('pcInput').value=b.dataset.pc;
+      document.getElementById('checker').scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(function(){checkPostcode(b.dataset.pc);},450);
+    });
+  });
+
+  /* --- price toggle --- */
+  var amts=document.querySelectorAll('.amt[data-m]');
+  function setGear(autoGear){
+    document.getElementById('tMan').setAttribute('aria-pressed',autoGear?'false':'true');
+    document.getElementById('tAuto').setAttribute('aria-pressed',autoGear?'true':'false');
+    amts.forEach(function(a){ a.innerHTML=autoGear?a.dataset.a:a.dataset.m; a.style.transform='scale(1.07)'; setTimeout(function(){a.style.transform='';},160); a.style.transition='transform .16s ease'; });
+  }
+  document.getElementById('tMan').addEventListener('click',function(){setGear(false);});
+  document.getElementById('tAuto').addEventListener('click',function(){setGear(true);});
+
+  /* --- reviews rotator --- */
+  var quotes=[
+    {t:'“Passed first time in the Mini. Every lesson felt calm, never rushed.”',m:'Amira · M14 · Passed at West Didsbury'},
+    {t:'“Switched to the automatic Test Hatch and passed in five weeks.”',m:'Josh · SK4 · Passed at Stockport'},
+    {t:'“Pickup from my door in Oldham. Zero stress, start to finish.”',m:'Priya · OL8 · Passed first time'}
+  ];
+  var qT=document.getElementById('quoteText'), qM=document.getElementById('quoteMeta'), qBtns=document.querySelectorAll('.quote .dots button');
+  function showQuote(i){ qT.textContent=quotes[i].t; qM.textContent=quotes[i].m; qBtns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');}); }
+  qBtns.forEach(function(b){b.addEventListener('click',function(){showQuote(parseInt(b.dataset.q,10));});});
+
+  /* --- count-up + reveal --- */
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(!en.isIntersecting)return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(function(el){
+      if(el.dataset.done)return; el.dataset.done='1';
+      var target=parseInt(el.dataset.count,10), start=null;
+      function tick(ts){ if(!start)start=ts; var p=Math.min((ts-start)/1100,1); el.textContent=Math.round(target*p); if(p<1)requestAnimationFrame(tick); }
+      requestAnimationFrame(tick);
+    });
+    io.unobserve(en.target);
+  });},{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  /* --- mid-section slider --- */
+  var mTrack=document.getElementById('mTrack'), mCount=document.getElementById('mCount'), mDots=document.querySelectorAll('.midslider .mdots button');
+  var mCur=0, mTimer=null;
+  function showMid(i){
+    mCur=(i+3)%3;
+    mTrack.style.transform='translateX(-'+(mCur*100)+'%)';
+    mCount.textContent=(mCur+1)+' / 3';
+    mDots.forEach(function(b,k){b.setAttribute('aria-pressed',k===mCur?'true':'false');});
+  }
+  function midAuto(){ clearInterval(mTimer); mTimer=setInterval(function(){showMid(mCur+1);},5000); }
+  document.getElementById('mPrev').addEventListener('click',function(){showMid(mCur-1);midAuto();});
+  document.getElementById('mNext').addEventListener('click',function(){showMid(mCur+1);midAuto();});
+  mDots.forEach(function(b){b.addEventListener('click',function(){showMid(parseInt(b.dataset.m,10));midAuto();});});
+  var touchX=null;
+  mTrack.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;},{passive:true});
+  mTrack.addEventListener('touchend',function(e){
+    if(touchX===null)return;
+    var dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>42){ showMid(mCur+(dx<0?1:-1)); midAuto(); }
+    touchX=null;
+  },{passive:true});
+  midAuto();
+
+  /* --- video tiles + player modal --- */
+  var vModal=document.getElementById('vModal'), vImg=document.getElementById('vImg'), vTitle=document.getElementById('vTitle'), vSub=document.getElementById('vSub'), vProg=document.getElementById('vProg');
+  function openVideo(tile){
+    vImg.src=tile.dataset.vimg;
+    vTitle.textContent=tile.dataset.vtitle;
+    vSub.textContent=tile.dataset.vsub+' · Tap play to preview';
+    vModal.classList.remove('playing');
+    vProg.style.animation='none'; void vProg.offsetWidth; vProg.style.animation='';
+    vModal.classList.add('open');
+  }
+  function closeVideo(){ vModal.classList.remove('open','playing'); }
+  document.querySelectorAll('.vtile').forEach(function(t){ t.addEventListener('click',function(){openVideo(t);}); });
+  document.getElementById('vPlay').addEventListener('click',function(){
+    vModal.classList.remove('playing'); void vModal.offsetWidth; vModal.classList.add('playing');
+    vSub.textContent='Preview playing — book a lesson to drive it for real.';
+  });
+  document.getElementById('vClose').addEventListener('click',closeVideo);
+  document.getElementById('vScrim').addEventListener('click',closeVideo);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeVideo();});
+
+  /* --- contact form --- */
+  document.getElementById('contactForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('cName').value.trim();
+    var reach=document.getElementById('cReach').value.trim();
+    var msg=document.getElementById('cMsg').value.trim();
+    var err=document.getElementById('cErr');
+    if(name.length<2||reach.length<5||msg.length<5){ err.textContent='Add your name, a mobile or email, and a short message.'; err.style.display='block'; return; }
+    err.style.display='none';
+    var topic=document.getElementById('cTopic').value;
+    document.getElementById('cDoneText').textContent='Thanks '+name.split(' ')[0]+' — your message about “'+topic+'” is in. We’ll reply to '+reach+' the same day (8am–8pm).';
+    this.style.display='none';
+    document.getElementById('contactDone').classList.add('show');
+    document.getElementById('contactDone').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  /* --- booking form --- */
+  document.getElementById('bookForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('fName').value.trim();
+    var phone=document.getElementById('fPhone').value.trim();
+    var err=document.getElementById('formErr');
+    if(name.length<2||phone.replace(/\D/g,'').length<10){ err.textContent='Add your name and a valid mobile number and we’ll call you back.'; err.style.display='block'; return; }
+    err.style.display='none';
+    var pc=document.getElementById('fPc').value.trim().toUpperCase();
+    var car=document.getElementById('fCar').value;
+    var course=document.getElementById('fCourse').value;
+    document.getElementById('doneText').textContent='Thanks '+name.split(' ')[0]+' — '+course+' in '+car+(pc?' for postcode '+pc:'')+'. We’ll call '+phone+' within one working hour (8am–8pm) to lock in your slot.';
+    this.style.display='none';
+    document.getElementById('bookDone').classList.add('show');
+    document.getElementById('bookDone').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
